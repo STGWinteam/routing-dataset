@@ -1,0 +1,522 @@
+{
+  "errors": [],
+  "final": {
+    "gen1": {
+      "infer": {
+        "cmd": "python3 './results/labelled_benchmark/run_v2.py' infer --phase gen1_final --gold './results/adaptive/inputs/final_scored.jsonl' --split test --out './results/adaptive/gen1_final_raw.jsonl' --info './results/adaptive/gen1_final_infer_info.json' --adapter './results/labelled_benchmark/adapters/fresh_sft.safetensors'",
+        "info": {
+          "adapter": "./results/labelled_benchmark/adapters/fresh_sft.safetensors",
+          "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+          "failures": [],
+          "gold": "./results/adaptive/inputs/final_scored.jsonl",
+          "max_tokens": 256,
+          "mlx_vlm_version": "0.8.1",
+          "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+          "mx_peak_gb": 3.285,
+          "n_rows": 30,
+          "phase": "gen1_final",
+          "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+          "python": "3.14.7",
+          "rss_peak_gb": 2.49,
+          "split": "test",
+          "temperature": 0.0,
+          "wall_seconds": 140.738
+        },
+        "wall": 141.438
+      },
+      "metrics": {
+        "by_variant_joint": {
+          "base": {
+            "correct": 10,
+            "rate": 1.0,
+            "total": 10
+          },
+          "deadline": {
+            "correct": 10,
+            "rate": 1.0,
+            "total": 10
+          },
+          "road": {
+            "correct": 5,
+            "rate": 0.5,
+            "total": 10
+          }
+        },
+        "closure_exact_on_road": 5,
+        "deadline_negative_retention": {
+          "correct": 20,
+          "total": 20
+        },
+        "deadline_positive_retention": {
+          "correct": 10,
+          "total": 10
+        },
+        "deadlines_exact": {
+          "correct": 30,
+          "rate": 1.0,
+          "total": 30
+        },
+        "edges_multiset": {
+          "correct": 25,
+          "rate": 0.833333,
+          "total": 30
+        },
+        "joint_exact": {
+          "correct": 25,
+          "rate": 0.833333,
+          "total": 30
+        },
+        "n_rows": 30,
+        "road_exact": 5,
+        "road_pair_success": {
+          "correct": 5,
+          "total": 10
+        },
+        "status_breakdown": {
+          "ok": 30
+        },
+        "valid": {
+          "correct": 30,
+          "rate": 1.0,
+          "total": 30
+        }
+      },
+      "score": {
+        "cmd": "python3 './src/evaluate.py' score --gold './results/adaptive/inputs/final_scored.jsonl' --pred './results/adaptive/gen1_final_raw.jsonl' --out './results/adaptive/gen1_final_score.json' --details-out './results/adaptive/gen1_final_details.jsonl'",
+        "wall": 0.046
+      }
+    },
+    "gen2_random": {
+      "infer": {
+        "cmd": "python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_random_final --gold './results/adaptive/inputs/final_scored.jsonl' --split test --out './results/adaptive/gen2_random_final_raw.jsonl' --info './results/adaptive/gen2_random_final_infer_info.json' --adapter './results/adaptive/adapters/gen2_random.safetensors'",
+        "info": {
+          "adapter": "./results/adaptive/adapters/gen2_random.safetensors",
+          "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+          "failures": [],
+          "gold": "./results/adaptive/inputs/final_scored.jsonl",
+          "max_tokens": 256,
+          "mlx_vlm_version": "0.8.1",
+          "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+          "mx_peak_gb": 3.285,
+          "n_rows": 30,
+          "phase": "gen2_random_final",
+          "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+          "python": "3.14.7",
+          "rss_peak_gb": 2.478,
+          "split": "test",
+          "temperature": 0.0,
+          "wall_seconds": 138.673
+        },
+        "wall": 139.853
+      },
+      "metrics": {
+        "by_variant_joint": {
+          "base": {
+            "correct": 10,
+            "rate": 1.0,
+            "total": 10
+          },
+          "deadline": {
+            "correct": 10,
+            "rate": 1.0,
+            "total": 10
+          },
+          "road": {
+            "correct": 8,
+            "rate": 0.8,
+            "total": 10
+          }
+        },
+        "closure_exact_on_road": 8,
+        "deadline_negative_retention": {
+          "correct": 20,
+          "total": 20
+        },
+        "deadline_positive_retention": {
+          "correct": 10,
+          "total": 10
+        },
+        "deadlines_exact": {
+          "correct": 30,
+          "rate": 1.0,
+          "total": 30
+        },
+        "edges_multiset": {
+          "correct": 28,
+          "rate": 0.933333,
+          "total": 30
+        },
+        "joint_exact": {
+          "correct": 28,
+          "rate": 0.933333,
+          "total": 30
+        },
+        "n_rows": 30,
+        "road_exact": 8,
+        "road_pair_success": {
+          "correct": 8,
+          "total": 10
+        },
+        "status_breakdown": {
+          "ok": 30
+        },
+        "valid": {
+          "correct": 30,
+          "rate": 1.0,
+          "total": 30
+        }
+      },
+      "score": {
+        "cmd": "python3 './src/evaluate.py' score --gold './results/adaptive/inputs/final_scored.jsonl' --pred './results/adaptive/gen2_random_final_raw.jsonl' --out './results/adaptive/gen2_random_final_score.json' --details-out './results/adaptive/gen2_random_final_details.jsonl'",
+        "wall": 0.043
+      }
+    },
+    "gen2_targeted": {
+      "infer": {
+        "cmd": "python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_targeted_final --gold './results/adaptive/inputs/final_scored.jsonl' --split test --out './results/adaptive/gen2_targeted_final_raw.jsonl' --info './results/adaptive/gen2_targeted_final_infer_info.json' --adapter './results/adaptive/adapters/gen2_targeted.safetensors'",
+        "info": {
+          "adapter": "./results/adaptive/adapters/gen2_targeted.safetensors",
+          "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+          "failures": [],
+          "gold": "./results/adaptive/inputs/final_scored.jsonl",
+          "max_tokens": 256,
+          "mlx_vlm_version": "0.8.1",
+          "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+          "mx_peak_gb": 3.285,
+          "n_rows": 30,
+          "phase": "gen2_targeted_final",
+          "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+          "python": "3.14.7",
+          "rss_peak_gb": 2.491,
+          "split": "test",
+          "temperature": 0.0,
+          "wall_seconds": 146.253
+        },
+        "wall": 147.322
+      },
+      "metrics": {
+        "by_variant_joint": {
+          "base": {
+            "correct": 10,
+            "rate": 1.0,
+            "total": 10
+          },
+          "deadline": {
+            "correct": 10,
+            "rate": 1.0,
+            "total": 10
+          },
+          "road": {
+            "correct": 6,
+            "rate": 0.6,
+            "total": 10
+          }
+        },
+        "closure_exact_on_road": 6,
+        "deadline_negative_retention": {
+          "correct": 20,
+          "total": 20
+        },
+        "deadline_positive_retention": {
+          "correct": 10,
+          "total": 10
+        },
+        "deadlines_exact": {
+          "correct": 30,
+          "rate": 1.0,
+          "total": 30
+        },
+        "edges_multiset": {
+          "correct": 26,
+          "rate": 0.866667,
+          "total": 30
+        },
+        "joint_exact": {
+          "correct": 26,
+          "rate": 0.866667,
+          "total": 30
+        },
+        "n_rows": 30,
+        "road_exact": 6,
+        "road_pair_success": {
+          "correct": 6,
+          "total": 10
+        },
+        "status_breakdown": {
+          "ok": 30
+        },
+        "valid": {
+          "correct": 30,
+          "rate": 1.0,
+          "total": 30
+        }
+      },
+      "score": {
+        "cmd": "python3 './src/evaluate.py' score --gold './results/adaptive/inputs/final_scored.jsonl' --pred './results/adaptive/gen2_targeted_final_raw.jsonl' --out './results/adaptive/gen2_targeted_final_score.json' --details-out './results/adaptive/gen2_targeted_final_details.jsonl'",
+        "wall": 0.044
+      }
+    }
+  },
+  "final_original_splits": {
+    "test": 30
+  },
+  "osm_retest": {
+    "gen1": {
+      "infer": {
+        "cmd": "python3 './results/labelled_benchmark/run_v2.py' infer --phase gen1_osm --gold './data/osm_labelled_demo/dataset.jsonl' --split test --out './results/adaptive/gen1_osm_raw.jsonl' --info './results/adaptive/gen1_osm_infer_info.json' --adapter './results/labelled_benchmark/adapters/fresh_sft.safetensors'",
+        "info": {
+          "adapter": "./results/labelled_benchmark/adapters/fresh_sft.safetensors",
+          "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+          "failures": [],
+          "gold": "./data/osm_labelled_demo/dataset.jsonl",
+          "max_tokens": 256,
+          "mlx_vlm_version": "0.8.1",
+          "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+          "mx_peak_gb": 3.285,
+          "n_rows": 12,
+          "phase": "gen1_osm",
+          "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+          "python": "3.14.7",
+          "rss_peak_gb": 2.492,
+          "split": "test",
+          "temperature": 0.0,
+          "wall_seconds": 55.893
+        },
+        "wall": 56.909
+      },
+      "metrics": {
+        "by_variant_joint": {
+          "base": {
+            "correct": 4,
+            "rate": 1.0,
+            "total": 4
+          },
+          "deadline": {
+            "correct": 4,
+            "rate": 1.0,
+            "total": 4
+          },
+          "road": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 4
+          }
+        },
+        "closure_exact_on_road": 0,
+        "deadline_negative_retention": {
+          "correct": 8,
+          "total": 8
+        },
+        "deadline_positive_retention": {
+          "correct": 4,
+          "total": 4
+        },
+        "deadlines_exact": {
+          "correct": 12,
+          "rate": 1.0,
+          "total": 12
+        },
+        "edges_multiset": {
+          "correct": 8,
+          "rate": 0.666667,
+          "total": 12
+        },
+        "joint_exact": {
+          "correct": 8,
+          "rate": 0.666667,
+          "total": 12
+        },
+        "n_rows": 12,
+        "road_exact": 0,
+        "road_pair_success": {
+          "correct": 0,
+          "total": 4
+        },
+        "status_breakdown": {
+          "ok": 12
+        },
+        "valid": {
+          "correct": 12,
+          "rate": 1.0,
+          "total": 12
+        }
+      },
+      "score": {
+        "cmd": "python3 './src/evaluate.py' score --gold './data/osm_labelled_demo/dataset.jsonl' --pred './results/adaptive/gen1_osm_raw.jsonl' --out './results/adaptive/gen1_osm_score.json' --details-out './results/adaptive/gen1_osm_details.jsonl'",
+        "wall": 0.041
+      }
+    },
+    "gen2_random": {
+      "infer": {
+        "cmd": "python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_random_osm --gold './data/osm_labelled_demo/dataset.jsonl' --split test --out './results/adaptive/gen2_random_osm_raw.jsonl' --info './results/adaptive/gen2_random_osm_infer_info.json' --adapter './results/adaptive/adapters/gen2_random.safetensors'",
+        "info": {
+          "adapter": "./results/adaptive/adapters/gen2_random.safetensors",
+          "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+          "failures": [],
+          "gold": "./data/osm_labelled_demo/dataset.jsonl",
+          "max_tokens": 256,
+          "mlx_vlm_version": "0.8.1",
+          "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+          "mx_peak_gb": 3.285,
+          "n_rows": 12,
+          "phase": "gen2_random_osm",
+          "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+          "python": "3.14.7",
+          "rss_peak_gb": 2.492,
+          "split": "test",
+          "temperature": 0.0,
+          "wall_seconds": 54.844
+        },
+        "wall": 55.861
+      },
+      "metrics": {
+        "by_variant_joint": {
+          "base": {
+            "correct": 4,
+            "rate": 1.0,
+            "total": 4
+          },
+          "deadline": {
+            "correct": 4,
+            "rate": 1.0,
+            "total": 4
+          },
+          "road": {
+            "correct": 1,
+            "rate": 0.25,
+            "total": 4
+          }
+        },
+        "closure_exact_on_road": 1,
+        "deadline_negative_retention": {
+          "correct": 8,
+          "total": 8
+        },
+        "deadline_positive_retention": {
+          "correct": 4,
+          "total": 4
+        },
+        "deadlines_exact": {
+          "correct": 12,
+          "rate": 1.0,
+          "total": 12
+        },
+        "edges_multiset": {
+          "correct": 9,
+          "rate": 0.75,
+          "total": 12
+        },
+        "joint_exact": {
+          "correct": 9,
+          "rate": 0.75,
+          "total": 12
+        },
+        "n_rows": 12,
+        "road_exact": 1,
+        "road_pair_success": {
+          "correct": 1,
+          "total": 4
+        },
+        "status_breakdown": {
+          "ok": 12
+        },
+        "valid": {
+          "correct": 12,
+          "rate": 1.0,
+          "total": 12
+        }
+      },
+      "score": {
+        "cmd": "python3 './src/evaluate.py' score --gold './data/osm_labelled_demo/dataset.jsonl' --pred './results/adaptive/gen2_random_osm_raw.jsonl' --out './results/adaptive/gen2_random_osm_score.json' --details-out './results/adaptive/gen2_random_osm_details.jsonl'",
+        "wall": 0.041
+      }
+    },
+    "gen2_targeted": {
+      "infer": {
+        "cmd": "python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_targeted_osm --gold './data/osm_labelled_demo/dataset.jsonl' --split test --out './results/adaptive/gen2_targeted_osm_raw.jsonl' --info './results/adaptive/gen2_targeted_osm_infer_info.json' --adapter './results/adaptive/adapters/gen2_targeted.safetensors'",
+        "info": {
+          "adapter": "./results/adaptive/adapters/gen2_targeted.safetensors",
+          "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+          "failures": [],
+          "gold": "./data/osm_labelled_demo/dataset.jsonl",
+          "max_tokens": 256,
+          "mlx_vlm_version": "0.8.1",
+          "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+          "mx_peak_gb": 3.285,
+          "n_rows": 12,
+          "phase": "gen2_targeted_osm",
+          "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+          "python": "3.14.7",
+          "rss_peak_gb": 2.492,
+          "split": "test",
+          "temperature": 0.0,
+          "wall_seconds": 58.306
+        },
+        "wall": 59.34
+      },
+      "metrics": {
+        "by_variant_joint": {
+          "base": {
+            "correct": 4,
+            "rate": 1.0,
+            "total": 4
+          },
+          "deadline": {
+            "correct": 4,
+            "rate": 1.0,
+            "total": 4
+          },
+          "road": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 4
+          }
+        },
+        "closure_exact_on_road": 0,
+        "deadline_negative_retention": {
+          "correct": 8,
+          "total": 8
+        },
+        "deadline_positive_retention": {
+          "correct": 4,
+          "total": 4
+        },
+        "deadlines_exact": {
+          "correct": 12,
+          "rate": 1.0,
+          "total": 12
+        },
+        "edges_multiset": {
+          "correct": 8,
+          "rate": 0.666667,
+          "total": 12
+        },
+        "joint_exact": {
+          "correct": 8,
+          "rate": 0.666667,
+          "total": 12
+        },
+        "n_rows": 12,
+        "road_exact": 0,
+        "road_pair_success": {
+          "correct": 0,
+          "total": 4
+        },
+        "status_breakdown": {
+          "ok": 12
+        },
+        "valid": {
+          "correct": 12,
+          "rate": 1.0,
+          "total": 12
+        }
+      },
+      "score": {
+        "cmd": "python3 './src/evaluate.py' score --gold './data/osm_labelled_demo/dataset.jsonl' --pred './results/adaptive/gen2_targeted_osm_raw.jsonl' --out './results/adaptive/gen2_targeted_osm_score.json' --details-out './results/adaptive/gen2_targeted_osm_details.jsonl'",
+        "wall": 0.04
+      }
+    }
+  },
+  "selected": "gen2_random",
+  "stage": "final"
+}

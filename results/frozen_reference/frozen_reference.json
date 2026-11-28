@@ -1,0 +1,218 @@
+{
+  "adapter": "NONE (original cached base)",
+  "datasets": {
+    "osm": {
+      "gold": "./results/gen3/inputs/osm_scored.jsonl",
+      "gold_source": "results/gen3 inputs (read-only)",
+      "id_evidence": {
+        "n_current": 24,
+        "n_prior": 24,
+        "same_order_and_ids": true,
+        "same_set": true
+      },
+      "infer_info": {
+        "adapter": null,
+        "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+        "failures": [],
+        "gold": "./results/gen3/inputs/osm_scored.jsonl",
+        "max_tokens": 256,
+        "mlx_vlm_version": "0.8.1",
+        "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "mx_peak_gb": 2.882,
+        "n_rows": 24,
+        "phase": "frozen_osm",
+        "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+        "python": "3.14.7",
+        "rss_peak_gb": 2.454,
+        "split": "test",
+        "temperature": 0.0,
+        "wall_seconds": 134.92
+      },
+      "infer_wall": 136.031,
+      "metrics": {
+        "both_positive_roads_exact": {
+          "correct": 0,
+          "total": 0
+        },
+        "by_variant_joint": {
+          "base": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 8
+          },
+          "deadline": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 8
+          },
+          "road": {
+            "correct": 1,
+            "rate": 0.125,
+            "total": 8
+          }
+        },
+        "deadline_negative_retention": {
+          "correct": 2,
+          "total": 16
+        },
+        "deadline_positive_retention": {
+          "correct": 2,
+          "total": 8
+        },
+        "deadlines_exact": {
+          "correct": 4,
+          "rate": 0.166667,
+          "total": 24
+        },
+        "edges_multiset": {
+          "correct": 3,
+          "rate": 0.125,
+          "total": 24
+        },
+        "joint_exact": {
+          "correct": 1,
+          "rate": 0.041667,
+          "total": 24
+        },
+        "n_rows": 24,
+        "pair_success_base_deadline": {
+          "correct": 0,
+          "rate": 0.0,
+          "total": 8
+        },
+        "pair_success_base_road": {
+          "correct": 0,
+          "rate": 0.0,
+          "total": 8
+        },
+        "road_exact": 1,
+        "status_breakdown": {
+          "ok": 7,
+          "parse_error": 17
+        },
+        "triplet_all_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "total": 8
+        },
+        "valid": {
+          "correct": 7,
+          "rate": 0.291667,
+          "total": 24
+        }
+      },
+      "score_wall": 0.05
+    },
+    "synthetic": {
+      "gold": "./results/gen3/inputs/test_scored.jsonl",
+      "gold_source": "results/gen3 inputs (read-only)",
+      "id_evidence": {
+        "n_current": 40,
+        "n_prior": 40,
+        "same_order_and_ids": true,
+        "same_set": true
+      },
+      "infer_info": {
+        "adapter": null,
+        "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+        "failures": [],
+        "gold": "./results/gen3/inputs/test_scored.jsonl",
+        "max_tokens": 256,
+        "mlx_vlm_version": "0.8.1",
+        "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "mx_peak_gb": 2.882,
+        "n_rows": 40,
+        "phase": "frozen_synthetic",
+        "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+        "python": "3.14.7",
+        "rss_peak_gb": 1.964,
+        "split": "test",
+        "temperature": 0.0,
+        "wall_seconds": 232.014
+      },
+      "infer_wall": 233.177,
+      "metrics": {
+        "both_positive_roads_exact": {
+          "correct": 0,
+          "total": 10
+        },
+        "by_variant_joint": {
+          "base": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "deadline": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "road": {
+            "correct": 1,
+            "rate": 0.1,
+            "total": 10
+          },
+          "road_shift": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 10
+          }
+        },
+        "deadline_negative_retention": {
+          "correct": 2,
+          "total": 30
+        },
+        "deadline_positive_retention": {
+          "correct": 0,
+          "total": 10
+        },
+        "deadlines_exact": {
+          "correct": 2,
+          "rate": 0.05,
+          "total": 40
+        },
+        "edges_multiset": {
+          "correct": 3,
+          "rate": 0.075,
+          "total": 40
+        },
+        "joint_exact": {
+          "correct": 1,
+          "rate": 0.025,
+          "total": 40
+        },
+        "n_rows": 40,
+        "pair_success_base_deadline": {
+          "correct": 0,
+          "rate": 0.0,
+          "total": 10
+        },
+        "pair_success_base_road": {
+          "correct": 0,
+          "rate": 0.0,
+          "total": 10
+        },
+        "road_exact": 1,
+        "status_breakdown": {
+          "ok": 5,
+          "parse_error": 35
+        },
+        "triplet_all_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "total": 10
+        },
+        "valid": {
+          "correct": 5,
+          "rate": 0.125,
+          "total": 40
+        }
+      },
+      "score_wall": 0.05
+    }
+  },
+  "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "no_prompt_tuning": true,
+  "no_training": true,
+  "prompt_decode": "run_v2.py infer verbatim: apply_chat_template(num_images=1); mlx_generate(max_tokens=256, temperature=0.0, verbose=False)"
+}

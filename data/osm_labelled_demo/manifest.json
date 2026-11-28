@@ -1,0 +1,292 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "copyright_url": "https://www.openstreetmap.org/copyright",
+  "country_scope": "Russia only (bbox-enforced; RUSSIA_BBOX=(19.0, 41.0, 180.0, 82.0))",
+  "derived_work": "Производная работа: граф дорог, PNG-карты и синтетические события. Не содержит реальных заказов, клиентов или данных СДЭК.",
+  "edge_id_labels": {
+    "badge": "светло-жёлтая плашка у одного из концов ребра",
+    "base_road_differ_only_by_closure_overlay": true,
+    "canvas_scale": 1.5,
+    "enabled": true,
+    "prompt_note": "ID ребра читается в плашке; число посередине ребра — минуты; красный пунктир и крест — закрытие; легенда внизу — не закрытие"
+  },
+  "generator": "src/osm_stage.py",
+  "holdout": {
+    "disjoint_from_synthetic_training": true,
+    "eval_only": true,
+    "note": "Геометрия дорог взята из OSM и не присутствует в синтетическом обучении этапа 1; события сгенерированы независимым seed. Имена/ID узлов назначены импортёром.",
+    "split": "test"
+  },
+  "input_fields": [
+    "image",
+    "instruction"
+  ],
+  "license": "ODbL 1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "limitations": [
+    "Исходная сеть дорог направленная: way с oneway=yes/1/true/-1/reverse ИСКЛЮЧАЮТСЯ; остальные пути считаются двусторонними; поворотные ограничения и запреты разворота не моделируются.",
+    "Доступ: исключаются только ЯВНО тегированные access/motor_vehicle/vehicle=no/private/restricted/customers/destination; некартографированные ограничения неизвестны.",
+    "Время: минуты = округлённая длина сегмента / (скорость класса или явный maxspeed); нет живого трафика, нет зависимости от времени суток, нет реальных измерений проезда.",
+    "Заказы, курьеры, временные окна, закрытия рёбер и сдвиги сроков — СИНТЕТИЧЕСКИЕ; никаких реальных заказов, клиентов, адресов или данных СДЭК.",
+    "Граф — небольшой связанный срез вокруг детерминированного стартового узла, не вся сеть; параллельные way схлопываются до fastest; тупики сохраняются.",
+    "Идентификаторы узлов/рёбер назначаются этим импортёром и устойчивы только при том же hash выгрузки, seed и параметрах; scenario — метаданные, не вход модели.",
+    "Данные OSM © OpenStreetMap contributors, лицензия ODbL 1.0; производные PNG/граф должны сохранять атрибуцию.",
+    "Живая выгрузка необязательна и может быть недоступна; поддерживаются офлайн OSM XML, GeoJSON и Overpass JSON; никакого массового скрапинга и платных сервисов.",
+    "Проекция локальная равномерноугольная с сохранением пропорций; геометрия — centerline, без полос, высот и тротуаров."
+  ],
+  "metadata_fields": [
+    "target",
+    "scenario"
+  ],
+  "note": "Маршруты и улучшенные пути не вычисляются; target содержит только закрытые рёбра и обновления сроков. Данные OSM © OpenStreetMap contributors, ODbL 1.0.",
+  "parameters": {
+    "couriers_max": 4,
+    "couriers_min": 2,
+    "crop_radius_m": 220.0,
+    "include_service": true,
+    "label_canvas_scale": 1.5,
+    "label_edge_ids": true,
+    "max_edges": 260,
+    "max_nodes": 60,
+    "orders_max": 30,
+    "orders_min": 20,
+    "seed": 7,
+    "split": "test"
+  },
+  "per_area": [
+    {
+      "couriers": 3,
+      "district_id": "osm-moscow-district",
+      "edges_used": 59,
+      "nodes_used": 58,
+      "orders": 25,
+      "source_kind": "osm-xml",
+      "source_sha256": "b0fbe29cbbc5537fe21afcf3a2b91a5e6ae75cef3674f493c91ab2e8d6bc2354",
+      "split": "test"
+    },
+    {
+      "couriers": 4,
+      "district_id": "osm-moscow-tertiary",
+      "edges_used": 18,
+      "nodes_used": 19,
+      "orders": 23,
+      "source_kind": "osm-xml",
+      "source_sha256": "f81aa6ab6d8c2e8e9d7b5ccafae376fc64ceffc80405f44336d4a48f8830c8d7",
+      "split": "test"
+    },
+    {
+      "couriers": 2,
+      "district_id": "osm-spb-center",
+      "edges_used": 12,
+      "nodes_used": 12,
+      "orders": 23,
+      "source_kind": "osm-xml",
+      "source_sha256": "ba2cc654493aa82da9f9dc24c7b3ccf3e52fc3581f67d67153bab070019e9a35",
+      "split": "test"
+    },
+    {
+      "couriers": 2,
+      "district_id": "osm-kazan-center",
+      "edges_used": 36,
+      "nodes_used": 35,
+      "orders": 21,
+      "source_kind": "osm-xml",
+      "source_sha256": "2ac9435464e405fcef920d5aad63efdf0d2ce1d606ce5942d9eac6fb40e3d2a2",
+      "split": "test"
+    }
+  ],
+  "reused_contract": "src/generate.py",
+  "scenario_invariant": "сценарий тождествен для всех трёх вариантов группы и содержит сроки до изменения",
+  "source_type": "openstreetmap",
+  "sources": [
+    {
+      "area_id": "moscow-district",
+      "closed_edge": "e03",
+      "couriers": 3,
+      "crop_bbox": {
+        "maxlat": 55.7523133,
+        "maxlon": 37.6635416,
+        "minlat": 55.750573,
+        "minlon": 37.6604135
+      },
+      "deadline_order": "o13",
+      "district_id": "osm-moscow-district",
+      "edges_used": 59,
+      "highway_counts": {
+        "service": 9,
+        "unclassified": 3
+      },
+      "nodes_used": 58,
+      "orders": 25,
+      "projection_scale_px_per_m": 3.945465003,
+      "source_counts": {
+        "nodes": 1030,
+        "ways": 117
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_demo/raw/moscow-district.osm",
+      "source_sha256": "b0fbe29cbbc5537fe21afcf3a2b91a5e6ae75cef3674f493c91ab2e8d6bc2354",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 5,
+        "highway=-": 74,
+        "highway=footway": 19,
+        "highway=path": 1,
+        "oneway=yes": 6
+      }
+    },
+    {
+      "area_id": "moscow-tertiary",
+      "closed_edge": "e04",
+      "couriers": 4,
+      "crop_bbox": {
+        "maxlat": 55.782145,
+        "maxlon": 37.6305731,
+        "minlat": 55.7817639,
+        "minlon": 37.629423
+      },
+      "deadline_order": "o12",
+      "district_id": "osm-moscow-tertiary",
+      "edges_used": 18,
+      "highway_counts": {
+        "service": 20,
+        "tertiary": 5
+      },
+      "nodes_used": 19,
+      "orders": 23,
+      "projection_scale_px_per_m": 18.017036853,
+      "source_counts": {
+        "nodes": 1300,
+        "ways": 240
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_demo/raw/moscow-tertiary.osm",
+      "source_sha256": "f81aa6ab6d8c2e8e9d7b5ccafae376fc64ceffc80405f44336d4a48f8830c8d7",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 4,
+        "highway=-": 148,
+        "highway=footway": 49,
+        "highway=steps": 8,
+        "motor_vehicle=no": 3,
+        "motor_vehicle=private": 1,
+        "oneway=yes": 2
+      }
+    },
+    {
+      "area_id": "spb-center",
+      "closed_edge": "e03",
+      "couriers": 2,
+      "crop_bbox": {
+        "maxlat": 59.9457627,
+        "maxlon": 30.2756817,
+        "minlat": 59.9449143,
+        "minlon": 30.2744693
+      },
+      "deadline_order": "o20",
+      "district_id": "osm-spb-center",
+      "edges_used": 12,
+      "highway_counts": {
+        "service": 98
+      },
+      "nodes_used": 12,
+      "orders": 23,
+      "projection_scale_px_per_m": 8.093225772,
+      "source_counts": {
+        "nodes": 1763,
+        "ways": 263
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_demo/raw/spb-center.osm",
+      "source_sha256": "ba2cc654493aa82da9f9dc24c7b3ccf3e52fc3581f67d67153bab070019e9a35",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 3,
+        "highway=-": 134,
+        "highway=footway": 24,
+        "oneway=yes": 3,
+        "vehicle=private": 1
+      }
+    },
+    {
+      "area_id": "kazan-center",
+      "closed_edge": "e03",
+      "couriers": 2,
+      "crop_bbox": {
+        "maxlat": 55.7877941,
+        "maxlon": 49.130047,
+        "minlat": 55.7862512,
+        "minlon": 49.1253394
+      },
+      "deadline_order": "o04",
+      "district_id": "osm-kazan-center",
+      "edges_used": 36,
+      "highway_counts": {
+        "residential": 1,
+        "secondary": 12,
+        "service": 13,
+        "unclassified": 1
+      },
+      "nodes_used": 35,
+      "orders": 21,
+      "projection_scale_px_per_m": 4.450251309,
+      "source_counts": {
+        "nodes": 987,
+        "ways": 124
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_demo/raw/kazan-center.osm",
+      "source_sha256": "2ac9435464e405fcef920d5aad63efdf0d2ce1d606ce5942d9eac6fb40e3d2a2",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 3,
+        "highway=-": 62,
+        "highway=footway": 22,
+        "highway=path": 1,
+        "highway=pedestrian": 1,
+        "highway=steps": 6,
+        "motor_vehicle=private": 1,
+        "oneway=yes": 1
+      }
+    }
+  ],
+  "stage": 2,
+  "summary": {
+    "couriers_max": 4,
+    "couriers_min": 2,
+    "districts": 4,
+    "orders_max": 25,
+    "orders_min": 21,
+    "pairs": 4,
+    "rows": 12,
+    "splits": {
+      "test": 12,
+      "train": 0,
+      "val": 0
+    },
+    "variants": {
+      "base": 4,
+      "deadline": 4,
+      "road": 4
+    }
+  },
+  "synthetic_train_reference": "data/labelled_demo/dataset.jsonl",
+  "variant_semantics": {
+    "base": "без изменений",
+    "deadline": "изменение срока передано только текстом задания",
+    "road": "закрытая дорога передана только изображением"
+  },
+  "variants": [
+    "base",
+    "road",
+    "deadline"
+  ]
+}

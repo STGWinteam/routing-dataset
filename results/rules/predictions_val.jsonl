@@ -1,0 +1,6 @@
+{"id": "district-09-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-09-road", "prediction": "{\"closed_edges\": [\"e08\"], \"deadline_updates\": {}}"}
+{"id": "district-09-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o14\": 716}}"}
+{"id": "district-10-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-10-road", "prediction": "{\"closed_edges\": [\"e19\"], \"deadline_updates\": {}}"}
+{"id": "district-10-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o23\": 824}}"}

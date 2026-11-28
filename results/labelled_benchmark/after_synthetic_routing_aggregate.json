@@ -1,0 +1,538 @@
+{
+  "baseline_no_edits_under_true_graph": {
+    "disconnected_legs": 0,
+    "feasible": 18,
+    "missed_windows": 0,
+    "n_rows": 18,
+    "orders_served": 450,
+    "orders_total": 450,
+    "unreached_orders": 0,
+    "unserved_orders": 0
+  },
+  "heuristic": "deterministic greedy cheapest-insertion; feasible construction, NOT a proven optimum",
+  "invalid_ids": [],
+  "invalid_predictions_excluded": 0,
+  "model_edits_source": "only predictions that parse as valid JSON via evaluate.parse_prediction",
+  "note": "baseline = plan on the unmodified true graph under ground truth; model = plan under VALID predicted edits under the same ground truth. Scenario rows restricted to the holdout test split; invalid outputs excluded, never substituted as no-edit answers.",
+  "per_row": [
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-31-base",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "base"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-31-road",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-31-deadline",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {
+          "o04": 884
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "deadline"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 23,
+        "orders_total": 23,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-32-base",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 23,
+        "orders_total": 23,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "base"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 23,
+        "orders_total": 23,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-32-road",
+      "model_edits": {
+        "closed_edges": [
+          "e08"
+        ],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 23,
+        "orders_total": 23,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 23,
+        "orders_total": 23,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-32-deadline",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {
+          "o18": 927
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 23,
+        "orders_total": 23,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "deadline"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-33-base",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "base"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-33-road",
+      "model_edits": {
+        "closed_edges": [
+          "e06"
+        ],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-33-deadline",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {
+          "o08": 1046
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "deadline"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-34-base",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "base"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-34-road",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-34-deadline",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {
+          "o20": 742
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "deadline"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 27,
+        "orders_total": 27,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-35-base",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 27,
+        "orders_total": 27,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "base"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 27,
+        "orders_total": 27,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-35-road",
+      "model_edits": {
+        "closed_edges": [
+          "e01"
+        ],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 27,
+        "orders_total": 27,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 27,
+        "orders_total": 27,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-35-deadline",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {
+          "o04": 861
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 27,
+        "orders_total": 27,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "deadline"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-36-base",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "base"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-36-road",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-36-deadline",
+      "model_edits": {
+        "closed_edges": [],
+        "deadline_updates": {
+          "o06": 959
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "deadline"
+    }
+  ],
+  "phase": "after_synthetic",
+  "routing_script": "src/routing.py",
+  "scenario_scope": "split=test only (18 rows)",
+  "unmatched_prediction_ids": [],
+  "valid_model_edits_under_true_graph": {
+    "disconnected_legs": 0,
+    "feasible": 18,
+    "missed_windows": 0,
+    "n_rows": 18,
+    "orders_served": 450,
+    "orders_total": 450,
+    "unreached_orders": 0,
+    "unserved_orders": 0
+  },
+  "valid_predictions_used": 18
+}

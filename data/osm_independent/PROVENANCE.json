@@ -1,0 +1,34 @@
+{
+  "purpose": "independent held-out Russia-only evaluation after Gen3 and across generations; OSM data is NEVER used for training",
+  "endpoint": "https://api.openstreetmap.org/api/0.6/map",
+  "endpoint_note": "eight tiny public map extracts, one bbox per city; no bulk requests, no paid services",
+  "retrieved_utc_date": "2026-11-28",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/)",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "generator_command": "python3 src/osm_stage.py --out data/osm_independent --areas data/osm_independent/raw/ekaterinburg.osm data/osm_independent/raw/nizhny-novgorod.osm data/osm_independent/raw/novosibirsk.osm data/osm_independent/raw/perm.osm data/osm_independent/raw/chelyabinsk.osm data/osm_independent/raw/samara.osm data/osm_independent/raw/rostov-on-don.osm data/osm_independent/raw/ufa.osm --seed 20261128 --include-service --split test --label-edge-ids --label-canvas-scale 1.5",
+  "parameters": {"seed": 20261128, "split": "test", "label_edge_ids": true, "label_canvas_scale": 1.5, "include_service": true, "max_nodes": 60, "crop_radius_m": 220.0, "max_edges": 260},
+  "counts": {"areas": 8, "rows": 24, "road_pairs": 8, "deadline_pairs": 8, "variants_per_area": ["base", "road", "deadline"], "split": "test"},
+  "practical_caps": "8 areas x 3 variants = 24 rows; each bbox ~0.000006 sq deg; crop <=60 nodes within 220 m; oneway/explicitly restricted ways excluded; no model run and no scoring performed",
+  "travel_times": "approximate: segment length / (plausible maxspeed else highway-class speed), clamped 1..60 min; no live traffic",
+  "events": "orders, couriers, closures and deadline changes are synthetic; no real orders/customers/company data",
+  "disjointness": {
+    "prior_osm_areas": ["osm-moscow-district", "osm-moscow-tertiary", "osm-spb-center", "osm-kazan-center"],
+    "new_cities": ["Ekaterinburg", "Nizhny Novgorod", "Novosibirsk", "Perm", "Chelyabinsk", "Samara", "Rostov-on-Don", "Ufa"],
+    "no_bbox_overlap": true,
+    "row_id_prefixes_new": ["osm-ekaterinburg-", "osm-nizhny-novgorod-", "osm-novosibirsk-", "osm-perm-", "osm-chelyabinsk-", "osm-samara-", "osm-rostov-on-don-", "osm-ufa-"],
+    "row_id_prefixes_prior": ["osm-moscow-district-", "osm-moscow-tertiary-", "osm-spb-center-", "osm-kazan-center-"],
+    "row_ids_disjoint": true,
+    "note": "All new extracts come from different cities hundreds of km from the prior Moscow/SPb/Kazan areas; synthetic training datasets contain no OSM rows."
+  },
+  "extracts": [
+    {"city": "Ekaterinburg", "local": "raw/ekaterinburg.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=60.6200,56.8380,60.6230,56.8400", "bbox": [60.62, 56.838, 60.623, 56.84], "sha256": "45efdf691844201cabe324ef6441c87ef9d5d4b41e6d6bfc5542f58233b67938"},
+    {"city": "Nizhny Novgorod", "local": "raw/nizhny-novgorod.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=43.9800,56.3260,43.9830,56.3280", "bbox": [43.98, 56.326, 43.983, 56.328], "sha256": "e60203f413a75de60d11952a24cf519a0e7a677bc055047976a93e03b1ba963c"},
+    {"city": "Novosibirsk", "local": "raw/novosibirsk.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=82.9300,55.0300,82.9330,55.0320", "bbox": [82.93, 55.03, 82.933, 55.032], "sha256": "db386a866533970f584c5e4299a0adccc245a9f71074861d6c4c861803059ce1"},
+    {"city": "Perm", "local": "raw/perm.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.2400,58.0100,56.2430,58.0120", "bbox": [56.24, 58.01, 56.243, 58.012], "sha256": "9978fa439e9f84839396989ceceaa0c24d349045513f3b6c88b74b29a56b4279"},
+    {"city": "Chelyabinsk", "local": "raw/chelyabinsk.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=61.4000,55.1450,61.4030,55.1470", "bbox": [61.4, 55.145, 61.403, 55.147], "sha256": "a0fee3a36de1bb33d60a50b1badf5ca9c444f743995b717f7e53569d92573c97"},
+    {"city": "Samara", "local": "raw/samara.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=50.1000,53.2000,50.1030,53.2020", "bbox": [50.1, 53.2, 50.103, 53.202], "sha256": "491384f0cab1e7beddb122a70d992b258680ccc93019efb11d0d28994f5be2a2"},
+    {"city": "Rostov-on-Don", "local": "raw/rostov-on-don.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=39.7000,47.2300,39.7030,47.2320", "bbox": [39.7, 47.23, 39.703, 47.232], "sha256": "b4de06ddb1140a38450afbc18c56023bce1ace960817cdd80a4a904bf779c75d"},
+    {"city": "Ufa", "local": "raw/ufa.osm", "url": "https://api.openstreetmap.org/api/0.6/map?bbox=55.9200,54.7200,55.9230,54.7220", "bbox": [55.92, 54.72, 55.923, 54.722], "sha256": "e9a5f5f8c70105c70a2bf874d72ce6d5ced750510de0e880bda92cea4f038305"}
+  ]
+}

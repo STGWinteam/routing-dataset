@@ -1,0 +1,217 @@
+{
+  "baseline_no_edits_under_true_graph": {
+    "disconnected_legs": 0,
+    "feasible": 18,
+    "missed_windows": 0,
+    "n_rows": 18,
+    "orders_served": 450,
+    "orders_total": 450,
+    "unreached_orders": 0,
+    "unserved_orders": 0
+  },
+  "heuristic": "deterministic greedy cheapest-insertion; feasible construction, NOT a proven optimum",
+  "invalid_ids": [
+    "district-32-base",
+    "district-32-road",
+    "district-32-deadline",
+    "district-33-base",
+    "district-33-deadline",
+    "district-34-base",
+    "district-34-road",
+    "district-34-deadline",
+    "district-35-base",
+    "district-35-road",
+    "district-35-deadline",
+    "district-36-base",
+    "district-36-road",
+    "district-36-deadline"
+  ],
+  "invalid_predictions_excluded": 14,
+  "model_edits_source": "only predictions that parse as valid JSON via evaluate.parse_prediction",
+  "note": "baseline = plan on the unmodified true graph under ground truth; model = plan under VALID predicted edits under the same ground truth. Scenario rows restricted to the holdout test split; invalid outputs excluded, never substituted as no-edit answers.",
+  "per_row": [
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-31-base",
+      "model_edits": {
+        "closed_edges": [
+          "e01",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09",
+          "e10",
+          "e11",
+          "e12",
+          "e13",
+          "e14",
+          "e15",
+          "e16",
+          "e17",
+          "e18",
+          "e19",
+          "e20",
+          "e21",
+          "e22",
+          "e23",
+          "e24",
+          "e25"
+        ],
+        "deadline_updates": {}
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 0,
+        "orders_total": 26,
+        "status": "infeasible",
+        "unreached_orders": 0,
+        "unserved_orders": 26
+      },
+      "variant": "base"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-31-road",
+      "model_edits": {
+        "closed_edges": [
+          "e05"
+        ],
+        "deadline_updates": {
+          "e01": 22
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-31-deadline",
+      "model_edits": {
+        "closed_edges": [
+          "e01",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09",
+          "e10",
+          "e11",
+          "e12",
+          "e13",
+          "e14",
+          "e15",
+          "e16",
+          "e17",
+          "e18",
+          "e19",
+          "e20",
+          "e21",
+          "e22",
+          "e23",
+          "e24",
+          "e25"
+        ],
+        "deadline_updates": {
+          "o04": 884
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 0,
+        "orders_total": 26,
+        "status": "infeasible",
+        "unreached_orders": 0,
+        "unserved_orders": 26
+      },
+      "variant": "deadline"
+    },
+    {
+      "baseline_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "id": "district-33-road",
+      "model_edits": {
+        "closed_edges": [
+          "e06"
+        ],
+        "deadline_updates": {
+          "e01": 12
+        }
+      },
+      "prediction_error": null,
+      "valid_model_edits_under_true_graph": {
+        "disconnected_legs": 0,
+        "missed_windows": 0,
+        "orders_served": 24,
+        "orders_total": 24,
+        "status": "feasible",
+        "unreached_orders": 0,
+        "unserved_orders": 0
+      },
+      "variant": "road"
+    }
+  ],
+  "phase": "baseline_synthetic",
+  "routing_script": "src/routing.py",
+  "scenario_scope": "split=test only (18 rows)",
+  "unmatched_prediction_ids": [],
+  "valid_model_edits_under_true_graph": {
+    "disconnected_legs": 0,
+    "feasible": 2,
+    "missed_windows": 0,
+    "n_rows": 4,
+    "orders_served": 50,
+    "orders_total": 102,
+    "unreached_orders": 0,
+    "unserved_orders": 52
+  },
+  "valid_predictions_used": 4
+}

@@ -1,0 +1,134 @@
+{
+  "arm_counts": {
+    "random": 3,
+    "targeted": 3
+  },
+  "axis_overlap_tradeoff_by_arm": {
+    "random": {
+      "both_high": 2,
+      "effect_only": 1
+    },
+    "targeted": {
+      "both_high": 3
+    }
+  },
+  "axis_overlap_tradeoff_pool": {
+    "both_high": 157,
+    "both_low": 4,
+    "effect_median": 0.3,
+    "effect_only": 158,
+    "n": 324,
+    "overlap_both_high": 157,
+    "tradeoff": 163,
+    "visual_median": 0.3498,
+    "visual_only": 5
+  },
+  "counts": {
+    "groups": 6,
+    "rows": 18,
+    "train_random": 12,
+    "train_targeted": 12
+  },
+  "failure_class_counts": {
+    "random": {
+      "label_crowding": 1,
+      "short_edge": 2
+    },
+    "targeted": {
+      "label_crowding": 1,
+      "short_edge": 1,
+      "weak_red_signal": 1
+    }
+  },
+  "no_model_claims": "No model inference, training or MLX execution was performed. No causal claim about Qwen or any VLM is made: a matched training arm is required before such a claim. All plans come from the deterministic greedy heuristic in routing.py, not proven optima. The alternate-mark same-district comparison is only RECORDED, not rendered or evaluated.",
+  "pool": {
+    "seed": 7331,
+    "selection_used_hardness": true,
+    "size": 80
+  },
+  "realized_features": {
+    "random": {
+      "branch_ambiguity": {
+        "max": 7,
+        "mean": 6.667,
+        "min": 6
+      },
+      "label_crowding": {
+        "max": 0,
+        "mean": 0.0,
+        "min": 0
+      },
+      "legend_proximity": {
+        "max": 940.574,
+        "mean": 878.694,
+        "min": 843.725
+      },
+      "short_edge": {
+        "max": 487.117,
+        "mean": 293.145,
+        "min": 183.852
+      },
+      "weak_red_signal": {
+        "max": 3494,
+        "mean": 2196.667,
+        "min": 1435
+      }
+    },
+    "targeted": {
+      "branch_ambiguity": {
+        "max": 9,
+        "mean": 7.0,
+        "min": 6
+      },
+      "label_crowding": {
+        "max": 0,
+        "mean": 0.0,
+        "min": 0
+      },
+      "legend_proximity": {
+        "max": 952.973,
+        "mean": 887.754,
+        "min": 854.172
+      },
+      "short_edge": {
+        "max": 347.561,
+        "mean": 250.57,
+        "min": 194.536
+      },
+      "weak_red_signal": {
+        "max": 2695,
+        "mean": 1933.667,
+        "min": 1545
+      }
+    }
+  },
+  "rejections": {
+    "base_plan_infeasible": 26,
+    "district_no_qualified_edge": 12,
+    "edge_not_qualified": 256
+  },
+  "routing_effect": {
+    "random": {
+      "gold_all_served_groups": 3,
+      "gold_feasible_groups": 3,
+      "groups": 3,
+      "mean_replan_travel_delta_minutes": 2.667,
+      "missed_orders_total": 4,
+      "original_with_disconnected": 0,
+      "original_with_missed_windows": 3,
+      "verified_on_actual_closed_edge_only": true
+    },
+    "targeted": {
+      "gold_all_served_groups": 3,
+      "gold_feasible_groups": 3,
+      "groups": 3,
+      "mean_replan_travel_delta_minutes": 46.0,
+      "missed_orders_total": 3,
+      "original_with_disconnected": 0,
+      "original_with_missed_windows": 3,
+      "verified_on_actual_closed_edge_only": true
+    }
+  },
+  "split": "val",
+  "wall_seconds": 37.37743075
+}

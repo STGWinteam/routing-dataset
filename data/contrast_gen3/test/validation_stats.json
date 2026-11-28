@@ -1,0 +1,112 @@
+{
+  "consequence_counts": {
+    "contrasting": 32,
+    "ordinary": 8
+  },
+  "groups": 10,
+  "groups_detail": [
+    {
+      "diff_fractions": {
+        "base_road": 0.01507,
+        "base_road_shift": 0.01089,
+        "road_road_shift": 0.06447
+      },
+      "pair_id": "contrast-g3-e-001-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01023,
+        "base_road_shift": 0.00879,
+        "road_road_shift": 0.02134
+      },
+      "pair_id": "contrast-g3-e-002-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00924,
+        "base_road_shift": 0.00811,
+        "road_road_shift": 0.03506
+      },
+      "pair_id": "contrast-g3-e-003-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01391,
+        "base_road_shift": 0.00389,
+        "road_road_shift": 0.01887
+      },
+      "pair_id": "contrast-g3-e-004-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00364,
+        "base_road_shift": 0.00977,
+        "road_road_shift": 0.01689
+      },
+      "pair_id": "contrast-g3-e-005-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00941,
+        "base_road_shift": 0.00765,
+        "road_road_shift": 0.03886
+      },
+      "pair_id": "contrast-g3-e-006-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00941,
+        "base_road_shift": 0.00899,
+        "road_road_shift": 0.04047
+      },
+      "pair_id": "contrast-g3-e-007-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01282,
+        "base_road_shift": 0.00751,
+        "road_road_shift": 0.04743
+      },
+      "pair_id": "contrast-g3-e-008-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00958,
+        "base_road_shift": 0.01129,
+        "road_road_shift": 0.05184
+      },
+      "pair_id": "contrast-g3-e-009-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01008,
+        "base_road_shift": 0.01083,
+        "road_road_shift": 0.0529
+      },
+      "pair_id": "contrast-g3-e-010-pair",
+      "problems": []
+    }
+  ],
+  "layout_counts": {
+    "irregular": 20,
+    "regular": 20
+  },
+  "problems": [],
+  "rows": 40,
+  "split": "test",
+  "variants": {
+    "base": 10,
+    "deadline": 10,
+    "road": 10,
+    "road_shift": 10
+  }
+}

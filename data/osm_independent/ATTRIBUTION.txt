@@ -1,0 +1,26 @@
+Stage-2 evaluation dataset derived from OpenStreetMap data.
+Attribution: © OpenStreetMap contributors
+License: Open Database License (ODbL) 1.0 - https://opendatacommons.org/licenses/odbl/1-0/
+Copyright notice: https://www.openstreetmap.org/copyright
+
+Sources (sha256 of the exact extract used):
+  - osm-ekaterinburg: ./data/osm_independent/raw/ekaterinburg.osm (45efdf691844201cabe324ef6441c87ef9d5d4b41e6d6bfc5542f58233b67938)
+  - osm-nizhny-novgorod: ./data/osm_independent/raw/nizhny-novgorod.osm (e60203f413a75de60d11952a24cf519a0e7a677bc055047976a93e03b1ba963c)
+  - osm-novosibirsk: ./data/osm_independent/raw/novosibirsk.osm (db386a866533970f584c5e4299a0adccc245a9f71074861d6c4c861803059ce1)
+  - osm-perm: ./data/osm_independent/raw/perm.osm (9978fa439e9f84839396989ceceaa0c24d349045513f3b6c88b74b29a56b4279)
+  - osm-chelyabinsk: ./data/osm_independent/raw/chelyabinsk.osm (a0fee3a36de1bb33d60a50b1badf5ca9c444f743995b717f7e53569d92573c97)
+  - osm-samara: ./data/osm_independent/raw/samara.osm (491384f0cab1e7beddb122a70d992b258680ccc93019efb11d0d28994f5be2a2)
+  - osm-rostov-on-don: ./data/osm_independent/raw/rostov-on-don.osm (b4de06ddb1140a38450afbc18c56023bce1ace960817cdd80a4a904bf779c75d)
+  - osm-ufa: ./data/osm_independent/raw/ufa.osm (e9a5f5f8c70105c70a2bf874d72ce6d5ced750510de0e880bda92cea4f038305)
+
+Limitations:
+
+  - Исходная сеть дорог направленная: way с oneway=yes/1/true/-1/reverse ИСКЛЮЧАЮТСЯ; остальные пути считаются двусторонними; поворотные ограничения и запреты разворота не моделируются.
+  - Доступ: исключаются только ЯВНО тегированные access/motor_vehicle/vehicle=no/private/restricted/customers/destination; некартографированные ограничения неизвестны.
+  - Время: минуты = округлённая длина сегмента / (скорость класса или явный maxspeed); нет живого трафика, нет зависимости от времени суток, нет реальных измерений проезда.
+  - Заказы, курьеры, временные окна, закрытия рёбер и сдвиги сроков — СИНТЕТИЧЕСКИЕ; никаких реальных заказов, клиентов, адресов или данных СДЭК.
+  - Граф — небольшой связанный срез вокруг детерминированного стартового узла, не вся сеть; параллельные way схлопываются до fastest; тупики сохраняются.
+  - Идентификаторы узлов/рёбер назначаются этим импортёром и устойчивы только при том же hash выгрузки, seed и параметрах; scenario — метаданные, не вход модели.
+  - Данные OSM © OpenStreetMap contributors, лицензия ODbL 1.0; производные PNG/граф должны сохранять атрибуцию.
+  - Живая выгрузка необязательна и может быть недоступна; поддерживаются офлайн OSM XML, GeoJSON и Overpass JSON; никакого массового скрапинга и платных сервисов.
+  - Проекция локальная равномерноугольная с сохранением пропорций; геометрия — centerline, без полос, высот и тротуаров.

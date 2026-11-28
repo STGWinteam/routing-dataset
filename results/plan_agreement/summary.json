@@ -1,0 +1,3196 @@
+{
+  "baselines": {
+    "gen2_final_30": {
+      "gold": {
+        "eval_feasible": 27,
+        "eval_infeasible": 3,
+        "n": 30,
+        "plan_feasible": 27,
+        "plan_infeasible": 3,
+        "sum_missed_windows": 0,
+        "sum_on_time_orders": 758,
+        "sum_unreached_orders": 0,
+        "sum_unserved_orders": 4
+      },
+      "noedit": {
+        "eval_feasible": 16,
+        "eval_infeasible": 14,
+        "n": 30,
+        "plan_feasible": 30,
+        "sum_missed_windows": 28,
+        "sum_on_time_orders": 734,
+        "sum_unreached_orders": 0,
+        "sum_unserved_orders": 0
+      }
+    },
+    "gen3_osm_24": {
+      "gold": {
+        "eval_feasible": 18,
+        "eval_infeasible": 6,
+        "n": 24,
+        "plan_feasible": 18,
+        "plan_infeasible": 6,
+        "sum_missed_windows": 0,
+        "sum_on_time_orders": 544,
+        "sum_unreached_orders": 0,
+        "sum_unserved_orders": 26
+      },
+      "noedit": {
+        "eval_feasible": 18,
+        "eval_infeasible": 6,
+        "n": 24,
+        "plan_feasible": 24,
+        "sum_missed_windows": 0,
+        "sum_on_time_orders": 501,
+        "sum_unreached_orders": 69,
+        "sum_unserved_orders": 0
+      }
+    },
+    "gen3_synthetic_40": {
+      "gold": {
+        "eval_feasible": 39,
+        "eval_infeasible": 1,
+        "n": 40,
+        "plan_feasible": 39,
+        "plan_infeasible": 1,
+        "sum_missed_windows": 0,
+        "sum_on_time_orders": 958,
+        "sum_unreached_orders": 0,
+        "sum_unserved_orders": 2
+      },
+      "noedit": {
+        "eval_feasible": 27,
+        "eval_infeasible": 13,
+        "n": 40,
+        "plan_feasible": 40,
+        "sum_missed_windows": 20,
+        "sum_on_time_orders": 940,
+        "sum_unreached_orders": 0,
+        "sum_unserved_orders": 0
+      }
+    }
+  },
+  "datasets": {
+    "gen2_final_30": {
+      "gen1": {
+        "N_overall": 30,
+        "adapter": "gen1",
+        "changed_rows": {
+          "N": 20,
+          "diff_plan": 5,
+          "exact_fields": 15,
+          "not_exact_fields": 5,
+          "same_plan": 15
+        },
+        "dataset": "gen2_final_30",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 9,
+          "d_on_time_orders": -9,
+          "d_on_time_vs_noedit": 15,
+          "d_unreached_orders": 0,
+          "d_unserved_orders": 0
+        },
+        "exact_fields": 25,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 25,
+          "notexact_diff": 5
+        },
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -3,
+              "gold_edits": {
+                "closed_edges": [
+                  "e05"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 343,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-002-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e15"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 3,
+                "on_time_orders": 22,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "infeasible",
+                "total_travel_minutes": 398,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -3,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 30,
+                "orders_served": 30,
+                "orders_total": 30,
+                "status": "feasible",
+                "total_travel_minutes": 382,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-005-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 3,
+                "on_time_orders": 27,
+                "orders_served": 30,
+                "orders_total": 30,
+                "status": "infeasible",
+                "total_travel_minutes": 459,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -1,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 284,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-001-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e10"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 1,
+                "on_time_orders": 24,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "infeasible",
+                "total_travel_minutes": 329,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -1,
+              "gold_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 20,
+                "orders_served": 20,
+                "orders_total": 20,
+                "status": "feasible",
+                "total_travel_minutes": 434,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-006-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 1,
+                "on_time_orders": 19,
+                "orders_served": 20,
+                "orders_total": 20,
+                "status": "infeasible",
+                "total_travel_minutes": 416,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -1,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 27,
+                "orders_served": 27,
+                "orders_total": 27,
+                "status": "feasible",
+                "total_travel_minutes": 371,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-007-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 1,
+                "on_time_orders": 26,
+                "orders_served": 27,
+                "orders_total": 27,
+                "status": "infeasible",
+                "total_travel_minutes": 456,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 27,
+          "gold_infeasible": 3,
+          "noedit_feasible": 16,
+          "noedit_infeasible": 14,
+          "pred_feasible": 22,
+          "pred_infeasible": 8
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 25,
+          "ontime_worse": 5
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 758,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 4,
+          "noedit_missed_windows": 28,
+          "noedit_on_time_orders": 734,
+          "noedit_unreached_orders": 0,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 9,
+          "pred_on_time_orders": 749,
+          "pred_unreached_orders": 0,
+          "pred_unserved_orders": 4
+        },
+        "rejected": 0,
+        "rejection_reasons": {},
+        "same_plan": 25,
+        "schema_check": {
+          "raw_predictions_found": 30,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/adaptive/gen1_final_structured.jsonl",
+        "valid_denominator": 30
+      },
+      "gen2_random": {
+        "N_overall": 30,
+        "adapter": "gen2_random",
+        "changed_rows": {
+          "N": 20,
+          "diff_plan": 2,
+          "exact_fields": 18,
+          "not_exact_fields": 2,
+          "same_plan": 18
+        },
+        "dataset": "gen2_final_30",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 2,
+          "d_on_time_orders": -2,
+          "d_on_time_vs_noedit": 22,
+          "d_unreached_orders": 0,
+          "d_unserved_orders": 0
+        },
+        "exact_fields": 28,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 28,
+          "notexact_diff": 2
+        },
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -1,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 27,
+                "orders_served": 27,
+                "orders_total": 27,
+                "status": "feasible",
+                "total_travel_minutes": 371,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-007-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 1,
+                "on_time_orders": 26,
+                "orders_served": 27,
+                "orders_total": 27,
+                "status": "infeasible",
+                "total_travel_minutes": 456,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -1,
+              "gold_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 21,
+                "orders_served": 21,
+                "orders_total": 21,
+                "status": "feasible",
+                "total_travel_minutes": 426,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-008-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 1,
+                "on_time_orders": 20,
+                "orders_served": 21,
+                "orders_total": 21,
+                "status": "infeasible",
+                "total_travel_minutes": 464,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 287,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-001-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 287,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 530
+                }
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 322,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-001-deadline",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 530
+                }
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 322,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "deadline"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 284,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-001-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 284,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 27,
+          "gold_infeasible": 3,
+          "noedit_feasible": 16,
+          "noedit_infeasible": 14,
+          "pred_feasible": 25,
+          "pred_infeasible": 5
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 28,
+          "ontime_worse": 2
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 758,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 4,
+          "noedit_missed_windows": 28,
+          "noedit_on_time_orders": 734,
+          "noedit_unreached_orders": 0,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 2,
+          "pred_on_time_orders": 756,
+          "pred_unreached_orders": 0,
+          "pred_unserved_orders": 4
+        },
+        "rejected": 0,
+        "rejection_reasons": {},
+        "same_plan": 28,
+        "schema_check": {
+          "raw_predictions_found": 30,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/adaptive/gen2_random_final_structured.jsonl",
+        "valid_denominator": 30
+      },
+      "gen2_targeted": {
+        "N_overall": 30,
+        "adapter": "gen2_targeted",
+        "changed_rows": {
+          "N": 20,
+          "diff_plan": 4,
+          "exact_fields": 16,
+          "not_exact_fields": 4,
+          "same_plan": 16
+        },
+        "dataset": "gen2_final_30",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 11,
+          "d_on_time_orders": -13,
+          "d_on_time_vs_noedit": 11,
+          "d_unreached_orders": 0,
+          "d_unserved_orders": 2
+        },
+        "exact_fields": 26,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 26,
+          "notexact_diff": 4
+        },
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -7,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 29,
+                "orders_served": 29,
+                "orders_total": 29,
+                "status": "feasible",
+                "total_travel_minutes": 355,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-009-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 7,
+                "on_time_orders": 22,
+                "orders_served": 29,
+                "orders_total": 29,
+                "status": "infeasible",
+                "total_travel_minutes": 432,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -5,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 30,
+                "orders_served": 30,
+                "orders_total": 30,
+                "status": "feasible",
+                "total_travel_minutes": 382,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-005-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 3,
+                "on_time_orders": 25,
+                "orders_served": 28,
+                "orders_total": 30,
+                "status": "infeasible",
+                "total_travel_minutes": 473,
+                "unreached_orders": 0,
+                "unserved_orders": 2
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -1,
+              "gold_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 21,
+                "orders_served": 21,
+                "orders_total": 21,
+                "status": "feasible",
+                "total_travel_minutes": 426,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-008-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 1,
+                "on_time_orders": 20,
+                "orders_served": 21,
+                "orders_total": 21,
+                "status": "infeasible",
+                "total_travel_minutes": 464,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 287,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-001-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 287,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 530
+                }
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 322,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "adaptive-gen2-f-001-deadline",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 530
+                }
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 25,
+                "status": "feasible",
+                "total_travel_minutes": 322,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "deadline"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 27,
+          "gold_infeasible": 3,
+          "noedit_feasible": 16,
+          "noedit_infeasible": 14,
+          "pred_feasible": 24,
+          "pred_infeasible": 6
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 27,
+          "ontime_worse": 3
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 758,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 4,
+          "noedit_missed_windows": 28,
+          "noedit_on_time_orders": 734,
+          "noedit_unreached_orders": 0,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 11,
+          "pred_on_time_orders": 745,
+          "pred_unreached_orders": 0,
+          "pred_unserved_orders": 6
+        },
+        "rejected": 0,
+        "rejection_reasons": {},
+        "same_plan": 26,
+        "schema_check": {
+          "raw_predictions_found": 30,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/adaptive/gen2_targeted_final_structured.jsonl",
+        "valid_denominator": 30
+      }
+    },
+    "gen3_osm_24": {
+      "gen1": {
+        "N_overall": 24,
+        "adapter": "gen1",
+        "changed_rows": {
+          "N": 16,
+          "diff_plan": 4,
+          "exact_fields": 11,
+          "not_exact_fields": 5,
+          "same_plan": 12
+        },
+        "dataset": "gen3_osm_24",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 0,
+          "d_on_time_orders": -24,
+          "d_on_time_vs_noedit": 19,
+          "d_unreached_orders": 41,
+          "d_unserved_orders": -17
+        },
+        "exact_fields": 19,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 19,
+          "notexact_diff": 4,
+          "notexact_same": 1
+        },
+        "examples": {
+          "notexact_same": [
+            {
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "id": "osm-chelyabinsk-road",
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "plan_signature_text": "k01:[o19,o14,o12,o23,o10,o15,o08] | k02:[o16,o17,o04,o21,o02,o20,o18,o01,o13] | k03:[o09,o22,o05,o06,o11,o07,o03]",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "variant": "road"
+            }
+          ],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -15,
+              "gold_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 30,
+                "status": "infeasible",
+                "total_travel_minutes": 5,
+                "unreached_orders": 0,
+                "unserved_orders": 12
+              },
+              "id": "osm-nizhny-novgorod-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 3,
+                "orders_served": 3,
+                "orders_total": 30,
+                "status": "infeasible",
+                "total_travel_minutes": 1,
+                "unreached_orders": 27,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -7,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 54,
+                "unreached_orders": 0,
+                "unserved_orders": 3
+              },
+              "id": "osm-samara-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 26,
+                "unreached_orders": 10,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -2,
+              "gold_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 20,
+                "status": "infeasible",
+                "total_travel_minutes": 57,
+                "unreached_orders": 0,
+                "unserved_orders": 2
+              },
+              "id": "osm-novosibirsk-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 16,
+                "orders_served": 16,
+                "orders_total": 20,
+                "status": "infeasible",
+                "total_travel_minutes": 47,
+                "unreached_orders": 4,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 921
+                }
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 77,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-deadline",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 921
+                }
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 77,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "deadline"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 18,
+          "gold_infeasible": 6,
+          "noedit_feasible": 18,
+          "noedit_infeasible": 6,
+          "pred_feasible": 18,
+          "pred_infeasible": 6
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 21,
+          "ontime_worse": 3
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 544,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 26,
+          "noedit_missed_windows": 0,
+          "noedit_on_time_orders": 501,
+          "noedit_unreached_orders": 69,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 0,
+          "pred_on_time_orders": 520,
+          "pred_unreached_orders": 41,
+          "pred_unserved_orders": 9
+        },
+        "rejected": 0,
+        "rejection_reasons": {},
+        "same_plan": 20,
+        "schema_check": {
+          "raw_predictions_found": 24,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen1_osm_structured.jsonl",
+        "valid_denominator": 24
+      },
+      "gen2_random": {
+        "N_overall": 24,
+        "adapter": "gen2_random",
+        "changed_rows": {
+          "N": 16,
+          "diff_plan": 2,
+          "exact_fields": 14,
+          "not_exact_fields": 2,
+          "same_plan": 14
+        },
+        "dataset": "gen3_osm_24",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 0,
+          "d_on_time_orders": -7,
+          "d_on_time_vs_noedit": 36,
+          "d_unreached_orders": 10,
+          "d_unserved_orders": -3
+        },
+        "exact_fields": 22,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 22,
+          "notexact_diff": 2
+        },
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -7,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 54,
+                "unreached_orders": 0,
+                "unserved_orders": 3
+              },
+              "id": "osm-samara-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 26,
+                "unreached_orders": 10,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 921
+                }
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 77,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-deadline",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o07": 921
+                }
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 77,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "deadline"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 22,
+                "orders_served": 22,
+                "orders_total": 22,
+                "status": "feasible",
+                "total_travel_minutes": 44,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-ekaterinburg-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 22,
+                "orders_served": 22,
+                "orders_total": 22,
+                "status": "feasible",
+                "total_travel_minutes": 44,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 18,
+          "gold_infeasible": 6,
+          "noedit_feasible": 18,
+          "noedit_infeasible": 6,
+          "pred_feasible": 18,
+          "pred_infeasible": 6
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 23,
+          "ontime_worse": 1
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 544,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 26,
+          "noedit_missed_windows": 0,
+          "noedit_on_time_orders": 501,
+          "noedit_unreached_orders": 69,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 0,
+          "pred_on_time_orders": 537,
+          "pred_unreached_orders": 10,
+          "pred_unserved_orders": 23
+        },
+        "rejected": 0,
+        "rejection_reasons": {},
+        "same_plan": 22,
+        "schema_check": {
+          "raw_predictions_found": 24,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen2_random_osm_structured.jsonl",
+        "valid_denominator": 24
+      },
+      "gen2_targeted": {
+        "N_overall": 24,
+        "adapter": "gen2_targeted",
+        "changed_rows": {
+          "N": 16,
+          "diff_plan": 5,
+          "exact_fields": 10,
+          "not_exact_fields": 6,
+          "same_plan": 11
+        },
+        "dataset": "gen3_osm_24",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 0,
+          "d_on_time_orders": -29,
+          "d_on_time_vs_noedit": 14,
+          "d_unreached_orders": 49,
+          "d_unserved_orders": -20
+        },
+        "exact_fields": 18,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 18,
+          "notexact_diff": 5,
+          "notexact_same": 1
+        },
+        "examples": {
+          "notexact_same": [
+            {
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "id": "osm-chelyabinsk-road",
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "plan_signature_text": "k01:[o19,o14,o12,o23,o10,o15,o08] | k02:[o16,o17,o04,o21,o02,o20,o18,o01,o13] | k03:[o09,o22,o05,o06,o11,o07,o03]",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "variant": "road"
+            }
+          ],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -15,
+              "gold_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 30,
+                "status": "infeasible",
+                "total_travel_minutes": 5,
+                "unreached_orders": 0,
+                "unserved_orders": 12
+              },
+              "id": "osm-nizhny-novgorod-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 3,
+                "orders_served": 3,
+                "orders_total": 30,
+                "status": "infeasible",
+                "total_travel_minutes": 1,
+                "unreached_orders": 27,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -7,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 54,
+                "unreached_orders": 0,
+                "unserved_orders": 3
+              },
+              "id": "osm-samara-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 26,
+                "unreached_orders": 10,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -5,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 22,
+                "orders_served": 22,
+                "orders_total": 25,
+                "status": "infeasible",
+                "total_travel_minutes": 27,
+                "unreached_orders": 0,
+                "unserved_orders": 3
+              },
+              "id": "osm-ufa-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 17,
+                "orders_served": 17,
+                "orders_total": 25,
+                "status": "infeasible",
+                "total_travel_minutes": 19,
+                "unreached_orders": 8,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -2,
+              "gold_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 20,
+                "status": "infeasible",
+                "total_travel_minutes": 57,
+                "unreached_orders": 0,
+                "unserved_orders": 2
+              },
+              "id": "osm-novosibirsk-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 16,
+                "orders_served": 16,
+                "orders_total": 20,
+                "status": "infeasible",
+                "total_travel_minutes": 47,
+                "unreached_orders": 4,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 18,
+          "gold_infeasible": 6,
+          "noedit_feasible": 18,
+          "noedit_infeasible": 6,
+          "pred_feasible": 18,
+          "pred_infeasible": 6
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 20,
+          "ontime_worse": 4
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 544,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 26,
+          "noedit_missed_windows": 0,
+          "noedit_on_time_orders": 501,
+          "noedit_unreached_orders": 69,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 0,
+          "pred_on_time_orders": 515,
+          "pred_unreached_orders": 49,
+          "pred_unserved_orders": 6
+        },
+        "rejected": 0,
+        "rejection_reasons": {},
+        "same_plan": 19,
+        "schema_check": {
+          "raw_predictions_found": 24,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen2_targeted_osm_structured.jsonl",
+        "valid_denominator": 24
+      },
+      "gen3_contrast": {
+        "N_overall": 24,
+        "adapter": "gen3_contrast",
+        "changed_rows": {},
+        "dataset": "gen3_osm_24",
+        "deltas_pred_minus_gold": {},
+        "exact_fields": 0,
+        "exact_vs_plan_crosstab": {},
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": []
+        },
+        "feasibility_rows": {
+          "gold_feasible": 0,
+          "gold_infeasible": 0,
+          "noedit_feasible": 0,
+          "noedit_infeasible": 0,
+          "pred_feasible": 0,
+          "pred_infeasible": 0
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 0,
+          "ontime_worse": 0
+        },
+        "outcome_sums": {},
+        "rejected": 24,
+        "rejection_reasons": {
+          "unknown_edge_id": 8,
+          "unknown_order_id": 16
+        },
+        "same_plan": 0,
+        "schema_check": {
+          "raw_predictions_found": 24,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen3_contrast_osm_structured.jsonl",
+        "valid_denominator": 0
+      },
+      "gen3_control": {
+        "N_overall": 24,
+        "adapter": "gen3_control",
+        "changed_rows": {
+          "N": 14,
+          "diff_plan": 3,
+          "exact_fields": 11,
+          "not_exact_fields": 3,
+          "same_plan": 11
+        },
+        "dataset": "gen3_osm_24",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 0,
+          "d_on_time_orders": -9,
+          "d_on_time_vs_noedit": 34,
+          "d_unreached_orders": 14,
+          "d_unserved_orders": -5
+        },
+        "exact_fields": 19,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 19,
+          "notexact_diff": 3
+        },
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -7,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 25,
+                "orders_served": 25,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 54,
+                "unreached_orders": 0,
+                "unserved_orders": 3
+              },
+              "id": "osm-samara-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 28,
+                "status": "infeasible",
+                "total_travel_minutes": 26,
+                "unreached_orders": 10,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -2,
+              "gold_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 18,
+                "orders_served": 18,
+                "orders_total": 20,
+                "status": "infeasible",
+                "total_travel_minutes": 57,
+                "unreached_orders": 0,
+                "unserved_orders": 2
+              },
+              "id": "osm-novosibirsk-road",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 16,
+                "orders_served": 16,
+                "orders_total": 20,
+                "status": "infeasible",
+                "total_travel_minutes": 47,
+                "unreached_orders": 4,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-chelyabinsk-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 23,
+                "orders_served": 23,
+                "orders_total": 23,
+                "status": "feasible",
+                "total_travel_minutes": 69,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 22,
+                "orders_served": 22,
+                "orders_total": 22,
+                "status": "feasible",
+                "total_travel_minutes": 44,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "osm-ekaterinburg-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 22,
+                "orders_served": 22,
+                "orders_total": 22,
+                "status": "feasible",
+                "total_travel_minutes": 44,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 16,
+          "gold_infeasible": 6,
+          "noedit_feasible": 16,
+          "noedit_infeasible": 6,
+          "pred_feasible": 16,
+          "pred_infeasible": 6
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 20,
+          "ontime_worse": 2
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 501,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 26,
+          "noedit_missed_windows": 0,
+          "noedit_on_time_orders": 458,
+          "noedit_unreached_orders": 69,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 0,
+          "pred_on_time_orders": 492,
+          "pred_unreached_orders": 14,
+          "pred_unserved_orders": 21
+        },
+        "rejected": 2,
+        "rejection_reasons": {
+          "invalid_status:parse_error": 2
+        },
+        "same_plan": 19,
+        "schema_check": {
+          "raw_predictions_found": 24,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen3_control_osm_structured.jsonl",
+        "valid_denominator": 22
+      }
+    },
+    "gen3_synthetic_40": {
+      "gen2_random": {
+        "N_overall": 40,
+        "adapter": "gen2_random",
+        "changed_rows": {
+          "N": 30,
+          "diff_plan": 5,
+          "exact_fields": 24,
+          "not_exact_fields": 6,
+          "same_plan": 25
+        },
+        "dataset": "gen3_synthetic_40",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 3,
+          "d_on_time_orders": -3,
+          "d_on_time_vs_noedit": 15,
+          "d_unreached_orders": 0,
+          "d_unserved_orders": 0
+        },
+        "exact_fields": 34,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 34,
+          "notexact_diff": 5,
+          "notexact_same": 1
+        },
+        "examples": {
+          "notexact_same": [
+            {
+              "gold_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "id": "contrast-g3-e-007-road",
+              "missed_windows": 0,
+              "on_time_orders": 22,
+              "plan_signature_text": "k01:[o11,o03,o13,o08,o02,o06,o12,o20,o10,o14] | k02:[o09,o17,o01,o05,o22,o19,o04,o07] | k03:[o15,o16,o21,o18]",
+              "pred_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "variant": "road"
+            }
+          ],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": -2,
+              "gold_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 26,
+                "orders_served": 26,
+                "orders_total": 26,
+                "status": "feasible",
+                "total_travel_minutes": 377,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-005-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 2,
+                "on_time_orders": 24,
+                "orders_served": 26,
+                "orders_total": 26,
+                "status": "infeasible",
+                "total_travel_minutes": 397,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": -1,
+              "gold_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 21,
+                "orders_served": 21,
+                "orders_total": 21,
+                "status": "feasible",
+                "total_travel_minutes": 373,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-004-road_shift",
+              "pred_edits": {
+                "closed_edges": [
+                  "e02"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 1,
+                "on_time_orders": 20,
+                "orders_served": 21,
+                "orders_total": 21,
+                "status": "infeasible",
+                "total_travel_minutes": 405,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road_shift"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-001-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o09": 642
+                }
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-001-deadline",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o09": 642
+                }
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "deadline"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-001-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 483,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 39,
+          "gold_infeasible": 1,
+          "noedit_feasible": 27,
+          "noedit_infeasible": 13,
+          "pred_feasible": 37,
+          "pred_infeasible": 3
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 38,
+          "ontime_worse": 2
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 958,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 2,
+          "noedit_missed_windows": 20,
+          "noedit_on_time_orders": 940,
+          "noedit_unreached_orders": 0,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 3,
+          "pred_on_time_orders": 955,
+          "pred_unreached_orders": 0,
+          "pred_unserved_orders": 2
+        },
+        "rejected": 0,
+        "rejection_reasons": {},
+        "same_plan": 35,
+        "schema_check": {
+          "raw_predictions_found": 40,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen2_random_synthetic_structured.jsonl",
+        "valid_denominator": 40
+      },
+      "gen3_contrast": {
+        "N_overall": 40,
+        "adapter": "gen3_contrast",
+        "changed_rows": {},
+        "dataset": "gen3_synthetic_40",
+        "deltas_pred_minus_gold": {},
+        "exact_fields": 0,
+        "exact_vs_plan_crosstab": {},
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": []
+        },
+        "feasibility_rows": {
+          "gold_feasible": 0,
+          "gold_infeasible": 0,
+          "noedit_feasible": 0,
+          "noedit_infeasible": 0,
+          "pred_feasible": 0,
+          "pred_infeasible": 0
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 0,
+          "ontime_worse": 0
+        },
+        "outcome_sums": {},
+        "rejected": 40,
+        "rejection_reasons": {
+          "invalid_status:parse_error": 2,
+          "unknown_edge_id": 10,
+          "unknown_order_id": 28
+        },
+        "same_plan": 0,
+        "schema_check": {
+          "raw_predictions_found": 40,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen3_contrast_synthetic_structured.jsonl",
+        "valid_denominator": 0
+      },
+      "gen3_control": {
+        "N_overall": 40,
+        "adapter": "gen3_control",
+        "changed_rows": {
+          "N": 21,
+          "diff_plan": 1,
+          "exact_fields": 20,
+          "not_exact_fields": 1,
+          "same_plan": 20
+        },
+        "dataset": "gen3_synthetic_40",
+        "deltas_pred_minus_gold": {
+          "d_missed_windows": 0,
+          "d_on_time_orders": 0,
+          "d_on_time_vs_noedit": 14,
+          "d_unreached_orders": 0,
+          "d_unserved_orders": 0
+        },
+        "exact_fields": 30,
+        "exact_vs_plan_crosstab": {
+          "exact_same": 30,
+          "notexact_diff": 1
+        },
+        "examples": {
+          "notexact_same": [],
+          "worst_on_time_drop": [
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-001-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o09": 642
+                }
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-001-deadline",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {
+                  "o09": 642
+                }
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "deadline"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [
+                  "e03"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 445,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-001-road",
+              "pred_edits": {
+                "closed_edges": [
+                  "e04"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 483,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 493,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-001-road_shift",
+              "pred_edits": {
+                "closed_edges": [
+                  "e01"
+                ],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 24,
+                "orders_served": 24,
+                "orders_total": 24,
+                "status": "feasible",
+                "total_travel_minutes": 493,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "road_shift"
+            },
+            {
+              "delta_on_time": 0,
+              "gold_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "gold_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 20,
+                "orders_served": 20,
+                "orders_total": 20,
+                "status": "feasible",
+                "total_travel_minutes": 282,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "id": "contrast-g3-e-002-base",
+              "pred_edits": {
+                "closed_edges": [],
+                "deadline_updates": {}
+              },
+              "pred_outcome": {
+                "missed_windows": 0,
+                "on_time_orders": 20,
+                "orders_served": 20,
+                "orders_total": 20,
+                "status": "feasible",
+                "total_travel_minutes": 282,
+                "unreached_orders": 0,
+                "unserved_orders": 0
+              },
+              "variant": "base"
+            }
+          ]
+        },
+        "feasibility_rows": {
+          "gold_feasible": 31,
+          "gold_infeasible": 0,
+          "noedit_feasible": 22,
+          "noedit_infeasible": 9,
+          "pred_feasible": 31,
+          "pred_infeasible": 0
+        },
+        "on_time_delta_distribution": {
+          "ontime_better": 0,
+          "ontime_same": 31,
+          "ontime_worse": 0
+        },
+        "outcome_sums": {
+          "gold_missed_windows": 0,
+          "gold_on_time_orders": 740,
+          "gold_unreached_orders": 0,
+          "gold_unserved_orders": 0,
+          "noedit_missed_windows": 14,
+          "noedit_on_time_orders": 726,
+          "noedit_unreached_orders": 0,
+          "noedit_unserved_orders": 0,
+          "pred_missed_windows": 0,
+          "pred_on_time_orders": 740,
+          "pred_unreached_orders": 0,
+          "pred_unserved_orders": 0
+        },
+        "rejected": 9,
+        "rejection_reasons": {
+          "invalid_status:schema_error": 9
+        },
+        "same_plan": 30,
+        "schema_check": {
+          "raw_predictions_found": 40,
+          "structured_vs_raw_mismatches": 0,
+          "structured_vs_scenario_gold_mismatches": 0
+        },
+        "structured_file": "results/gen3/gen3_control_synthetic_structured.jsonl",
+        "valid_denominator": 31
+      }
+    }
+  },
+  "gen2_random_focus": [
+    {
+      "N_overall": 40,
+      "adapter": "gen2_random",
+      "changed_rows": {
+        "N": 30,
+        "diff_plan": 5,
+        "exact_fields": 24,
+        "not_exact_fields": 6,
+        "same_plan": 25
+      },
+      "dataset": "gen3_synthetic_40",
+      "deltas_pred_minus_gold": {
+        "d_missed_windows": 3,
+        "d_on_time_orders": -3,
+        "d_on_time_vs_noedit": 15,
+        "d_unreached_orders": 0,
+        "d_unserved_orders": 0
+      },
+      "exact_fields": 34,
+      "exact_vs_plan_crosstab": {
+        "exact_same": 34,
+        "notexact_diff": 5,
+        "notexact_same": 1
+      },
+      "examples": {
+        "notexact_same": [
+          {
+            "gold_edits": {
+              "closed_edges": [
+                "e01"
+              ],
+              "deadline_updates": {}
+            },
+            "id": "contrast-g3-e-007-road",
+            "missed_windows": 0,
+            "on_time_orders": 22,
+            "plan_signature_text": "k01:[o11,o03,o13,o08,o02,o06,o12,o20,o10,o14] | k02:[o09,o17,o01,o05,o22,o19,o04,o07] | k03:[o15,o16,o21,o18]",
+            "pred_edits": {
+              "closed_edges": [
+                "e03"
+              ],
+              "deadline_updates": {}
+            },
+            "variant": "road"
+          }
+        ],
+        "worst_on_time_drop": [
+          {
+            "delta_on_time": -2,
+            "gold_edits": {
+              "closed_edges": [
+                "e02"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 26,
+              "orders_served": 26,
+              "orders_total": 26,
+              "status": "feasible",
+              "total_travel_minutes": 377,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "contrast-g3-e-005-road",
+            "pred_edits": {
+              "closed_edges": [
+                "e03"
+              ],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 2,
+              "on_time_orders": 24,
+              "orders_served": 26,
+              "orders_total": 26,
+              "status": "infeasible",
+              "total_travel_minutes": 397,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "road"
+          },
+          {
+            "delta_on_time": -1,
+            "gold_edits": {
+              "closed_edges": [
+                "e01"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 21,
+              "orders_served": 21,
+              "orders_total": 21,
+              "status": "feasible",
+              "total_travel_minutes": 373,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "contrast-g3-e-004-road_shift",
+            "pred_edits": {
+              "closed_edges": [
+                "e02"
+              ],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 1,
+              "on_time_orders": 20,
+              "orders_served": 21,
+              "orders_total": 21,
+              "status": "infeasible",
+              "total_travel_minutes": 405,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "road_shift"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 24,
+              "orders_served": 24,
+              "orders_total": 24,
+              "status": "feasible",
+              "total_travel_minutes": 445,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "contrast-g3-e-001-base",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 24,
+              "orders_served": 24,
+              "orders_total": 24,
+              "status": "feasible",
+              "total_travel_minutes": 445,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "base"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [],
+              "deadline_updates": {
+                "o09": 642
+              }
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 24,
+              "orders_served": 24,
+              "orders_total": 24,
+              "status": "feasible",
+              "total_travel_minutes": 445,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "contrast-g3-e-001-deadline",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {
+                "o09": 642
+              }
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 24,
+              "orders_served": 24,
+              "orders_total": 24,
+              "status": "feasible",
+              "total_travel_minutes": 445,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "deadline"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [
+                "e03"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 24,
+              "orders_served": 24,
+              "orders_total": 24,
+              "status": "feasible",
+              "total_travel_minutes": 445,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "contrast-g3-e-001-road",
+            "pred_edits": {
+              "closed_edges": [
+                "e04"
+              ],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 24,
+              "orders_served": 24,
+              "orders_total": 24,
+              "status": "feasible",
+              "total_travel_minutes": 483,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "road"
+          }
+        ]
+      },
+      "feasibility_rows": {
+        "gold_feasible": 39,
+        "gold_infeasible": 1,
+        "noedit_feasible": 27,
+        "noedit_infeasible": 13,
+        "pred_feasible": 37,
+        "pred_infeasible": 3
+      },
+      "on_time_delta_distribution": {
+        "ontime_better": 0,
+        "ontime_same": 38,
+        "ontime_worse": 2
+      },
+      "outcome_sums": {
+        "gold_missed_windows": 0,
+        "gold_on_time_orders": 958,
+        "gold_unreached_orders": 0,
+        "gold_unserved_orders": 2,
+        "noedit_missed_windows": 20,
+        "noedit_on_time_orders": 940,
+        "noedit_unreached_orders": 0,
+        "noedit_unserved_orders": 0,
+        "pred_missed_windows": 3,
+        "pred_on_time_orders": 955,
+        "pred_unreached_orders": 0,
+        "pred_unserved_orders": 2
+      },
+      "rejected": 0,
+      "rejection_reasons": {},
+      "same_plan": 35,
+      "schema_check": {
+        "raw_predictions_found": 40,
+        "structured_vs_raw_mismatches": 0,
+        "structured_vs_scenario_gold_mismatches": 0
+      },
+      "structured_file": "results/gen3/gen2_random_synthetic_structured.jsonl",
+      "valid_denominator": 40
+    },
+    {
+      "N_overall": 24,
+      "adapter": "gen2_random",
+      "changed_rows": {
+        "N": 16,
+        "diff_plan": 2,
+        "exact_fields": 14,
+        "not_exact_fields": 2,
+        "same_plan": 14
+      },
+      "dataset": "gen3_osm_24",
+      "deltas_pred_minus_gold": {
+        "d_missed_windows": 0,
+        "d_on_time_orders": -7,
+        "d_on_time_vs_noedit": 36,
+        "d_unreached_orders": 10,
+        "d_unserved_orders": -3
+      },
+      "exact_fields": 22,
+      "exact_vs_plan_crosstab": {
+        "exact_same": 22,
+        "notexact_diff": 2
+      },
+      "examples": {
+        "notexact_same": [],
+        "worst_on_time_drop": [
+          {
+            "delta_on_time": -7,
+            "gold_edits": {
+              "closed_edges": [
+                "e04"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 25,
+              "orders_served": 25,
+              "orders_total": 28,
+              "status": "infeasible",
+              "total_travel_minutes": 54,
+              "unreached_orders": 0,
+              "unserved_orders": 3
+            },
+            "id": "osm-samara-road",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 18,
+              "orders_served": 18,
+              "orders_total": 28,
+              "status": "infeasible",
+              "total_travel_minutes": 26,
+              "unreached_orders": 10,
+              "unserved_orders": 0
+            },
+            "variant": "road"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "orders_served": 23,
+              "orders_total": 23,
+              "status": "feasible",
+              "total_travel_minutes": 69,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "osm-chelyabinsk-base",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "orders_served": 23,
+              "orders_total": 23,
+              "status": "feasible",
+              "total_travel_minutes": 69,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "base"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [],
+              "deadline_updates": {
+                "o07": 921
+              }
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "orders_served": 23,
+              "orders_total": 23,
+              "status": "feasible",
+              "total_travel_minutes": 77,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "osm-chelyabinsk-deadline",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {
+                "o07": 921
+              }
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "orders_served": 23,
+              "orders_total": 23,
+              "status": "feasible",
+              "total_travel_minutes": 77,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "deadline"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [
+                "e04"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "orders_served": 23,
+              "orders_total": 23,
+              "status": "feasible",
+              "total_travel_minutes": 69,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "osm-chelyabinsk-road",
+            "pred_edits": {
+              "closed_edges": [
+                "e04"
+              ],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 23,
+              "orders_served": 23,
+              "orders_total": 23,
+              "status": "feasible",
+              "total_travel_minutes": 69,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "road"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 22,
+              "orders_served": 22,
+              "orders_total": 22,
+              "status": "feasible",
+              "total_travel_minutes": 44,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "osm-ekaterinburg-base",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 22,
+              "orders_served": 22,
+              "orders_total": 22,
+              "status": "feasible",
+              "total_travel_minutes": 44,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "base"
+          }
+        ]
+      },
+      "feasibility_rows": {
+        "gold_feasible": 18,
+        "gold_infeasible": 6,
+        "noedit_feasible": 18,
+        "noedit_infeasible": 6,
+        "pred_feasible": 18,
+        "pred_infeasible": 6
+      },
+      "on_time_delta_distribution": {
+        "ontime_better": 0,
+        "ontime_same": 23,
+        "ontime_worse": 1
+      },
+      "outcome_sums": {
+        "gold_missed_windows": 0,
+        "gold_on_time_orders": 544,
+        "gold_unreached_orders": 0,
+        "gold_unserved_orders": 26,
+        "noedit_missed_windows": 0,
+        "noedit_on_time_orders": 501,
+        "noedit_unreached_orders": 69,
+        "noedit_unserved_orders": 0,
+        "pred_missed_windows": 0,
+        "pred_on_time_orders": 537,
+        "pred_unreached_orders": 10,
+        "pred_unserved_orders": 23
+      },
+      "rejected": 0,
+      "rejection_reasons": {},
+      "same_plan": 22,
+      "schema_check": {
+        "raw_predictions_found": 24,
+        "structured_vs_raw_mismatches": 0,
+        "structured_vs_scenario_gold_mismatches": 0
+      },
+      "structured_file": "results/gen3/gen2_random_osm_structured.jsonl",
+      "valid_denominator": 24
+    },
+    {
+      "N_overall": 30,
+      "adapter": "gen2_random",
+      "changed_rows": {
+        "N": 20,
+        "diff_plan": 2,
+        "exact_fields": 18,
+        "not_exact_fields": 2,
+        "same_plan": 18
+      },
+      "dataset": "gen2_final_30",
+      "deltas_pred_minus_gold": {
+        "d_missed_windows": 2,
+        "d_on_time_orders": -2,
+        "d_on_time_vs_noedit": 22,
+        "d_unreached_orders": 0,
+        "d_unserved_orders": 0
+      },
+      "exact_fields": 28,
+      "exact_vs_plan_crosstab": {
+        "exact_same": 28,
+        "notexact_diff": 2
+      },
+      "examples": {
+        "notexact_same": [],
+        "worst_on_time_drop": [
+          {
+            "delta_on_time": -1,
+            "gold_edits": {
+              "closed_edges": [
+                "e03"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 27,
+              "orders_served": 27,
+              "orders_total": 27,
+              "status": "feasible",
+              "total_travel_minutes": 371,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "adaptive-gen2-f-007-road",
+            "pred_edits": {
+              "closed_edges": [
+                "e01"
+              ],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 1,
+              "on_time_orders": 26,
+              "orders_served": 27,
+              "orders_total": 27,
+              "status": "infeasible",
+              "total_travel_minutes": 456,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "road"
+          },
+          {
+            "delta_on_time": -1,
+            "gold_edits": {
+              "closed_edges": [
+                "e01"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 21,
+              "orders_served": 21,
+              "orders_total": 21,
+              "status": "feasible",
+              "total_travel_minutes": 426,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "adaptive-gen2-f-008-road",
+            "pred_edits": {
+              "closed_edges": [
+                "e03"
+              ],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 1,
+              "on_time_orders": 20,
+              "orders_served": 21,
+              "orders_total": 21,
+              "status": "infeasible",
+              "total_travel_minutes": 464,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "road"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 25,
+              "orders_served": 25,
+              "orders_total": 25,
+              "status": "feasible",
+              "total_travel_minutes": 287,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "adaptive-gen2-f-001-base",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 25,
+              "orders_served": 25,
+              "orders_total": 25,
+              "status": "feasible",
+              "total_travel_minutes": 287,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "base"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [],
+              "deadline_updates": {
+                "o07": 530
+              }
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 25,
+              "orders_served": 25,
+              "orders_total": 25,
+              "status": "feasible",
+              "total_travel_minutes": 322,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "adaptive-gen2-f-001-deadline",
+            "pred_edits": {
+              "closed_edges": [],
+              "deadline_updates": {
+                "o07": 530
+              }
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 25,
+              "orders_served": 25,
+              "orders_total": 25,
+              "status": "feasible",
+              "total_travel_minutes": 322,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "deadline"
+          },
+          {
+            "delta_on_time": 0,
+            "gold_edits": {
+              "closed_edges": [
+                "e04"
+              ],
+              "deadline_updates": {}
+            },
+            "gold_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 25,
+              "orders_served": 25,
+              "orders_total": 25,
+              "status": "feasible",
+              "total_travel_minutes": 284,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "id": "adaptive-gen2-f-001-road",
+            "pred_edits": {
+              "closed_edges": [
+                "e04"
+              ],
+              "deadline_updates": {}
+            },
+            "pred_outcome": {
+              "missed_windows": 0,
+              "on_time_orders": 25,
+              "orders_served": 25,
+              "orders_total": 25,
+              "status": "feasible",
+              "total_travel_minutes": 284,
+              "unreached_orders": 0,
+              "unserved_orders": 0
+            },
+            "variant": "road"
+          }
+        ]
+      },
+      "feasibility_rows": {
+        "gold_feasible": 27,
+        "gold_infeasible": 3,
+        "noedit_feasible": 16,
+        "noedit_infeasible": 14,
+        "pred_feasible": 25,
+        "pred_infeasible": 5
+      },
+      "on_time_delta_distribution": {
+        "ontime_better": 0,
+        "ontime_same": 28,
+        "ontime_worse": 2
+      },
+      "outcome_sums": {
+        "gold_missed_windows": 0,
+        "gold_on_time_orders": 758,
+        "gold_unreached_orders": 0,
+        "gold_unserved_orders": 4,
+        "noedit_missed_windows": 28,
+        "noedit_on_time_orders": 734,
+        "noedit_unreached_orders": 0,
+        "noedit_unserved_orders": 0,
+        "pred_missed_windows": 2,
+        "pred_on_time_orders": 756,
+        "pred_unreached_orders": 0,
+        "pred_unserved_orders": 4
+      },
+      "rejected": 0,
+      "rejection_reasons": {},
+      "same_plan": 28,
+      "schema_check": {
+        "raw_predictions_found": 30,
+        "structured_vs_raw_mismatches": 0,
+        "structured_vs_scenario_gold_mismatches": 0
+      },
+      "structured_file": "results/adaptive/gen2_random_final_structured.jsonl",
+      "valid_denominator": 30
+    }
+  ],
+  "meta": {
+    "changed_variants": [
+      "road",
+      "road_shift",
+      "deadline"
+    ],
+    "deltas": "pred minus gold, both plans simulated under the same gold truth; no-edit comparator also under gold truth.",
+    "denominators": "N_overall counts all rows; valid_denominator excludes rejected rows; both reported.",
+    "exact_fields": "evaluate.py joint_exact: Counter(closed_edges) equality AND deadline_updates dict equality.",
+    "heuristic": "deterministic greedy cheapest-insertion heuristic; feasible construction, NOT a proven optimum",
+    "not_claimed": "No comparison of literal road/path identities; this is NOT an exact route-road match claim. Travel length/time are separate metrics (total_travel_minutes).",
+    "on_time_orders": "count of order stops with within_window == True in the truth evaluation timeline.",
+    "plan_signature": "tuple over vehicles sorted by id of (vehicle_id, ordered tuple of order ids) = assignment + stop order.",
+    "purpose": "Top-priority route agreement from saved normalized predictions; no inference/retraining/GPU.",
+    "rejection_rule": "status != ok, unknown edge id, unknown order id, or impossible deadline value (non-int/bool/<0/>1440) => rejected/non-evaluated, never substituted by empty edits and never credited.",
+    "reused_code": [
+      "src/routing.py (plan_routes, evaluate_plan)",
+      "src/evaluate.py (parse_prediction, normalize_target, score_one)"
+    ],
+    "truth": "Inline gold 'target' edits of each row; evaluate_plan recomputes every leg on the truth graph for the FIXED stop order of the candidate plan and rechecks truth deadlines."
+  },
+  "runtime_seconds": 2.72
+}

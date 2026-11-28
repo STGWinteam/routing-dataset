@@ -1,0 +1,24 @@
+{"id": "district-01-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-01-road", "prediction": "{\"closed_edges\": [\"e15\"], \"deadline_updates\": {}}"}
+{"id": "district-01-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o18\": 1012}}"}
+{"id": "district-02-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-02-road", "prediction": "{\"closed_edges\": [\"e05\"], \"deadline_updates\": {}}"}
+{"id": "district-02-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o02\": 935}}"}
+{"id": "district-03-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-03-road", "prediction": "{\"closed_edges\": [\"e19\"], \"deadline_updates\": {}}"}
+{"id": "district-03-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o06\": 747}}"}
+{"id": "district-04-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-04-road", "prediction": "{\"closed_edges\": [\"e03\"], \"deadline_updates\": {}}"}
+{"id": "district-04-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o26\": 664}}"}
+{"id": "district-05-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-05-road", "prediction": "{\"closed_edges\": [\"e01\"], \"deadline_updates\": {}}"}
+{"id": "district-05-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o08\": 748}}"}
+{"id": "district-06-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-06-road", "prediction": "{\"closed_edges\": [\"e01\"], \"deadline_updates\": {}}"}
+{"id": "district-06-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o02\": 877}}"}
+{"id": "district-07-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-07-road", "prediction": "{\"closed_edges\": [\"e03\"], \"deadline_updates\": {}}"}
+{"id": "district-07-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o09\": 1001}}"}
+{"id": "district-08-base", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {}}"}
+{"id": "district-08-road", "prediction": "{\"closed_edges\": [\"e05\"], \"deadline_updates\": {}}"}
+{"id": "district-08-deadline", "prediction": "{\"closed_edges\": [], \"deadline_updates\": {\"o05\": 751}}"}

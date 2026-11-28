@@ -1,0 +1,223 @@
+2026-11-28T08:29:46Z export:gen3_control: exit=0 wall=0.037s cmd=python3 './src/evaluate.py' export-sft --gold './results/gen3/inputs/gen3_control_train.jsonl' --out-dir './results/gen3/sft/control' --split train --image-root './data/contrast_gen3/train_control'
+2026-11-28T08:29:46Z export:gen3_control stderr (last 1000): rocess (which reads images/messages directly):
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/docs/training.md#row-formats
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/mlx_vlm/trainer/datasets/next_token.py
+Splits: train.jsonl, valid.jsonl, test.jsonl (mlx-vlm also accepts validation.jsonl).
+Image paths are ABSOLUTE (no image copying, no silent dropping); a missing
+image is a hard error. The hidden `scenario` field is never exported.
+
+Train command example (4-bit base already quantized => QLoRA-style):
+  python -m mlx_vlm.train --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data <this-dir> --algorithm sft --train-on-completions --batch-size 1 --gradient-accumulation-steps 4 --iters 100 --max-minutes 30 --max-memory-gb 20 --adapter-file adapters/sft/weights.safetensors
+Install: pip install -U 'mlx-vlm[train]' (Python 3.10+).
+NOT TESTED here: no training/inference ran, no weights downloaded.
+Wrote 2 file(s) to ./results/gen3/sft/control
+2026-11-28T08:29:46Z export:gen3_contrast: exit=0 wall=0.035s cmd=python3 './src/evaluate.py' export-sft --gold './results/gen3/inputs/gen3_contrast_train.jsonl' --out-dir './results/gen3/sft/contrast' --split train --image-root './data/contrast_gen3/train_contrast'
+2026-11-28T08:29:46Z export:gen3_contrast stderr (last 1000): ocess (which reads images/messages directly):
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/docs/training.md#row-formats
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/mlx_vlm/trainer/datasets/next_token.py
+Splits: train.jsonl, valid.jsonl, test.jsonl (mlx-vlm also accepts validation.jsonl).
+Image paths are ABSOLUTE (no image copying, no silent dropping); a missing
+image is a hard error. The hidden `scenario` field is never exported.
+
+Train command example (4-bit base already quantized => QLoRA-style):
+  python -m mlx_vlm.train --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data <this-dir> --algorithm sft --train-on-completions --batch-size 1 --gradient-accumulation-steps 4 --iters 100 --max-minutes 30 --max-memory-gb 20 --adapter-file adapters/sft/weights.safetensors
+Install: pip install -U 'mlx-vlm[train]' (Python 3.10+).
+NOT TESTED here: no training/inference ran, no weights downloaded.
+Wrote 2 file(s) to ./results/gen3/sft/contrast
+2026-11-28T08:34:00Z train:gen3_control: exit=0 wall=254.542s cmd=python3 -m mlx_vlm.train --task vlm --algorithm sft --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data './results/gen3/sft/control' --train-split train --train-on-completions --batch-size 1 --gradient-accumulation-steps 1 --iters 30 --learning-rate 1e-4 --warmup-steps 2 --lora-rank 8 --lora-alpha 16 --steps-per-report 5 --steps-per-eval 1000 --steps-per-save 30 --max-seq-length 4096 --max-iters 36 --max-minutes 12 --max-memory-gb 20 --seed 11 --resume-adapter-file './results/adaptive/adapters/gen2_random.safetensors' --progress-file './results/gen3/progress_gen3_control.jsonl' --adapter-file './results/gen3/adapters/gen3_control.safetensors'
+2026-11-28T08:34:00Z train:gen3_control stdout (last 1000): 42
+optimizer_steps_per_second=0.12342, tokens_per_second=1.8513, trained_tokens=444, step_time=8.1024
+data_time_per_step=0.077322, train_time=247.45, data_time=5.0505, elapsed_time=252.54
+remaining_time=0, progress=1, peak_memory=19.648, active_memory=3.654
+cache_memory=14.454, total_padded_tokens=429, padded_tokens_per_second=1.9007, total_processed_tokens=76,629
+processed_tokens_per_second=314.72, total_sequences=30, sequences_per_second=0.12342, total_tokens=444
+total_vision_tokens=67,200, vision_tokens_per_second=276.46, processed_tokens=76,629, end_to_end_tokens_per_second=311.75
+padding_fraction=0.006003, average_sequence_length=2550
+Iter 30: saved trainable weights to ./results/gen3/adapters/gen3_control.safetensors and ./results/gen3/adapters/0000030_gen3_control.safetensors.
+Saved final trainable weights to ./results/gen3/adapters/gen3_control.safetensors.
+2026-11-28T08:34:00Z train:gen3_control stderr (last 1000):   83%|████████▎ | 25/30 [03:31<00:41,  8.40s/it, loss=0.0012, lr=1.00e-04]
+Training:  87%|████████▋ | 26/30 [03:39<00:33,  8.32s/it, loss=0.0012, lr=1.00e-04]
+Training:  90%|█████████ | 27/30 [03:47<00:24,  8.26s/it, loss=0.0012, lr=1.00e-04]
+Training:  93%|█████████▎| 28/30 [03:56<00:16,  8.28s/it, loss=0.0012, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:04<00:08,  8.23s/it, loss=0.0012, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:12<00:08,  8.23s/it, loss=0.1079, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:12<00:08,  8.23s/it, loss=0.1079, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:12<00:08,  8.23s/it, loss=0.1079, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:12<00:00,  8.23s/it, loss=0.1079, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:12<00:00,  8.42s/it, loss=0.1079, lr=1.00e-04]
+2026-11-28T08:38:12Z train:gen3_contrast: exit=0 wall=251.608s cmd=python3 -m mlx_vlm.train --task vlm --algorithm sft --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data './results/gen3/sft/contrast' --train-split train --train-on-completions --batch-size 1 --gradient-accumulation-steps 1 --iters 30 --learning-rate 1e-4 --warmup-steps 2 --lora-rank 8 --lora-alpha 16 --steps-per-report 5 --steps-per-eval 1000 --steps-per-save 30 --max-seq-length 4096 --max-iters 36 --max-minutes 12 --max-memory-gb 20 --seed 11 --resume-adapter-file './results/adaptive/adapters/gen2_random.safetensors' --progress-file './results/gen3/progress_gen3_contrast.jsonl' --adapter-file './results/gen3/adapters/gen3_contrast.safetensors'
+2026-11-28T08:38:12Z train:gen3_contrast stdout (last 1000):
+optimizer_steps_per_second=0.12298, tokens_per_second=1.8447, trained_tokens=444, step_time=8.1314
+data_time_per_step=0.076613, train_time=244.45, data_time=5.0579, elapsed_time=249.53
+remaining_time=0, progress=1, peak_memory=19.648, active_memory=3.654
+cache_memory=14.454, total_padded_tokens=429, padded_tokens_per_second=1.8939, total_processed_tokens=76,629
+processed_tokens_per_second=313.6, total_sequences=30, sequences_per_second=0.12298, total_tokens=444
+total_vision_tokens=67,200, vision_tokens_per_second=275.48, processed_tokens=76,629, end_to_end_tokens_per_second=310.67
+padding_fraction=0.006003, average_sequence_length=2550
+Iter 30: saved trainable weights to ./results/gen3/adapters/gen3_contrast.safetensors and ./results/gen3/adapters/0000030_gen3_contrast.safetensors.
+Saved final trainable weights to ./results/gen3/adapters/gen3_contrast.safetensors.
+2026-11-28T08:38:12Z train:gen3_contrast stderr (last 1000):   83%|████████▎ | 25/30 [03:28<00:41,  8.32s/it, loss=0.5204, lr=1.00e-04]
+Training:  87%|████████▋ | 26/30 [03:36<00:33,  8.30s/it, loss=0.5204, lr=1.00e-04]
+Training:  90%|█████████ | 27/30 [03:44<00:24,  8.25s/it, loss=0.5204, lr=1.00e-04]
+Training:  93%|█████████▎| 28/30 [03:53<00:16,  8.26s/it, loss=0.5204, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:01<00:08,  8.24s/it, loss=0.5204, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:09<00:08,  8.24s/it, loss=0.3316, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:09<00:08,  8.24s/it, loss=0.3316, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:09<00:08,  8.24s/it, loss=0.3316, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:09<00:00,  8.22s/it, loss=0.3316, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:09<00:00,  8.32s/it, loss=0.3316, lr=1.00e-04]
+2026-11-28T08:41:18Z infer:gen2_random_synthetic: exit=0 wall=185.849s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_random_synthetic --gold './results/gen3/inputs/test_scored.jsonl' --split test --out './results/gen3/gen2_random_synthetic_raw.jsonl' --info './results/gen3/gen2_random_synthetic_infer_info.json' --adapter './results/adaptive/adapters/gen2_random.safetensors'
+2026-11-28T08:41:18Z infer:gen2_random_synthetic stdout (last 1000): 2026-11-28T08:38:13Z infer phase=gen2_random_synthetic rows=40 adapter=./results/adaptive/adapters/gen2_random.safetensors
+2026-11-28T08:41:18Z infer phase=gen2_random_synthetic DONE wall=184.821s mx_peak=3.285GB failures=0
+2026-11-28T08:41:18Z score:gen2_random_synthetic: exit=0 wall=0.035s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/test_scored.jsonl' --pred './results/gen3/gen2_random_synthetic_raw.jsonl' --out './results/gen3/gen2_random_synthetic_score.json' --details-out './results/gen3/gen2_random_synthetic_details.jsonl'
+2026-11-28T08:41:18Z score:gen2_random_synthetic stdout (last 1000): her_rate": 1.0,
+      "pair_success": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "regressed": 0,
+      "unchanged": 10
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.5,
+      "n_pairs": 10,
+      "other_rate": 0.5,
+      "pair_success": {
+        "correct": 5,
+        "rate": 0.5,
+        "total": 10
+      },
+      "regressed": 5,
+      "unchanged": 5
+    },
+    "n_pairs_total": 10,
+    "pair_success_base_deadline": {
+      "correct": 10,
+      "rate": 1.0,
+      "total": 10
+    },
+    "pair_success_base_road": {
+      "correct": 5,
+      "rate": 0.5,
+      "total": 10
+    },
+    "triplet_all_correct": {
+      "correct": 5,
+      "rate": 0.5,
+      "total": 10
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T08:44:23Z infer:gen3_control_synthetic: exit=0 wall=184.866s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen3_control_synthetic --gold './results/gen3/inputs/test_scored.jsonl' --split test --out './results/gen3/gen3_control_synthetic_raw.jsonl' --info './results/gen3/gen3_control_synthetic_infer_info.json' --adapter './results/gen3/adapters/gen3_control.safetensors'
+2026-11-28T08:44:23Z infer:gen3_control_synthetic stdout (last 1000): 2026-11-28T08:41:19Z infer phase=gen3_control_synthetic rows=40 adapter=./results/gen3/adapters/gen3_control.safetensors
+2026-11-28T08:44:23Z infer phase=gen3_control_synthetic DONE wall=184.152s mx_peak=3.285GB failures=0
+2026-11-28T08:44:23Z score:gen3_control_synthetic: exit=0 wall=0.037s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/test_scored.jsonl' --pred './results/gen3/gen3_control_synthetic_raw.jsonl' --out './results/gen3/gen3_control_synthetic_score.json' --details-out './results/gen3/gen3_control_synthetic_details.jsonl'
+2026-11-28T08:44:23Z score:gen3_control_synthetic stdout (last 1000): her_rate": 1.0,
+      "pair_success": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "regressed": 0,
+      "unchanged": 10
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.6,
+      "n_pairs": 10,
+      "other_rate": 0.4,
+      "pair_success": {
+        "correct": 4,
+        "rate": 0.4,
+        "total": 10
+      },
+      "regressed": 6,
+      "unchanged": 4
+    },
+    "n_pairs_total": 10,
+    "pair_success_base_deadline": {
+      "correct": 10,
+      "rate": 1.0,
+      "total": 10
+    },
+    "pair_success_base_road": {
+      "correct": 4,
+      "rate": 0.4,
+      "total": 10
+    },
+    "triplet_all_correct": {
+      "correct": 4,
+      "rate": 0.4,
+      "total": 10
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T08:47:30Z infer:gen3_contrast_synthetic: exit=0 wall=187.655s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen3_contrast_synthetic --gold './results/gen3/inputs/test_scored.jsonl' --split test --out './results/gen3/gen3_contrast_synthetic_raw.jsonl' --info './results/gen3/gen3_contrast_synthetic_infer_info.json' --adapter './results/gen3/adapters/gen3_contrast.safetensors'
+2026-11-28T08:47:30Z infer:gen3_contrast_synthetic stdout (last 1000): 2026-11-28T08:44:23Z infer phase=gen3_contrast_synthetic rows=40 adapter=./results/gen3/adapters/gen3_contrast.safetensors
+2026-11-28T08:47:30Z infer phase=gen3_contrast_synthetic DONE wall=186.953s mx_peak=3.285GB failures=0
+2026-11-28T08:47:30Z score:gen3_contrast_synthetic: exit=0 wall=0.034s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/test_scored.jsonl' --pred './results/gen3/gen3_contrast_synthetic_raw.jsonl' --out './results/gen3/gen3_contrast_synthetic_score.json' --details-out './results/gen3/gen3_contrast_synthetic_details.jsonl'
+2026-11-28T08:47:30Z score:gen3_contrast_synthetic stdout (last 1000): other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 10
+      },
+      "regressed": 0,
+      "unchanged": 10
+    },
+    "base_vs_road": {
+      "base_rate": 0.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 10,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 10
+      },
+      "regressed": 0,
+      "unchanged": 10
+    },
+    "n_pairs_total": 10,
+    "pair_success_base_deadline": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 10
+    },
+    "pair_success_base_road": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 10
+    },
+    "triplet_all_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 10
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}

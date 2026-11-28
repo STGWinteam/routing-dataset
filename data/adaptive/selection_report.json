@@ -1,0 +1,99 @@
+{
+  "alternative_mark_diagnostic": {
+    "note": "Соседнее ребро записано; отдельный same-district benchmark НЕ создавался.",
+    "recorded": true,
+    "rerendered": false
+  },
+  "equal_number_comparison": {
+    "dev_random": 3,
+    "dev_targeted": 3,
+    "same_pool": true,
+    "train_dev_pools_disjoint_from_final": true,
+    "train_random": 12,
+    "train_targeted": 12
+  },
+  "final_independent_random_draw": true,
+  "final_selection_used_hardness": false,
+  "generation_wall_seconds": 42.737,
+  "methodology": "Bounded candidate pool from generate.py; TWO independent axes recorded per evaluated edge: visual difficulty (five measurable features) and practical effect (missed orders under the actual closed edge, gold replan feasibility, travel delta). Overlap and trade-off of the axes are counted pool-wide by medians. Qualifying candidates additionally require that the base plan is feasible, the SAME plan under truth misses >=1 order, and gold replan under the SAME truth is feasible. Targeted and random arms have equal size and come from the SAME pool; final is an independent random draw from a separate pool never used for selection. Diagnosed visual failures are used only as feature classes; no old test row is reused. One adjacent alternative edge is recorded per selected group as an optional same-base-map diagnostic.",
+  "no_model_claims": "No model inference, training or MLX execution was performed. No causal claim about Qwen or any VLM is made: a matched training arm is required before such a claim. All plans come from the deterministic greedy heuristic in routing.py, not proven optima. The alternate-mark same-district comparison is only RECORDED, not rendered or evaluated.",
+  "pool_sizes": {
+    "final": 40,
+    "main": 80
+  },
+  "profile": "gen2",
+  "rejections": {
+    "final": {
+      "base_plan_infeasible": 16,
+      "district_no_qualified_edge": 8,
+      "edge_not_qualified": 115
+    },
+    "main": {
+      "base_plan_infeasible": 26,
+      "district_no_qualified_edge": 12,
+      "edge_not_qualified": 256
+    }
+  },
+  "seed": 7331,
+  "seed2": 9127,
+  "splits": {
+    "dev": {
+      "arms": {
+        "random": 3,
+        "targeted": 3
+      },
+      "dir": "./data/adaptive/dev",
+      "groups": 6,
+      "rows": 18
+    },
+    "final": {
+      "arms": {
+        "final_random": 10
+      },
+      "dir": "./data/adaptive/final",
+      "groups": 10,
+      "rows": 30
+    },
+    "train_gen2": {
+      "arms": {
+        "random": 12,
+        "targeted": 12
+      },
+      "dir": "./data/adaptive/train_gen2",
+      "groups": 24,
+      "rows": 72
+    }
+  },
+  "two_axis_diagnostics": {
+    "axes": [
+      "short_edge",
+      "weak_red_signal",
+      "label_crowding",
+      "branch_ambiguity",
+      "legend_proximity",
+      "practical_effect"
+    ],
+    "final_pool": {
+      "both_high": 68,
+      "both_low": 7,
+      "effect_median": 0.3,
+      "effect_only": 65,
+      "n": 144,
+      "overlap_both_high": 68,
+      "tradeoff": 69,
+      "visual_median": 0.4385,
+      "visual_only": 4
+    },
+    "main_pool": {
+      "both_high": 157,
+      "both_low": 4,
+      "effect_median": 0.3,
+      "effect_only": 158,
+      "n": 324,
+      "overlap_both_high": 157,
+      "tradeoff": 163,
+      "visual_median": 0.3498,
+      "visual_only": 5
+    }
+  }
+}

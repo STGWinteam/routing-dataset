@@ -1,0 +1,476 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "copyright_url": "https://www.openstreetmap.org/copyright",
+  "country_scope": "Russia only (bbox-enforced; RUSSIA_BBOX=(19.0, 41.0, 180.0, 82.0))",
+  "derived_work": "Производная работа: граф дорог, PNG-карты и синтетические события. Не содержит реальных заказов, клиентов или данных СДЭК.",
+  "edge_id_labels": {
+    "badge": "светло-жёлтая плашка у одного из концов ребра",
+    "base_road_differ_only_by_closure_overlay": true,
+    "canvas_scale": 1.5,
+    "enabled": true,
+    "prompt_note": "ID ребра читается в плашке; число посередине ребра — минуты; красный пунктир и крест — закрытие; легенда внизу — не закрытие"
+  },
+  "generator": "src/osm_stage.py",
+  "holdout": {
+    "disjoint_from_synthetic_training": true,
+    "eval_only": true,
+    "note": "Геометрия дорог взята из OSM и не присутствует в синтетическом обучении этапа 1; события сгенерированы независимым seed. Имена/ID узлов назначены импортёром.",
+    "split": "test"
+  },
+  "input_fields": [
+    "image",
+    "instruction"
+  ],
+  "license": "ODbL 1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "limitations": [
+    "Исходная сеть дорог направленная: way с oneway=yes/1/true/-1/reverse ИСКЛЮЧАЮТСЯ; остальные пути считаются двусторонними; поворотные ограничения и запреты разворота не моделируются.",
+    "Доступ: исключаются только ЯВНО тегированные access/motor_vehicle/vehicle=no/private/restricted/customers/destination; некартографированные ограничения неизвестны.",
+    "Время: минуты = округлённая длина сегмента / (скорость класса или явный maxspeed); нет живого трафика, нет зависимости от времени суток, нет реальных измерений проезда.",
+    "Заказы, курьеры, временные окна, закрытия рёбер и сдвиги сроков — СИНТЕТИЧЕСКИЕ; никаких реальных заказов, клиентов, адресов или данных СДЭК.",
+    "Граф — небольшой связанный срез вокруг детерминированного стартового узла, не вся сеть; параллельные way схлопываются до fastest; тупики сохраняются.",
+    "Идентификаторы узлов/рёбер назначаются этим импортёром и устойчивы только при том же hash выгрузки, seed и параметрах; scenario — метаданные, не вход модели.",
+    "Данные OSM © OpenStreetMap contributors, лицензия ODbL 1.0; производные PNG/граф должны сохранять атрибуцию.",
+    "Живая выгрузка необязательна и может быть недоступна; поддерживаются офлайн OSM XML, GeoJSON и Overpass JSON; никакого массового скрапинга и платных сервисов.",
+    "Проекция локальная равномерноугольная с сохранением пропорций; геометрия — centerline, без полос, высот и тротуаров."
+  ],
+  "metadata_fields": [
+    "target",
+    "scenario"
+  ],
+  "note": "Маршруты и улучшенные пути не вычисляются; target содержит только закрытые рёбра и обновления сроков. Данные OSM © OpenStreetMap contributors, ODbL 1.0.",
+  "parameters": {
+    "couriers_max": 4,
+    "couriers_min": 2,
+    "crop_radius_m": 220.0,
+    "include_service": true,
+    "label_canvas_scale": 1.5,
+    "label_edge_ids": true,
+    "max_edges": 260,
+    "max_nodes": 60,
+    "orders_max": 30,
+    "orders_min": 20,
+    "seed": 20261128,
+    "split": "test"
+  },
+  "per_area": [
+    {
+      "couriers": 2,
+      "district_id": "osm-ekaterinburg",
+      "edges_used": 44,
+      "nodes_used": 43,
+      "orders": 22,
+      "source_kind": "osm-xml",
+      "source_sha256": "45efdf691844201cabe324ef6441c87ef9d5d4b41e6d6bfc5542f58233b67938",
+      "split": "test"
+    },
+    {
+      "couriers": 2,
+      "district_id": "osm-nizhny-novgorod",
+      "edges_used": 7,
+      "nodes_used": 8,
+      "orders": 30,
+      "source_kind": "osm-xml",
+      "source_sha256": "e60203f413a75de60d11952a24cf519a0e7a677bc055047976a93e03b1ba963c",
+      "split": "test"
+    },
+    {
+      "couriers": 4,
+      "district_id": "osm-novosibirsk",
+      "edges_used": 61,
+      "nodes_used": 59,
+      "orders": 20,
+      "source_kind": "osm-xml",
+      "source_sha256": "db386a866533970f584c5e4299a0adccc245a9f71074861d6c4c861803059ce1",
+      "split": "test"
+    },
+    {
+      "couriers": 4,
+      "district_id": "osm-perm",
+      "edges_used": 33,
+      "nodes_used": 33,
+      "orders": 20,
+      "source_kind": "osm-xml",
+      "source_sha256": "9978fa439e9f84839396989ceceaa0c24d349045513f3b6c88b74b29a56b4279",
+      "split": "test"
+    },
+    {
+      "couriers": 3,
+      "district_id": "osm-chelyabinsk",
+      "edges_used": 48,
+      "nodes_used": 49,
+      "orders": 23,
+      "source_kind": "osm-xml",
+      "source_sha256": "a0fee3a36de1bb33d60a50b1badf5ca9c444f743995b717f7e53569d92573c97",
+      "split": "test"
+    },
+    {
+      "couriers": 2,
+      "district_id": "osm-samara",
+      "edges_used": 30,
+      "nodes_used": 31,
+      "orders": 28,
+      "source_kind": "osm-xml",
+      "source_sha256": "491384f0cab1e7beddb122a70d992b258680ccc93019efb11d0d28994f5be2a2",
+      "split": "test"
+    },
+    {
+      "couriers": 2,
+      "district_id": "osm-rostov-on-don",
+      "edges_used": 9,
+      "nodes_used": 10,
+      "orders": 22,
+      "source_kind": "osm-xml",
+      "source_sha256": "b4de06ddb1140a38450afbc18c56023bce1ace960817cdd80a4a904bf779c75d",
+      "split": "test"
+    },
+    {
+      "couriers": 2,
+      "district_id": "osm-ufa",
+      "edges_used": 20,
+      "nodes_used": 21,
+      "orders": 25,
+      "source_kind": "osm-xml",
+      "source_sha256": "e9a5f5f8c70105c70a2bf874d72ce6d5ced750510de0e880bda92cea4f038305",
+      "split": "test"
+    }
+  ],
+  "reused_contract": "src/generate.py",
+  "scenario_invariant": "сценарий тождествен для всех трёх вариантов группы и содержит сроки до изменения",
+  "source_type": "openstreetmap",
+  "sources": [
+    {
+      "area_id": "ekaterinburg",
+      "closed_edge": "e01",
+      "couriers": 2,
+      "crop_bbox": {
+        "maxlat": 56.8394024,
+        "maxlon": 60.6241285,
+        "minlat": 56.8378621,
+        "minlon": 60.6212412
+      },
+      "deadline_order": "o14",
+      "district_id": "osm-ekaterinburg",
+      "edges_used": 44,
+      "highway_counts": {
+        "service": 23
+      },
+      "nodes_used": 43,
+      "orders": 22,
+      "projection_scale_px_per_m": 4.457763257,
+      "source_counts": {
+        "nodes": 633,
+        "ways": 115
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/ekaterinburg.osm",
+      "source_sha256": "45efdf691844201cabe324ef6441c87ef9d5d4b41e6d6bfc5542f58233b67938",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 1,
+        "highway=-": 60,
+        "highway=corridor": 1,
+        "highway=footway": 18,
+        "oneway=yes": 12
+      }
+    },
+    {
+      "area_id": "nizhny-novgorod",
+      "closed_edge": "e02",
+      "couriers": 2,
+      "crop_bbox": {
+        "maxlat": 56.3269029,
+        "maxlon": 43.9836438,
+        "minlat": 56.3263419,
+        "minlon": 43.9822158
+      },
+      "deadline_order": "o05",
+      "district_id": "osm-nizhny-novgorod",
+      "edges_used": 7,
+      "highway_counts": {
+        "secondary": 7,
+        "service": 22
+      },
+      "nodes_used": 8,
+      "orders": 30,
+      "projection_scale_px_per_m": 12.239381007,
+      "source_counts": {
+        "nodes": 1077,
+        "ways": 229
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/nizhny-novgorod.osm",
+      "source_sha256": "e60203f413a75de60d11952a24cf519a0e7a677bc055047976a93e03b1ba963c",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "highway=-": 152,
+        "highway=cycleway": 1,
+        "highway=footway": 34,
+        "highway=path": 1,
+        "highway=pedestrian": 1,
+        "highway=steps": 2,
+        "oneway=yes": 9
+      }
+    },
+    {
+      "area_id": "novosibirsk",
+      "closed_edge": "e02",
+      "couriers": 4,
+      "crop_bbox": {
+        "maxlat": 55.0313589,
+        "maxlon": 82.934525,
+        "minlat": 55.0288807,
+        "minlon": 82.9299198
+      },
+      "deadline_order": "o08",
+      "district_id": "osm-novosibirsk",
+      "edges_used": 61,
+      "highway_counts": {
+        "secondary": 2,
+        "service": 16,
+        "tertiary": 1,
+        "unclassified": 2
+      },
+      "nodes_used": 59,
+      "orders": 20,
+      "projection_scale_px_per_m": 2.770677405,
+      "source_counts": {
+        "nodes": 398,
+        "ways": 69
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/novosibirsk.osm",
+      "source_sha256": "db386a866533970f584c5e4299a0adccc245a9f71074861d6c4c861803059ce1",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 5,
+        "highway=-": 32,
+        "highway=footway": 10,
+        "highway=path": 1
+      }
+    },
+    {
+      "area_id": "perm",
+      "closed_edge": "e03",
+      "couriers": 4,
+      "crop_bbox": {
+        "maxlat": 58.0122916,
+        "maxlon": 56.2434263,
+        "minlat": 58.0115261,
+        "minlon": 56.2410339
+      },
+      "deadline_order": "o18",
+      "district_id": "osm-perm",
+      "edges_used": 33,
+      "highway_counts": {
+        "service": 28,
+        "unclassified": 1
+      },
+      "nodes_used": 33,
+      "orders": 20,
+      "projection_scale_px_per_m": 8.969683533,
+      "source_counts": {
+        "nodes": 883,
+        "ways": 131
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/perm.osm",
+      "source_sha256": "9978fa439e9f84839396989ceceaa0c24d349045513f3b6c88b74b29a56b4279",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "highway=-": 89,
+        "highway=footway": 11,
+        "oneway=yes": 2
+      }
+    },
+    {
+      "area_id": "chelyabinsk",
+      "closed_edge": "e04",
+      "couriers": 3,
+      "crop_bbox": {
+        "maxlat": 55.1461286,
+        "maxlon": 61.4041543,
+        "minlat": 55.1448554,
+        "minlon": 61.4014862
+      },
+      "deadline_order": "o07",
+      "district_id": "osm-chelyabinsk",
+      "edges_used": 48,
+      "highway_counts": {
+        "primary": 4,
+        "service": 35
+      },
+      "nodes_used": 49,
+      "orders": 23,
+      "projection_scale_px_per_m": 5.392941207,
+      "source_counts": {
+        "nodes": 838,
+        "ways": 127
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/chelyabinsk.osm",
+      "source_sha256": "a0fee3a36de1bb33d60a50b1badf5ca9c444f743995b717f7e53569d92573c97",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 1,
+        "highway=-": 70,
+        "highway=construction": 6,
+        "highway=footway": 7,
+        "oneway=yes": 4
+      }
+    },
+    {
+      "area_id": "samara",
+      "closed_edge": "e04",
+      "couriers": 2,
+      "crop_bbox": {
+        "maxlat": 53.2024925,
+        "maxlon": 50.1028416,
+        "minlat": 53.2001184,
+        "minlon": 50.0981673
+      },
+      "deadline_order": "o13",
+      "district_id": "osm-samara",
+      "edges_used": 30,
+      "highway_counts": {
+        "primary": 2,
+        "residential": 3,
+        "service": 5
+      },
+      "nodes_used": 31,
+      "orders": 28,
+      "projection_scale_px_per_m": 2.892166608,
+      "source_counts": {
+        "nodes": 470,
+        "ways": 59
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/samara.osm",
+      "source_sha256": "491384f0cab1e7beddb122a70d992b258680ccc93019efb11d0d28994f5be2a2",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "highway=-": 38,
+        "highway=bus_stop": 1,
+        "highway=footway": 7,
+        "highway=pedestrian": 1,
+        "highway=steps": 1,
+        "oneway=yes": 1
+      }
+    },
+    {
+      "area_id": "rostov-on-don",
+      "closed_edge": "e04",
+      "couriers": 2,
+      "crop_bbox": {
+        "maxlat": 47.2326904,
+        "maxlon": 39.7040051,
+        "minlat": 47.2312815,
+        "minlon": 39.7023804
+      },
+      "deadline_order": "o15",
+      "district_id": "osm-rostov-on-don",
+      "edges_used": 9,
+      "highway_counts": {
+        "service": 3
+      },
+      "nodes_used": 10,
+      "orders": 22,
+      "projection_scale_px_per_m": 4.873513198,
+      "source_counts": {
+        "nodes": 666,
+        "ways": 171
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/rostov-on-don.osm",
+      "source_sha256": "b4de06ddb1140a38450afbc18c56023bce1ace960817cdd80a4a904bf779c75d",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "access=private": 3,
+        "highway=-": 142,
+        "highway=footway": 14,
+        "oneway=yes": 9
+      }
+    },
+    {
+      "area_id": "ufa",
+      "closed_edge": "e03",
+      "couriers": 2,
+      "crop_bbox": {
+        "maxlat": 54.7231034,
+        "maxlon": 55.9233578,
+        "minlat": 54.7198692,
+        "minlon": 55.9200479
+      },
+      "deadline_order": "o15",
+      "district_id": "osm-ufa",
+      "edges_used": 20,
+      "highway_counts": {
+        "residential": 4,
+        "service": 2,
+        "unclassified": 2
+      },
+      "nodes_used": 21,
+      "orders": 25,
+      "projection_scale_px_per_m": 2.123026636,
+      "source_counts": {
+        "nodes": 399,
+        "ways": 71
+      },
+      "source_kind": "osm-xml",
+      "source_path": "./data/osm_independent/raw/ufa.osm",
+      "source_sha256": "e9a5f5f8c70105c70a2bf874d72ce6d5ced750510de0e880bda92cea4f038305",
+      "speed_model": "length / (maxspeed if plausible else highway-class speed), clamp 1..60 min",
+      "split": "test",
+      "undirected_note": "oneway/reverse ways excluded; remaining ways assumed bidirectional",
+      "way_skip_reasons": {
+        "highway=-": 62,
+        "highway=steps": 1
+      }
+    }
+  ],
+  "stage": 2,
+  "summary": {
+    "couriers_max": 4,
+    "couriers_min": 2,
+    "districts": 8,
+    "orders_max": 30,
+    "orders_min": 20,
+    "pairs": 8,
+    "rows": 24,
+    "splits": {
+      "test": 24,
+      "train": 0,
+      "val": 0
+    },
+    "variants": {
+      "base": 8,
+      "deadline": 8,
+      "road": 8
+    }
+  },
+  "synthetic_train_reference": "data/demo/dataset.jsonl",
+  "variant_semantics": {
+    "base": "без изменений",
+    "deadline": "изменение срока передано только текстом задания",
+    "road": "закрытая дорога передана только изображением"
+  },
+  "variants": [
+    "base",
+    "road",
+    "deadline"
+  ]
+}

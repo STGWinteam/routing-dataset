@@ -1,0 +1,229 @@
+{
+  "by_split": {
+    "test": {
+      "deadlines_exact": {
+        "correct": 30,
+        "rate": 1.0,
+        "total": 30
+      },
+      "edges_multiset": {
+        "correct": 28,
+        "rate": 0.933333,
+        "total": 30
+      },
+      "edges_ordered": {
+        "correct": 28,
+        "rate": 0.933333,
+        "total": 30
+      },
+      "joint_exact": {
+        "correct": 28,
+        "rate": 0.933333,
+        "total": 30
+      },
+      "joint_strict": {
+        "correct": 28,
+        "rate": 0.933333,
+        "total": 30
+      },
+      "valid": {
+        "correct": 30,
+        "rate": 1.0,
+        "total": 30
+      }
+    }
+  },
+  "by_variant": {
+    "base": {
+      "deadlines_exact": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "edges_multiset": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "edges_ordered": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "joint_exact": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "joint_strict": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "valid": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      }
+    },
+    "deadline": {
+      "deadlines_exact": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "edges_multiset": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "edges_ordered": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "joint_exact": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "joint_strict": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "valid": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      }
+    },
+    "road": {
+      "deadlines_exact": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "edges_multiset": {
+        "correct": 8,
+        "rate": 0.8,
+        "total": 10
+      },
+      "edges_ordered": {
+        "correct": 8,
+        "rate": 0.8,
+        "total": 10
+      },
+      "joint_exact": {
+        "correct": 8,
+        "rate": 0.8,
+        "total": 10
+      },
+      "joint_strict": {
+        "correct": 8,
+        "rate": 0.8,
+        "total": 10
+      },
+      "valid": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      }
+    }
+  },
+  "config": {
+    "split_filter": null,
+    "strict_schema": false
+  },
+  "counts": {
+    "gold_rows": 30,
+    "invalid_or_missing": 0,
+    "predictions_supplied": 30,
+    "status_breakdown": {
+      "ok": 30
+    }
+  },
+  "optional_metric": "paired.triplet_all_correct (base + road + deadline all correct)",
+  "overall": {
+    "deadlines_exact": {
+      "correct": 30,
+      "rate": 1.0,
+      "total": 30
+    },
+    "edges_multiset": {
+      "correct": 28,
+      "rate": 0.933333,
+      "total": 30
+    },
+    "edges_ordered": {
+      "correct": 28,
+      "rate": 0.933333,
+      "total": 30
+    },
+    "joint_exact": {
+      "correct": 28,
+      "rate": 0.933333,
+      "total": 30
+    },
+    "joint_strict": {
+      "correct": 28,
+      "rate": 0.933333,
+      "total": 30
+    },
+    "valid": {
+      "correct": 30,
+      "rate": 1.0,
+      "total": 30
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 10,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "regressed": 0,
+      "unchanged": 10
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.2,
+      "n_pairs": 10,
+      "other_rate": 0.8,
+      "pair_success": {
+        "correct": 8,
+        "rate": 0.8,
+        "total": 10
+      },
+      "regressed": 2,
+      "unchanged": 8
+    },
+    "n_pairs_total": 10,
+    "pair_success_base_deadline": {
+      "correct": 10,
+      "rate": 1.0,
+      "total": 10
+    },
+    "pair_success_base_road": {
+      "correct": 8,
+      "rate": 0.8,
+      "total": 10
+    },
+    "triplet_all_correct": {
+      "correct": 8,
+      "rate": 0.8,
+      "total": 10
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}

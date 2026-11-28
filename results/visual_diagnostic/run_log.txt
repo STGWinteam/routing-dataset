@@ -1,0 +1,30 @@
+2026-11-27T22:27:56Z START bounded visual diagnosis (val districts 09-10 only)
+2026-11-27T22:27:56Z rows=6 ids=['district-09-base', 'district-09-deadline', 'district-09-road', 'district-10-base', 'district-10-deadline', 'district-10-road']
+2026-11-27T22:27:56Z image hash pairs: {"district-09": {"base": "ad6a5dc1e7a09305", "deadline": "ad6a5dc1e7a09305", "identical": true}, "district-10": {"base": "3bb763257204be8b", "deadline": "3bb763257204be8b", "identical": true}}
+2026-11-27T22:27:56Z loading model=base adapter=None
+2026-11-27T22:27:58Z base/full district-09-base gold=[] pred=True/e01 status=ok
+2026-11-27T22:28:00Z base/full district-09-deadline gold=[] pred=True/e01 status=ok
+2026-11-27T22:28:02Z base/full district-09-road gold=['e08'] pred=True/e11 status=ok
+2026-11-27T22:28:04Z base/full district-10-base gold=[] pred=True/enn status=ok
+2026-11-27T22:28:05Z base/full district-10-deadline gold=[] pred=True/enn status=ok
+2026-11-27T22:28:07Z base/full district-10-road gold=['e19'] pred=True/e11 status=ok
+2026-11-27T22:28:09Z base/crop district-09-base gold=[] pred=True/e11 status=ok
+2026-11-27T22:28:10Z base/crop district-09-deadline gold=[] pred=True/e11 status=ok
+2026-11-27T22:28:11Z base/crop district-09-road gold=['e08'] pred=True/e11 status=ok
+2026-11-27T22:28:13Z base/crop district-10-base gold=[] pred=False/enn status=ok
+2026-11-27T22:28:14Z base/crop district-10-deadline gold=[] pred=False/enn status=ok
+2026-11-27T22:28:16Z base/crop district-10-road gold=['e19'] pred=True/em1 status=ok
+2026-11-27T22:28:16Z loading model=adapter adapter=./results/qlora/adapters/sft.safetensors
+2026-11-27T22:28:18Z adapter/full district-09-base gold=[] pred=True/e01 status=ok
+2026-11-27T22:28:20Z adapter/full district-09-deadline gold=[] pred=True/e01 status=ok
+2026-11-27T22:28:22Z adapter/full district-09-road gold=['e08'] pred=True/e01 status=ok
+2026-11-27T22:28:24Z adapter/full district-10-base gold=[] pred=True/e01 status=ok
+2026-11-27T22:28:25Z adapter/full district-10-deadline gold=[] pred=True/e01 status=ok
+2026-11-27T22:28:27Z adapter/full district-10-road gold=['e19'] pred=True/e01 status=ok
+2026-11-27T22:28:29Z adapter/crop district-09-base gold=[] pred=False/None status=ok
+2026-11-27T22:28:30Z adapter/crop district-09-deadline gold=[] pred=False/None status=ok
+2026-11-27T22:28:32Z adapter/crop district-09-road gold=['e08'] pred=True/e11 status=ok
+2026-11-27T22:28:34Z adapter/crop district-10-base gold=[] pred=False/None status=ok
+2026-11-27T22:28:35Z adapter/crop district-10-deadline gold=[] pred=False/None status=ok
+2026-11-27T22:28:37Z adapter/crop district-10-road gold=['e19'] pred=True/enn status=ok
+2026-11-27T22:28:37Z DONE wall=40.56s mlx_peak_gb=3.294

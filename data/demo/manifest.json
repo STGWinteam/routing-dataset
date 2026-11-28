@@ -1,0 +1,144 @@
+{
+  "districts": 12,
+  "generator": "src/generate.py",
+  "images_dir": "images",
+  "input_fields": [
+    "image",
+    "instruction"
+  ],
+  "jsonl": "dataset.jsonl",
+  "metadata_fields": [
+    "target",
+    "scenario"
+  ],
+  "note": "Маршруты и улучшенные пути не вычисляются; target содержит только закрытые рёбра и обновления сроков.",
+  "per_district": [
+    {
+      "couriers": 3,
+      "district_id": "district-01",
+      "edges": 47,
+      "nodes": 25,
+      "orders": 30,
+      "split": "train"
+    },
+    {
+      "couriers": 2,
+      "district_id": "district-02",
+      "edges": 29,
+      "nodes": 16,
+      "orders": 25,
+      "split": "train"
+    },
+    {
+      "couriers": 3,
+      "district_id": "district-03",
+      "edges": 27,
+      "nodes": 16,
+      "orders": 30,
+      "split": "train"
+    },
+    {
+      "couriers": 3,
+      "district_id": "district-04",
+      "edges": 33,
+      "nodes": 20,
+      "orders": 26,
+      "split": "train"
+    },
+    {
+      "couriers": 2,
+      "district_id": "district-05",
+      "edges": 34,
+      "nodes": 20,
+      "orders": 26,
+      "split": "train"
+    },
+    {
+      "couriers": 2,
+      "district_id": "district-06",
+      "edges": 26,
+      "nodes": 16,
+      "orders": 20,
+      "split": "train"
+    },
+    {
+      "couriers": 2,
+      "district_id": "district-07",
+      "edges": 33,
+      "nodes": 20,
+      "orders": 24,
+      "split": "train"
+    },
+    {
+      "couriers": 2,
+      "district_id": "district-08",
+      "edges": 33,
+      "nodes": 20,
+      "orders": 28,
+      "split": "train"
+    },
+    {
+      "couriers": 4,
+      "district_id": "district-09",
+      "edges": 35,
+      "nodes": 20,
+      "orders": 21,
+      "split": "val"
+    },
+    {
+      "couriers": 4,
+      "district_id": "district-10",
+      "edges": 28,
+      "nodes": 16,
+      "orders": 28,
+      "split": "val"
+    },
+    {
+      "couriers": 2,
+      "district_id": "district-11",
+      "edges": 35,
+      "nodes": 20,
+      "orders": 20,
+      "split": "test"
+    },
+    {
+      "couriers": 2,
+      "district_id": "district-12",
+      "edges": 34,
+      "nodes": 20,
+      "orders": 29,
+      "split": "test"
+    }
+  ],
+  "scenario_invariant": "сценарий тождествен для всех трёх вариантов группы и содержит сроки до изменения",
+  "seed": 7,
+  "summary": {
+    "couriers_max": 4,
+    "couriers_min": 2,
+    "districts": 12,
+    "orders_max": 30,
+    "orders_min": 20,
+    "pairs": 12,
+    "rows": 36,
+    "splits": {
+      "test": 6,
+      "train": 24,
+      "val": 6
+    },
+    "variants": {
+      "base": 12,
+      "deadline": 12,
+      "road": 12
+    }
+  },
+  "variant_semantics": {
+    "base": "без изменений",
+    "deadline": "изменение срока передано только текстом задания",
+    "road": "закрытая дорога передана только изображением"
+  },
+  "variants": [
+    "base",
+    "road",
+    "deadline"
+  ]
+}

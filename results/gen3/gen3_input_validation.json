@@ -1,0 +1,133 @@
+{
+  "arm_counts": {
+    "contrast": {
+      "base_rows": 12,
+      "deadline_rows": 12,
+      "positive_closure_rows": 21,
+      "road_rows": 12,
+      "road_shift_rows": 9,
+      "total": 45,
+      "variants": {
+        "base": 12,
+        "deadline": 12,
+        "road": 12,
+        "road_shift": 9
+      }
+    },
+    "control": {
+      "base_rows": 12,
+      "deadline_rows": 12,
+      "positive_closure_rows": 21,
+      "road_rows": 21,
+      "road_shift_rows": 0,
+      "total": 45,
+      "variants": {
+        "base": 12,
+        "deadline": 12,
+        "road": 21
+      }
+    }
+  },
+  "optional_test_stratification": {
+    "available": true,
+    "group_keys": [
+      "candidate_index",
+      "closed_edge",
+      "consequence_type",
+      "control_only",
+      "district_id",
+      "effect_closed",
+      "effect_shifted",
+      "layout_type",
+      "matched_effect_class",
+      "matched_layout",
+      "matched_shifted_group",
+      "missed_gap",
+      "pair_id",
+      "seed",
+      "shared_node",
+      "shifted_edge",
+      "variants"
+    ],
+    "groups": 10,
+    "manifest": "./data/contrast_gen3/test/manifest.json",
+    "scope": "test-group description only; NOT used for training, selection or prompt tuning"
+  },
+  "osm_access": "NONE in this stage",
+  "policy": "strict equality gates; NO blind truncation",
+  "starting_adapter": "./results/adaptive/adapters/gen2_random.safetensors",
+  "strict_equality_checks": {
+    "base_rows": {
+      "contrast": 12,
+      "control": 12,
+      "equal": true
+    },
+    "deadline_rows": {
+      "contrast": 12,
+      "control": 12,
+      "equal": true
+    },
+    "positive_closure_rows": {
+      "contrast": 21,
+      "control": 21,
+      "equal": true
+    },
+    "total": {
+      "contrast": 45,
+      "control": 45,
+      "equal": true
+    }
+  },
+  "test": {
+    "bad_target": [],
+    "groups": 10,
+    "missing_fields": [],
+    "missing_images": [],
+    "path": "./data/contrast_gen3/test/dataset.jsonl",
+    "rows": 40,
+    "splits": {
+      "test": 40
+    },
+    "variants": {
+      "base": 10,
+      "deadline": 10,
+      "road": 10,
+      "road_shift": 10
+    }
+  },
+  "train_contrast": {
+    "bad_target": [],
+    "groups": 12,
+    "missing_fields": [],
+    "missing_images": [],
+    "path": "./data/contrast_gen3/train_contrast/dataset.jsonl",
+    "rows": 45,
+    "splits": {
+      "train": 45
+    },
+    "variants": {
+      "base": 12,
+      "deadline": 12,
+      "road": 12,
+      "road_shift": 9
+    }
+  },
+  "train_control": {
+    "bad_target": [],
+    "groups": 21,
+    "missing_fields": [],
+    "missing_images": [],
+    "path": "./data/contrast_gen3/train_control/dataset.jsonl",
+    "rows": 45,
+    "splits": {
+      "train": 45
+    },
+    "variants": {
+      "base": 12,
+      "deadline": 12,
+      "road": 21
+    }
+  },
+  "train_test_district_overlap": [],
+  "train_test_pair_overlap": []
+}

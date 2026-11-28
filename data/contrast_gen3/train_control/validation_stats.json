@@ -1,0 +1,150 @@
+{
+  "consequence_counts": {
+    "contrasting": 27,
+    "ordinary": 18
+  },
+  "groups": 21,
+  "groups_detail": [
+    {
+      "diff_fractions": {
+        "base_road": 0.00551
+      },
+      "pair_id": "contrast-g3-t-001-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00686
+      },
+      "pair_id": "contrast-g3-t-002-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01002
+      },
+      "pair_id": "contrast-g3-t-003-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00686
+      },
+      "pair_id": "contrast-g3-t-004-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00661
+      },
+      "pair_id": "contrast-g3-t-005-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00912
+      },
+      "pair_id": "contrast-g3-t-006-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01265
+      },
+      "pair_id": "contrast-g3-t-007-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00893
+      },
+      "pair_id": "contrast-g3-t-008-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.00879
+      },
+      "pair_id": "contrast-g3-t-009-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01237
+      },
+      "pair_id": "contrast-g3-t-010-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.01088
+      },
+      "pair_id": "contrast-g3-t-011-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {
+        "base_road": 0.0129
+      },
+      "pair_id": "contrast-g3-t-012-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-001-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-002-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-003-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-004-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-005-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-006-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-007-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-008-pair",
+      "problems": []
+    },
+    {
+      "diff_fractions": {},
+      "pair_id": "contrast-g3-c-009-pair",
+      "problems": []
+    }
+  ],
+  "layout_counts": {
+    "irregular": 24,
+    "regular": 21
+  },
+  "problems": [],
+  "rows": 45,
+  "split": "train",
+  "variants": {
+    "base": 12,
+    "deadline": 12,
+    "road": 21
+  }
+}

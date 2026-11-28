@@ -1,0 +1,271 @@
+2026-11-28T07:11:05Z export:targeted: exit=0 wall=0.032s cmd=python3 './src/evaluate.py' export-sft --gold './results/adaptive/inputs/gen2_targeted_train.jsonl' --out-dir './results/adaptive/sft/targeted' --split train --image-root './data/adaptive/train_gen2'
+2026-11-28T07:11:05Z export:targeted stderr (last 1200): a:
+  {"images": ["/abs/path/map.png"], "messages": [{"role":"user",...},{"role":"assistant",...}]}
+Verified in upstream README + docs/training.md 'Row formats' AND in the loader
+  VisionDataset.process (which reads images/messages directly):
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/docs/training.md#row-formats
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/mlx_vlm/trainer/datasets/next_token.py
+Splits: train.jsonl, valid.jsonl, test.jsonl (mlx-vlm also accepts validation.jsonl).
+Image paths are ABSOLUTE (no image copying, no silent dropping); a missing
+image is a hard error. The hidden `scenario` field is never exported.
+
+Train command example (4-bit base already quantized => QLoRA-style):
+  python -m mlx_vlm.train --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data <this-dir> --algorithm sft --train-on-completions --batch-size 1 --gradient-accumulation-steps 4 --iters 100 --max-minutes 30 --max-memory-gb 20 --adapter-file adapters/sft/weights.safetensors
+Install: pip install -U 'mlx-vlm[train]' (Python 3.10+).
+NOT TESTED here: no training/inference ran, no weights downloaded.
+Wrote 2 file(s) to ./results/adaptive/sft/targeted
+2026-11-28T07:11:05Z export:random: exit=0 wall=0.031s cmd=python3 './src/evaluate.py' export-sft --gold './results/adaptive/inputs/gen2_random_train.jsonl' --out-dir './results/adaptive/sft/random' --split train --image-root './data/adaptive/train_gen2'
+2026-11-28T07:11:05Z export:random stderr (last 1200): ema:
+  {"images": ["/abs/path/map.png"], "messages": [{"role":"user",...},{"role":"assistant",...}]}
+Verified in upstream README + docs/training.md 'Row formats' AND in the loader
+  VisionDataset.process (which reads images/messages directly):
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/docs/training.md#row-formats
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/mlx_vlm/trainer/datasets/next_token.py
+Splits: train.jsonl, valid.jsonl, test.jsonl (mlx-vlm also accepts validation.jsonl).
+Image paths are ABSOLUTE (no image copying, no silent dropping); a missing
+image is a hard error. The hidden `scenario` field is never exported.
+
+Train command example (4-bit base already quantized => QLoRA-style):
+  python -m mlx_vlm.train --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data <this-dir> --algorithm sft --train-on-completions --batch-size 1 --gradient-accumulation-steps 4 --iters 100 --max-minutes 30 --max-memory-gb 20 --adapter-file adapters/sft/weights.safetensors
+Install: pip install -U 'mlx-vlm[train]' (Python 3.10+).
+NOT TESTED here: no training/inference ran, no weights downloaded.
+Wrote 2 file(s) to ./results/adaptive/sft/random
+2026-11-28T07:15:54Z train:gen2_targeted: exit=0 wall=289.459s cmd=python3 -m mlx_vlm.train --task vlm --algorithm sft --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data './results/adaptive/sft/targeted' --train-split train --train-on-completions --batch-size 1 --gradient-accumulation-steps 1 --iters 30 --learning-rate 1e-4 --warmup-steps 2 --lora-rank 8 --lora-alpha 16 --steps-per-report 5 --steps-per-eval 1000 --steps-per-save 30 --max-seq-length 4096 --max-iters 36 --max-minutes 12 --max-memory-gb 20 --seed 11 --resume-adapter-file './results/labelled_benchmark/adapters/fresh_sft.safetensors' --progress-file './results/adaptive/progress_gen2_targeted.jsonl' --adapter-file './results/adaptive/adapters/gen2_targeted.safetensors'
+2026-11-28T07:15:54Z train:gen2_targeted stdout (last 1200): in_num_processed_tokens=12,753, train_num_sequences=5, train_num_tokens=78
+train_num_vision_tokens=11,200, train_perplexity=1.1832, learning_rate=0.0001, iterations_per_second=0.078927
+optimizer_steps_per_second=0.078927, tokens_per_second=1.2313, trained_tokens=447, step_time=12.67
+data_time_per_step=0.041222, train_time=282.86, data_time=4.2533, elapsed_time=287.19
+remaining_time=0, progress=1, peak_memory=19.648, active_memory=3.654
+cache_memory=14.277, total_padded_tokens=413, padded_tokens_per_second=1.1681, total_processed_tokens=76,677
+processed_tokens_per_second=201.31, total_sequences=30, sequences_per_second=0.078927, total_tokens=447
+total_vision_tokens=67,200, vision_tokens_per_second=176.8, processed_tokens=76,677, end_to_end_tokens_per_second=200.66
+padding_fraction=0.0057691, average_sequence_length=2550.6
+Iter 30: saved trainable weights to ./results/adaptive/adapters/gen2_targeted.safetensors and ./results/adaptive/adapters/0000030_gen2_targeted.safetensors.
+Saved final trainable weights to ./results/adaptive/adapters/gen2_targeted.safetensors.
+2026-11-28T07:15:54Z train:gen2_targeted stderr (last 1200): =0.0859, lr=1.00e-04]
+
+
+Training:  80%|████████  | 24/30 [03:43<00:50,  8.48s/it, loss=0.0859, lr=1.00e-04]
+Training:  83%|████████▎ | 25/30 [03:43<00:42,  8.51s/it, loss=0.0859, lr=1.00e-04]
+Training:  87%|████████▋ | 26/30 [03:52<00:34,  8.59s/it, loss=0.0859, lr=1.00e-04]
+Training:  90%|█████████ | 27/30 [04:19<00:42, 14.12s/it, loss=0.0859, lr=1.00e-04]
+Training:  93%|█████████▎| 28/30 [04:29<00:25, 12.80s/it, loss=0.0859, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:38<00:11, 11.89s/it, loss=0.0859, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:47<00:11, 11.89s/it, loss=0.1682, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:47<00:11, 11.89s/it, loss=0.1682, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:47<00:11, 11.89s/it, loss=0.1682, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:47<00:00, 10.82s/it, loss=0.1682, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:47<00:00,  9.57s/it, loss=0.1682, lr=1.00e-04]
+2026-11-28T07:20:17Z train:gen2_random: exit=0 wall=262.085s cmd=python3 -m mlx_vlm.train --task vlm --algorithm sft --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data './results/adaptive/sft/random' --train-split train --train-on-completions --batch-size 1 --gradient-accumulation-steps 1 --iters 30 --learning-rate 1e-4 --warmup-steps 2 --lora-rank 8 --lora-alpha 16 --steps-per-report 5 --steps-per-eval 1000 --steps-per-save 30 --max-seq-length 4096 --max-iters 36 --max-minutes 12 --max-memory-gb 20 --seed 11 --resume-adapter-file './results/labelled_benchmark/adapters/fresh_sft.safetensors' --progress-file './results/adaptive/progress_gen2_random.jsonl' --adapter-file './results/adaptive/adapters/gen2_random.safetensors'
+2026-11-28T07:20:17Z train:gen2_random stdout (last 1200): 74, train_num_processed_tokens=12,753, train_num_sequences=5, train_num_tokens=78
+train_num_vision_tokens=11,200, train_perplexity=1.0177, learning_rate=0.0001, iterations_per_second=0.12262
+optimizer_steps_per_second=0.12262, tokens_per_second=1.9129, trained_tokens=447, step_time=8.1551
+data_time_per_step=0.021124, train_time=254.85, data_time=4.3189, elapsed_time=259.2
+remaining_time=0, progress=1, peak_memory=19.648, active_memory=3.6542
+cache_memory=14.277, total_padded_tokens=413, padded_tokens_per_second=1.8148, total_processed_tokens=76,677
+processed_tokens_per_second=312.76, total_sequences=30, sequences_per_second=0.12262, total_tokens=447
+total_vision_tokens=67,200, vision_tokens_per_second=274.67, processed_tokens=76,677, end_to_end_tokens_per_second=311.95
+padding_fraction=0.0057691, average_sequence_length=2550.6
+Iter 30: saved trainable weights to ./results/adaptive/adapters/gen2_random.safetensors and ./results/adaptive/adapters/0000030_gen2_random.safetensors.
+Saved final trainable weights to ./results/adaptive/adapters/gen2_random.safetensors.
+2026-11-28T07:20:17Z train:gen2_random stderr (last 1200): =0.2447, lr=1.00e-04]
+
+
+Training:  80%|████████  | 24/30 [03:38<00:50,  8.44s/it, loss=0.2447, lr=1.00e-04]
+Training:  83%|████████▎ | 25/30 [03:38<00:41,  8.37s/it, loss=0.2447, lr=1.00e-04]
+Training:  87%|████████▋ | 26/30 [03:46<00:33,  8.29s/it, loss=0.2447, lr=1.00e-04]
+Training:  90%|█████████ | 27/30 [03:54<00:24,  8.23s/it, loss=0.2447, lr=1.00e-04]
+Training:  93%|█████████▎| 28/30 [04:02<00:16,  8.22s/it, loss=0.2447, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:10<00:08,  8.18s/it, loss=0.2447, lr=1.00e-04]
+Training:  97%|█████████▋| 29/30 [04:19<00:08,  8.18s/it, loss=0.0175, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:19<00:08,  8.18s/it, loss=0.0175, lr=1.00e-04]
+
+
+Training:  97%|█████████▋| 29/30 [04:19<00:08,  8.18s/it, loss=0.0175, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:19<00:00,  8.26s/it, loss=0.0175, lr=1.00e-04]
+Training: 100%|██████████| 30/30 [04:19<00:00,  8.64s/it, loss=0.0175, lr=1.00e-04]
+2026-11-28T07:21:41Z infer:gen1_dev: exit=0 wall=84.436s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen1_dev --gold './results/adaptive/inputs/dev_scored.jsonl' --split test --out './results/adaptive/gen1_dev_raw.jsonl' --info './results/adaptive/gen1_dev_infer_info.json' --adapter './results/labelled_benchmark/adapters/fresh_sft.safetensors'
+2026-11-28T07:21:41Z infer:gen1_dev stdout (last 1200): 2026-11-28T07:20:18Z infer phase=gen1_dev rows=18 adapter=./results/labelled_benchmark/adapters/fresh_sft.safetensors
+2026-11-28T07:21:41Z infer phase=gen1_dev DONE wall=83.228s mx_peak=3.285GB failures=0
+2026-11-28T07:21:41Z score:gen1_dev: exit=0 wall=0.034s cmd=python3 './src/evaluate.py' score --gold './results/adaptive/inputs/dev_scored.jsonl' --pred './results/adaptive/gen1_dev_raw.jsonl' --out './results/adaptive/gen1_dev_score.json' --details-out './results/adaptive/gen1_dev_details.jsonl'
+2026-11-28T07:21:41Z score:gen1_dev stdout (last 1200): rect": 18,
+      "rate": 1.0,
+      "total": 18
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 6,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 6,
+        "rate": 1.0,
+        "total": 6
+      },
+      "regressed": 0,
+      "unchanged": 6
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.5,
+      "n_pairs": 6,
+      "other_rate": 0.5,
+      "pair_success": {
+        "correct": 3,
+        "rate": 0.5,
+        "total": 6
+      },
+      "regressed": 3,
+      "unchanged": 3
+    },
+    "n_pairs_total": 6,
+    "pair_success_base_deadline": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "pair_success_base_road": {
+      "correct": 3,
+      "rate": 0.5,
+      "total": 6
+    },
+    "triplet_all_correct": {
+      "correct": 3,
+      "rate": 0.5,
+      "total": 6
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T07:23:05Z infer:gen2_targeted_dev: exit=0 wall=83.548s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_targeted_dev --gold './results/adaptive/inputs/dev_scored.jsonl' --split test --out './results/adaptive/gen2_targeted_dev_raw.jsonl' --info './results/adaptive/gen2_targeted_dev_infer_info.json' --adapter './results/adaptive/adapters/gen2_targeted.safetensors'
+2026-11-28T07:23:05Z infer:gen2_targeted_dev stdout (last 1200): 2026-11-28T07:21:42Z infer phase=gen2_targeted_dev rows=18 adapter=./results/adaptive/adapters/gen2_targeted.safetensors
+2026-11-28T07:23:05Z infer phase=gen2_targeted_dev DONE wall=82.844s mx_peak=3.285GB failures=0
+2026-11-28T07:23:05Z score:gen2_targeted_dev: exit=0 wall=0.034s cmd=python3 './src/evaluate.py' score --gold './results/adaptive/inputs/dev_scored.jsonl' --pred './results/adaptive/gen2_targeted_dev_raw.jsonl' --out './results/adaptive/gen2_targeted_dev_score.json' --details-out './results/adaptive/gen2_targeted_dev_details.jsonl'
+2026-11-28T07:23:05Z score:gen2_targeted_dev stdout (last 1200): 1.0,
+      "total": 18
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 6,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 6,
+        "rate": 1.0,
+        "total": 6
+      },
+      "regressed": 0,
+      "unchanged": 6
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.333333,
+      "n_pairs": 6,
+      "other_rate": 0.666667,
+      "pair_success": {
+        "correct": 4,
+        "rate": 0.666667,
+        "total": 6
+      },
+      "regressed": 2,
+      "unchanged": 4
+    },
+    "n_pairs_total": 6,
+    "pair_success_base_deadline": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "pair_success_base_road": {
+      "correct": 4,
+      "rate": 0.666667,
+      "total": 6
+    },
+    "triplet_all_correct": {
+      "correct": 4,
+      "rate": 0.666667,
+      "total": 6
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T07:24:29Z infer:gen2_random_dev: exit=0 wall=84.706s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_random_dev --gold './results/adaptive/inputs/dev_scored.jsonl' --split test --out './results/adaptive/gen2_random_dev_raw.jsonl' --info './results/adaptive/gen2_random_dev_infer_info.json' --adapter './results/adaptive/adapters/gen2_random.safetensors'
+2026-11-28T07:24:29Z infer:gen2_random_dev stdout (last 1200): 2026-11-28T07:23:05Z infer phase=gen2_random_dev rows=18 adapter=./results/adaptive/adapters/gen2_random.safetensors
+2026-11-28T07:24:29Z infer phase=gen2_random_dev DONE wall=83.993s mx_peak=3.285GB failures=0
+2026-11-28T07:24:29Z score:gen2_random_dev: exit=0 wall=0.035s cmd=python3 './src/evaluate.py' score --gold './results/adaptive/inputs/dev_scored.jsonl' --pred './results/adaptive/gen2_random_dev_raw.jsonl' --out './results/adaptive/gen2_random_dev_score.json' --details-out './results/adaptive/gen2_random_dev_details.jsonl'
+2026-11-28T07:24:29Z score:gen2_random_dev stdout (last 1200): rrect": 18,
+      "rate": 1.0,
+      "total": 18
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 6,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 6,
+        "rate": 1.0,
+        "total": 6
+      },
+      "regressed": 0,
+      "unchanged": 6
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 6,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 6,
+        "rate": 1.0,
+        "total": 6
+      },
+      "regressed": 0,
+      "unchanged": 6
+    },
+    "n_pairs_total": 6,
+    "pair_success_base_deadline": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "pair_success_base_road": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "triplet_all_correct": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}

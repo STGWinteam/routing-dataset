@@ -1,0 +1,22 @@
+Stage-2 evaluation dataset derived from OpenStreetMap data.
+Attribution: © OpenStreetMap contributors
+License: Open Database License (ODbL) 1.0 - https://opendatacommons.org/licenses/odbl/1-0/
+Copyright notice: https://www.openstreetmap.org/copyright
+
+Sources (sha256 of the exact extract used):
+  - osm-moscow-district: ./data/osm_demo/raw/moscow-district.osm (b0fbe29cbbc5537fe21afcf3a2b91a5e6ae75cef3674f493c91ab2e8d6bc2354)
+  - osm-moscow-tertiary: ./data/osm_demo/raw/moscow-tertiary.osm (f81aa6ab6d8c2e8e9d7b5ccafae376fc64ceffc80405f44336d4a48f8830c8d7)
+  - osm-spb-center: ./data/osm_demo/raw/spb-center.osm (ba2cc654493aa82da9f9dc24c7b3ccf3e52fc3581f67d67153bab070019e9a35)
+  - osm-kazan-center: ./data/osm_demo/raw/kazan-center.osm (2ac9435464e405fcef920d5aad63efdf0d2ce1d606ce5942d9eac6fb40e3d2a2)
+
+Limitations:
+
+  - Исходная сеть дорог направленная: way с oneway=yes/1/true/-1/reverse ИСКЛЮЧАЮТСЯ; остальные пути считаются двусторонними; поворотные ограничения и запреты разворота не моделируются.
+  - Доступ: исключаются только ЯВНО тегированные access/motor_vehicle/vehicle=no/private/restricted/customers/destination; некартографированные ограничения неизвестны.
+  - Время: минуты = округлённая длина сегмента / (скорость класса или явный maxspeed); нет живого трафика, нет зависимости от времени суток, нет реальных измерений проезда.
+  - Заказы, курьеры, временные окна, закрытия рёбер и сдвиги сроков — СИНТЕТИЧЕСКИЕ; никаких реальных заказов, клиентов, адресов или данных СДЭК.
+  - Граф — небольшой связанный срез вокруг детерминированного стартового узла, не вся сеть; параллельные way схлопываются до fastest; тупики сохраняются.
+  - Идентификаторы узлов/рёбер назначаются этим импортёром и устойчивы только при том же hash выгрузки, seed и параметрах; scenario — метаданные, не вход модели.
+  - Данные OSM © OpenStreetMap contributors, лицензия ODbL 1.0; производные PNG/граф должны сохранять атрибуцию.
+  - Живая выгрузка необязательна и может быть недоступна; поддерживаются офлайн OSM XML, GeoJSON и Overpass JSON; никакого массового скрапинга и платных сервисов.
+  - Проекция локальная равномерноугольная с сохранением пропорций; геометрия — centerline, без полос, высот и тротуаров.

@@ -1,0 +1,6 @@
+{"image_path": "data/demo/images/district-09-base.png", "nodes_detected": 20, "grid": [4, 5], "edges_reconstructed": 35, "red_pixels": 0, "id": "district-09-base"}
+{"image_path": "data/demo/images/district-09-road.png", "nodes_detected": 20, "grid": [4, 5], "edges_reconstructed": 35, "red_pixels": 1782, "best_red_score": 1462, "runner_up_score": 4, "grid_endpoints": ["2", "8"], "nearby_label_ocr": [["C", 0.901], ["I", 0.914]], "id": "district-09-road"}
+{"image_path": "data/demo/images/district-09-deadline.png", "nodes_detected": 20, "grid": [4, 5], "edges_reconstructed": 35, "red_pixels": 0, "id": "district-09-deadline"}
+{"image_path": "data/demo/images/district-10-base.png", "nodes_detected": 16, "grid": [4, 4], "edges_reconstructed": 28, "red_pixels": 0, "id": "district-10-base"}
+{"image_path": "data/demo/images/district-10-road.png", "nodes_detected": 16, "grid": [4, 4], "edges_reconstructed": 28, "red_pixels": 2493, "best_red_score": 2165, "runner_up_score": 18, "grid_endpoints": ["8", "13"], "nearby_label_ocr": [["I", 0.914], ["N", 0.9]], "id": "district-10-road"}
+{"image_path": "data/demo/images/district-10-deadline.png", "nodes_detected": 16, "grid": [4, 4], "edges_reconstructed": 28, "red_pixels": 0, "id": "district-10-deadline"}

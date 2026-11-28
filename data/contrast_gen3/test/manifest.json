@@ -1,0 +1,442 @@
+{
+  "canvas_scale": 1.5,
+  "counts": {
+    "base": 10,
+    "deadline": 10,
+    "road": 10,
+    "road_shift": 10
+  },
+  "generator": "src/contrast_stage.py",
+  "groups": 10,
+  "methodology": "Fresh synthetic scopes. Intervention: SAME base map and SAME instruction, red overlay moved from edge A to adjacent edge B (shared endpoint). Neighbouring pairs are found by a BOUNDED router search with tightened windows; contrasting pairs have one closure near-no-change and the other with >=1 missed window and feasible gold replan. Quotas are targets, not filters: unfilled quotas are filled with ordinary pairs and reported honestly. Irregular layouts use src/irregular_graph.py when present, otherwise regular graphs with explicit disclosure. Train arms share matched nonroad rows intentionally; test is seed/ID/scene disjoint. No OSM input, no GPU/model execution, no causal claim.",
+  "note": "road и road_shift: одинаковая базовая карта и инструкция; меняется только положение метки.",
+  "paired_groups": 10,
+  "paired_road_shift": true,
+  "per_group": [
+    {
+      "candidate_index": 0,
+      "closed_edge": "e03",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-001",
+      "effect_closed": {
+        "closed_edge": "e03",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 445
+      },
+      "effect_shifted": {
+        "closed_edge": "e01",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 3,
+        "replan_travel_minutes": 493
+      },
+      "layout_type": "irregular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 3,
+      "pair_id": "contrast-g3-e-001-pair",
+      "seed": 424243,
+      "shared_node": "A",
+      "shifted_edge": "e01",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 4,
+      "closed_edge": "e01",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-002",
+      "effect_closed": {
+        "closed_edge": "e01",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 282
+      },
+      "effect_shifted": {
+        "closed_edge": "e03",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 1,
+        "replan_travel_minutes": 568
+      },
+      "layout_type": "irregular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 1,
+      "pair_id": "contrast-g3-e-002-pair",
+      "seed": 424243,
+      "shared_node": "A",
+      "shifted_edge": "e03",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 8,
+      "closed_edge": "e03",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-003",
+      "effect_closed": {
+        "closed_edge": "e03",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 298
+      },
+      "effect_shifted": {
+        "closed_edge": "e04",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 2,
+        "replan_travel_minutes": 310
+      },
+      "layout_type": "irregular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 2,
+      "pair_id": "contrast-g3-e-003-pair",
+      "seed": 424243,
+      "shared_node": "B",
+      "shifted_edge": "e04",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 13,
+      "closed_edge": "e03",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-004",
+      "effect_closed": {
+        "closed_edge": "e03",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 450
+      },
+      "effect_shifted": {
+        "closed_edge": "e01",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 2,
+        "replan_travel_minutes": 373
+      },
+      "layout_type": "irregular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 2,
+      "pair_id": "contrast-g3-e-004-pair",
+      "seed": 424243,
+      "shared_node": "A",
+      "shifted_edge": "e01",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 14,
+      "closed_edge": "e02",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-005",
+      "effect_closed": {
+        "closed_edge": "e02",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 377
+      },
+      "effect_shifted": {
+        "closed_edge": "e04",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 1,
+        "replan_travel_minutes": 396
+      },
+      "layout_type": "irregular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 1,
+      "pair_id": "contrast-g3-e-005-pair",
+      "seed": 424243,
+      "shared_node": "B",
+      "shifted_edge": "e04",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 15,
+      "closed_edge": "e01",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-006",
+      "effect_closed": {
+        "closed_edge": "e01",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 478
+      },
+      "effect_shifted": {
+        "closed_edge": "e02",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 2,
+        "replan_travel_minutes": 580
+      },
+      "layout_type": "regular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 2,
+      "pair_id": "contrast-g3-e-006-pair",
+      "seed": 424243,
+      "shared_node": "A",
+      "shifted_edge": "e02",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 17,
+      "closed_edge": "e01",
+      "consequence_type": "ordinary",
+      "control_only": false,
+      "district_id": "contrast-g3-e-007",
+      "effect_closed": {
+        "closed_edge": "e01",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 262
+      },
+      "effect_shifted": {
+        "closed_edge": "e02",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 262
+      },
+      "layout_type": "regular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 0,
+      "pair_id": "contrast-g3-e-007-pair",
+      "seed": 424243,
+      "shared_node": "A",
+      "shifted_edge": "e02",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 19,
+      "closed_edge": "e01",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-008",
+      "effect_closed": {
+        "closed_edge": "e01",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 436
+      },
+      "effect_shifted": {
+        "closed_edge": "e02",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 1,
+        "replan_travel_minutes": 425
+      },
+      "layout_type": "regular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 1,
+      "pair_id": "contrast-g3-e-008-pair",
+      "seed": 424243,
+      "shared_node": "A",
+      "shifted_edge": "e02",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 20,
+      "closed_edge": "e03",
+      "consequence_type": "contrasting",
+      "control_only": false,
+      "district_id": "contrast-g3-e-009",
+      "effect_closed": {
+        "closed_edge": "e03",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 0,
+        "replan_travel_minutes": 320
+      },
+      "effect_shifted": {
+        "closed_edge": "e04",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 2,
+        "replan_travel_minutes": 387
+      },
+      "layout_type": "regular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 2,
+      "pair_id": "contrast-g3-e-009-pair",
+      "seed": 424243,
+      "shared_node": "B",
+      "shifted_edge": "e04",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    },
+    {
+      "candidate_index": 21,
+      "closed_edge": "e01",
+      "consequence_type": "ordinary",
+      "control_only": false,
+      "district_id": "contrast-g3-e-010",
+      "effect_closed": {
+        "closed_edge": "e01",
+        "disconnected": 0,
+        "gold_all_served": true,
+        "gold_feasible": true,
+        "missed_orders": 2,
+        "replan_travel_minutes": 665
+      },
+      "effect_shifted": {
+        "closed_edge": "e02",
+        "disconnected": 0,
+        "gold_all_served": false,
+        "gold_feasible": false,
+        "missed_orders": 1,
+        "replan_travel_minutes": 614
+      },
+      "layout_type": "regular",
+      "matched_effect_class": null,
+      "matched_layout": null,
+      "matched_shifted_group": null,
+      "missed_gap": 1,
+      "pair_id": "contrast-g3-e-010-pair",
+      "seed": 424243,
+      "shared_node": "A",
+      "shifted_edge": "e02",
+      "variants": [
+        "base",
+        "road",
+        "road_shift",
+        "deadline"
+      ]
+    }
+  ],
+  "provenance": "Synthetic-only, generated by contrast_stage.py from src/generate.py primitives and optional src/irregular_graph.py; no OpenStreetMap input, no real orders/customers/CDEK data, no model inference.",
+  "quota_stats": {
+    "consequence_counts": {
+      "contrasting": 8,
+      "ordinary": 2
+    },
+    "irregular_module_available": true,
+    "layout_counts": {
+      "irregular": 5,
+      "regular": 5
+    },
+    "realized": 10,
+    "rejections": {
+      "base_plan_infeasible": 9,
+      "no_adjacent_pair": 3
+    },
+    "requested": 10,
+    "shortfalls": {
+      "contrasting": 0,
+      "irregular": 0
+    },
+    "targets": {
+      "contrasting": 5,
+      "irregular": 5
+    }
+  },
+  "seed": 424243,
+  "split": "test",
+  "stage": 3,
+  "thresholds": {
+    "adjacency_shared_endpoint": true,
+    "matched_nonroad_max_divergence_bytes": 0,
+    "max_diff_fraction_single_overlay": 0.1,
+    "max_diff_fraction_two_overlays": 0.15,
+    "search_adjacent": 2,
+    "search_edges": 4,
+    "slack_max_minutes": 180,
+    "slack_min_minutes": 60
+  },
+  "variants": [
+    "base",
+    "road",
+    "road_shift",
+    "deadline"
+  ]
+}

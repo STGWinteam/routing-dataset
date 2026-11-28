@@ -1,0 +1,492 @@
+{
+  "alternative_mark_diagnostic": {
+    "note": "Соседнее ребро записано в per_group; второй PNG и отдельный бенчмарк не создавались.",
+    "recorded": true,
+    "rerendered": false
+  },
+  "arms": {
+    "random": 3,
+    "targeted": 3
+  },
+  "candidate_pool": {
+    "seed": 7331,
+    "selection_used_hardness": true,
+    "size": 80
+  },
+  "generator": "src/adaptive_stage.py",
+  "label_edge_ids": {
+    "canvas_scale": 1.5,
+    "enabled": true
+  },
+  "methodology": "Bounded candidate pool from generate.py; TWO independent axes recorded per evaluated edge: visual difficulty (five measurable features) and practical effect (missed orders under the actual closed edge, gold replan feasibility, travel delta). Overlap and trade-off of the axes are counted pool-wide by medians. Qualifying candidates additionally require that the base plan is feasible, the SAME plan under truth misses >=1 order, and gold replan under the SAME truth is feasible. Targeted and random arms have equal size and come from the SAME pool; final is an independent random draw from a separate pool never used for selection. Diagnosed visual failures are used only as feature classes; no old test row is reused. One adjacent alternative edge is recorded per selected group as an optional same-base-map diagnostic.",
+  "no_model_claims": "No model inference, training or MLX execution was performed. No causal claim about Qwen or any VLM is made: a matched training arm is required before such a claim. All plans come from the deterministic greedy heuristic in routing.py, not proven optima. The alternate-mark same-district comparison is only RECORDED, not rendered or evaluated.",
+  "note": "Triplet base/road/deadline intact; scenario identical within group; closure is the only base/road visual difference.",
+  "per_group": [
+    {
+      "alternative_mark_diagnostic": {
+        "edge_id": "e12",
+        "effect_if_mark_moved": null,
+        "note": "Записано как диагностика: тот же базовый PNG можно было бы использовать с перенесённой меткой; второй PNG и отдельный бенчмарк не создавались.",
+        "same_base_map": true,
+        "shares_node": "F"
+      },
+      "arm": "targeted",
+      "axis_class": "both_high",
+      "candidate_index": 52,
+      "closed_edge": "e04",
+      "effect": {
+        "disconnected_legs_under_truth": 0,
+        "gold_all_served": true,
+        "gold_replan_feasible": true,
+        "missed_orders_under_truth": 1,
+        "replan_travel_delta_minutes": 57
+      },
+      "effect_score": 0.3,
+      "failure_class": "short_edge",
+      "features": {
+        "edge_px_length": 194.536,
+        "endpoint_branch_degree_sum": 9,
+        "legend_proximity_px": 854.172,
+        "nearby_minute_labels_60px": 0,
+        "strong_red_pixels_above_legend": 1561
+      },
+      "gold_replan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [],
+        "missed_order_ids": [],
+        "missed_windows_count": 0,
+        "orders_served": 22,
+        "orders_total": 22,
+        "status": "feasible",
+        "total_travel_minutes": 319,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "id": "adaptive-gen2-v-001",
+      "original_plan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [
+          {
+            "arrival": 642,
+            "deadline": 639,
+            "order_id": "o21",
+            "service_start": 642
+          }
+        ],
+        "missed_order_ids": [
+          "o21"
+        ],
+        "missed_windows_count": 1,
+        "orders_served": 22,
+        "orders_total": 22,
+        "status": "infeasible",
+        "total_travel_minutes": 296,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "seed": 7331,
+      "selection_score": 0.630651,
+      "visual_score": 0.808694
+    },
+    {
+      "alternative_mark_diagnostic": {
+        "edge_id": "e11",
+        "effect_if_mark_moved": null,
+        "note": "Записано как диагностика: тот же базовый PNG можно было бы использовать с перенесённой меткой; второй PNG и отдельный бенчмарк не создавались.",
+        "same_base_map": true,
+        "shares_node": "E"
+      },
+      "arm": "targeted",
+      "axis_class": "both_high",
+      "candidate_index": 51,
+      "closed_edge": "e02",
+      "effect": {
+        "disconnected_legs_under_truth": 0,
+        "gold_all_served": true,
+        "gold_replan_feasible": true,
+        "missed_orders_under_truth": 1,
+        "replan_travel_delta_minutes": 9
+      },
+      "effect_score": 0.3,
+      "failure_class": "weak_red_signal",
+      "features": {
+        "edge_px_length": 209.614,
+        "endpoint_branch_degree_sum": 6,
+        "legend_proximity_px": 856.118,
+        "nearby_minute_labels_60px": 0,
+        "strong_red_pixels_above_legend": 1545
+      },
+      "gold_replan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [],
+        "missed_order_ids": [],
+        "missed_windows_count": 0,
+        "orders_served": 30,
+        "orders_total": 30,
+        "status": "feasible",
+        "total_travel_minutes": 339,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "id": "adaptive-gen2-v-002",
+      "original_plan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [
+          {
+            "arrival": 606,
+            "deadline": 601,
+            "order_id": "o09",
+            "service_start": 606
+          }
+        ],
+        "missed_order_ids": [
+          "o09"
+        ],
+        "missed_windows_count": 1,
+        "orders_served": 30,
+        "orders_total": 30,
+        "status": "infeasible",
+        "total_travel_minutes": 362,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "seed": 7331,
+      "selection_score": 0.564187,
+      "visual_score": 0.706441
+    },
+    {
+      "alternative_mark_diagnostic": {
+        "edge_id": "e03",
+        "effect_if_mark_moved": {
+          "disconnected_legs_under_truth": 0,
+          "gold_all_served": true,
+          "gold_replan_feasible": true,
+          "missed_orders_under_truth": 1,
+          "replan_travel_delta_minutes": 71
+        },
+        "note": "Записано как диагностика: тот же базовый PNG можно было бы использовать с перенесённой меткой; второй PNG и отдельный бенчмарк не создавались.",
+        "same_base_map": true,
+        "shares_node": "C"
+      },
+      "arm": "targeted",
+      "axis_class": "both_high",
+      "candidate_index": 2,
+      "closed_edge": "e05",
+      "effect": {
+        "disconnected_legs_under_truth": 0,
+        "gold_all_served": true,
+        "gold_replan_feasible": true,
+        "missed_orders_under_truth": 1,
+        "replan_travel_delta_minutes": 72
+      },
+      "effect_score": 0.3,
+      "failure_class": "label_crowding",
+      "features": {
+        "edge_px_length": 347.561,
+        "endpoint_branch_degree_sum": 6,
+        "legend_proximity_px": 952.973,
+        "nearby_minute_labels_60px": 0,
+        "strong_red_pixels_above_legend": 2695
+      },
+      "gold_replan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [],
+        "missed_order_ids": [],
+        "missed_windows_count": 0,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "feasible",
+        "total_travel_minutes": 430,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "id": "adaptive-gen2-v-003",
+      "original_plan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [
+          {
+            "arrival": 673,
+            "deadline": 655,
+            "order_id": "o04",
+            "service_start": 673
+          }
+        ],
+        "missed_order_ids": [
+          "o04"
+        ],
+        "missed_windows_count": 1,
+        "orders_served": 26,
+        "orders_total": 26,
+        "status": "infeasible",
+        "total_travel_minutes": 399,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "seed": 7331,
+      "selection_score": 0.348885,
+      "visual_score": 0.375207
+    },
+    {
+      "alternative_mark_diagnostic": {
+        "edge_id": "e11",
+        "effect_if_mark_moved": null,
+        "note": "Записано как диагностика: тот же базовый PNG можно было бы использовать с перенесённой меткой; второй PNG и отдельный бенчмарк не создавались.",
+        "same_base_map": true,
+        "shares_node": "F"
+      },
+      "arm": "random",
+      "axis_class": "both_high",
+      "candidate_index": 37,
+      "closed_edge": "e02",
+      "effect": {
+        "disconnected_legs_under_truth": 0,
+        "gold_all_served": true,
+        "gold_replan_feasible": true,
+        "missed_orders_under_truth": 1,
+        "replan_travel_delta_minutes": 61
+      },
+      "effect_score": 0.3,
+      "failure_class": "short_edge",
+      "features": {
+        "edge_px_length": 208.465,
+        "endpoint_branch_degree_sum": 6,
+        "legend_proximity_px": 843.725,
+        "nearby_minute_labels_60px": 0,
+        "strong_red_pixels_above_legend": 1661
+      },
+      "gold_replan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [],
+        "missed_order_ids": [],
+        "missed_windows_count": 0,
+        "orders_served": 25,
+        "orders_total": 25,
+        "status": "feasible",
+        "total_travel_minutes": 352,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "id": "adaptive-gen2-v-004",
+      "original_plan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [
+          {
+            "arrival": 660,
+            "deadline": 640,
+            "order_id": "o18",
+            "service_start": 660
+          }
+        ],
+        "missed_order_ids": [
+          "o18"
+        ],
+        "missed_windows_count": 1,
+        "orders_served": 25,
+        "orders_total": 25,
+        "status": "infeasible",
+        "total_travel_minutes": 320,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "seed": 7331,
+      "selection_score": 0.561613,
+      "visual_score": 0.702481
+    },
+    {
+      "alternative_mark_diagnostic": {
+        "edge_id": "e16",
+        "effect_if_mark_moved": null,
+        "note": "Записано как диагностика: тот же базовый PNG можно было бы использовать с перенесённой меткой; второй PNG и отдельный бенчмарк не создавались.",
+        "same_base_map": true,
+        "shares_node": "H"
+      },
+      "arm": "random",
+      "axis_class": "both_high",
+      "candidate_index": 17,
+      "closed_edge": "e06",
+      "effect": {
+        "disconnected_legs_under_truth": 0,
+        "gold_all_served": true,
+        "gold_replan_feasible": true,
+        "missed_orders_under_truth": 1,
+        "replan_travel_delta_minutes": 2
+      },
+      "effect_score": 0.3,
+      "failure_class": "short_edge",
+      "features": {
+        "edge_px_length": 183.852,
+        "endpoint_branch_degree_sum": 7,
+        "legend_proximity_px": 851.784,
+        "nearby_minute_labels_60px": 0,
+        "strong_red_pixels_above_legend": 1435
+      },
+      "gold_replan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [],
+        "missed_order_ids": [],
+        "missed_windows_count": 0,
+        "orders_served": 30,
+        "orders_total": 30,
+        "status": "feasible",
+        "total_travel_minutes": 366,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "id": "adaptive-gen2-v-005",
+      "original_plan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [
+          {
+            "arrival": 707,
+            "deadline": 701,
+            "order_id": "o19",
+            "service_start": 707
+          }
+        ],
+        "missed_order_ids": [
+          "o19"
+        ],
+        "missed_windows_count": 1,
+        "orders_served": 30,
+        "orders_total": 30,
+        "status": "infeasible",
+        "total_travel_minutes": 395,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "seed": 7331,
+      "selection_score": 0.608775,
+      "visual_score": 0.775038
+    },
+    {
+      "alternative_mark_diagnostic": {
+        "edge_id": "e01",
+        "effect_if_mark_moved": {
+          "disconnected_legs_under_truth": 0,
+          "gold_all_served": true,
+          "gold_replan_feasible": true,
+          "missed_orders_under_truth": 2,
+          "replan_travel_delta_minutes": -55
+        },
+        "note": "Записано как диагностика: тот же базовый PNG можно было бы использовать с перенесённой меткой; второй PNG и отдельный бенчмарк не создавались.",
+        "same_base_map": true,
+        "shares_node": "B"
+      },
+      "arm": "random",
+      "axis_class": "effect_only",
+      "candidate_index": 45,
+      "closed_edge": "e03",
+      "effect": {
+        "disconnected_legs_under_truth": 0,
+        "gold_all_served": true,
+        "gold_replan_feasible": true,
+        "missed_orders_under_truth": 2,
+        "replan_travel_delta_minutes": -55
+      },
+      "effect_score": 0.475,
+      "failure_class": "label_crowding",
+      "features": {
+        "edge_px_length": 487.117,
+        "endpoint_branch_degree_sum": 7,
+        "legend_proximity_px": 940.574,
+        "nearby_minute_labels_60px": 0,
+        "strong_red_pixels_above_legend": 3494
+      },
+      "gold_replan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [],
+        "missed_order_ids": [],
+        "missed_windows_count": 0,
+        "orders_served": 21,
+        "orders_total": 21,
+        "status": "feasible",
+        "total_travel_minutes": 312,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "id": "adaptive-gen2-v-006",
+      "original_plan_under_truth": {
+        "coverage_issue": null,
+        "disconnected_legs": 0,
+        "missed_details": [
+          {
+            "arrival": 654,
+            "deadline": 645,
+            "order_id": "o01",
+            "service_start": 654
+          },
+          {
+            "arrival": 654,
+            "deadline": 645,
+            "order_id": "o20",
+            "service_start": 654
+          }
+        ],
+        "missed_order_ids": [
+          "o01",
+          "o20"
+        ],
+        "missed_windows_count": 2,
+        "orders_served": 21,
+        "orders_total": 21,
+        "status": "infeasible",
+        "total_travel_minutes": 378,
+        "unreached_orders": [],
+        "unserved_orders": []
+      },
+      "seed": 7331,
+      "selection_score": 0.295065,
+      "visual_score": 0.198177
+    }
+  ],
+  "profile": "gen2",
+  "reuse": {
+    "candidates_and_contract": "src/generate.py",
+    "routing": "src/routing.py",
+    "routing_helpers": "src/stress_stage.py"
+  },
+  "seed": 7331,
+  "seed2": 9127,
+  "split": "val",
+  "summary": {
+    "couriers_max": 4,
+    "couriers_min": 3,
+    "districts": 6,
+    "orders_max": 30,
+    "orders_min": 21,
+    "pairs": 6,
+    "rows": 18,
+    "splits": {
+      "test": 0,
+      "train": 0,
+      "val": 18
+    },
+    "variants": {
+      "base": 6,
+      "deadline": 6,
+      "road": 6
+    }
+  },
+  "two_axis_diagnostics": {
+    "both_high": 157,
+    "both_low": 4,
+    "effect_median": 0.3,
+    "effect_only": 158,
+    "n": 324,
+    "overlap_both_high": 157,
+    "tradeoff": 163,
+    "visual_median": 0.3498,
+    "visual_only": 5
+  }
+}

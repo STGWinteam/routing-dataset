@@ -1,0 +1,1272 @@
+{
+  "closure_ids_positives_file": "closure_ids_positives.json",
+  "config": {
+    "adapter_path": "./results/labelled_benchmark/adapters/fresh_sft.safetensors",
+    "batch_size": 1,
+    "fresh_adapter": true,
+    "iters": 50,
+    "learning_rate": 0.0001,
+    "lora_alpha": 16,
+    "lora_rank": 8,
+    "max_iters": 60,
+    "max_tokens": 256,
+    "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "temperature": 0.0,
+    "train_rows": 75,
+    "training_data": "data/labelled_demo/dataset.jsonl split=train ONLY (75 rows); no OSM, no previous adapter"
+  },
+  "errors": [],
+  "generated_utc": "2026-11-27T23:36:51Z",
+  "phases": {
+    "after_osm": {
+      "infer": {
+        "adapter": "./results/labelled_benchmark/adapters/fresh_sft.safetensors",
+        "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+        "failures": [],
+        "gold": "./data/osm_labelled_demo/dataset.jsonl",
+        "max_tokens": 256,
+        "mlx_vlm_version": "0.8.1",
+        "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "mx_peak_gb": 3.285,
+        "n_rows": 12,
+        "phase": "after_osm",
+        "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+        "python": "3.14.7",
+        "rss_peak_gb": 2.49,
+        "split": "test",
+        "temperature": 0.0,
+        "wall_seconds": 55.053
+      },
+      "routing": {
+        "baseline_no_edits_under_true_graph": {
+          "disconnected_legs": 4,
+          "feasible": 10,
+          "missed_windows": 0,
+          "n_rows": 12,
+          "orders_served": 261,
+          "orders_total": 276,
+          "unreached_orders": 15,
+          "unserved_orders": 0
+        },
+        "heuristic": "deterministic greedy cheapest-insertion; feasible construction, NOT a proven optimum",
+        "invalid_ids": [],
+        "invalid_predictions_excluded": 0,
+        "model_edits_source": "only predictions that parse as valid JSON via evaluate.parse_prediction",
+        "note": "baseline = plan on the unmodified true graph under ground truth; model = plan under VALID predicted edits under the same ground truth. Scenario rows restricted to the holdout test split; invalid outputs excluded, never substituted as no-edit answers.",
+        "phase": "after_osm",
+        "routing_script": "src/routing.py",
+        "scenario_scope": "split=test only (12 rows)",
+        "unmatched_prediction_ids": [],
+        "valid_model_edits_under_true_graph": {
+          "disconnected_legs": 4,
+          "feasible": 10,
+          "missed_windows": 0,
+          "n_rows": 12,
+          "orders_served": 261,
+          "orders_total": 276,
+          "unreached_orders": 15,
+          "unserved_orders": 0
+        },
+        "valid_predictions_used": 12
+      },
+      "score": {
+        "by_variant": {
+          "base": {
+            "deadlines_exact": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "edges_multiset": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "edges_ordered": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "joint_exact": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "joint_strict": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "valid": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            }
+          },
+          "deadline": {
+            "deadlines_exact": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "edges_multiset": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "edges_ordered": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "joint_exact": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "joint_strict": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "valid": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            }
+          },
+          "road": {
+            "deadlines_exact": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "edges_multiset": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "edges_ordered": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_strict": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "valid": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            }
+          }
+        },
+        "counts": {
+          "gold_rows": 12,
+          "invalid_or_missing": 0,
+          "predictions_supplied": 12,
+          "status_breakdown": {
+            "ok": 12
+          }
+        },
+        "overall": {
+          "deadlines_exact": {
+            "correct": 12,
+            "rate": 1.0,
+            "total": 12
+          },
+          "edges_multiset": {
+            "correct": 8,
+            "rate": 0.666667,
+            "total": 12
+          },
+          "edges_ordered": {
+            "correct": 8,
+            "rate": 0.666667,
+            "total": 12
+          },
+          "joint_exact": {
+            "correct": 8,
+            "rate": 0.666667,
+            "total": 12
+          },
+          "joint_strict": {
+            "correct": 8,
+            "rate": 0.666667,
+            "total": 12
+          },
+          "valid": {
+            "correct": 12,
+            "rate": 1.0,
+            "total": 12
+          }
+        },
+        "paired": {
+          "base_vs_deadline": {
+            "base_rate": 1.0,
+            "improved": 0,
+            "mean_delta_joint_exact": 0.0,
+            "n_pairs": 4,
+            "other_rate": 1.0,
+            "pair_success": {
+              "correct": 4,
+              "rate": 1.0,
+              "total": 4
+            },
+            "regressed": 0,
+            "unchanged": 4
+          },
+          "base_vs_road": {
+            "base_rate": 1.0,
+            "improved": 0,
+            "mean_delta_joint_exact": -1.0,
+            "n_pairs": 4,
+            "other_rate": 0.0,
+            "pair_success": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "regressed": 4,
+            "unchanged": 0
+          },
+          "n_pairs_total": 4,
+          "pair_success_base_deadline": {
+            "correct": 4,
+            "rate": 1.0,
+            "total": 4
+          },
+          "pair_success_base_road": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 4
+          },
+          "triplet_all_correct": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 4
+          },
+          "warnings": []
+        }
+      },
+      "structured": {
+        "answers_produced": 12,
+        "closure_multiset_exact": 0,
+        "closure_positive": 4,
+        "deadline_exact": 4,
+        "deadline_positive": 4,
+        "n": 12,
+        "suspected_truncated": 0,
+        "valid_json": 12
+      }
+    },
+    "after_synthetic": {
+      "infer": {
+        "adapter": "./results/labelled_benchmark/adapters/fresh_sft.safetensors",
+        "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+        "failures": [],
+        "gold": "./data/labelled_demo/dataset.jsonl",
+        "max_tokens": 256,
+        "mlx_vlm_version": "0.8.1",
+        "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "mx_peak_gb": 3.294,
+        "n_rows": 18,
+        "phase": "after_synthetic",
+        "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+        "python": "3.14.7",
+        "rss_peak_gb": 2.493,
+        "split": "test",
+        "temperature": 0.0,
+        "wall_seconds": 82.861
+      },
+      "routing": {
+        "baseline_no_edits_under_true_graph": {
+          "disconnected_legs": 0,
+          "feasible": 18,
+          "missed_windows": 0,
+          "n_rows": 18,
+          "orders_served": 450,
+          "orders_total": 450,
+          "unreached_orders": 0,
+          "unserved_orders": 0
+        },
+        "heuristic": "deterministic greedy cheapest-insertion; feasible construction, NOT a proven optimum",
+        "invalid_ids": [],
+        "invalid_predictions_excluded": 0,
+        "model_edits_source": "only predictions that parse as valid JSON via evaluate.parse_prediction",
+        "note": "baseline = plan on the unmodified true graph under ground truth; model = plan under VALID predicted edits under the same ground truth. Scenario rows restricted to the holdout test split; invalid outputs excluded, never substituted as no-edit answers.",
+        "phase": "after_synthetic",
+        "routing_script": "src/routing.py",
+        "scenario_scope": "split=test only (18 rows)",
+        "unmatched_prediction_ids": [],
+        "valid_model_edits_under_true_graph": {
+          "disconnected_legs": 0,
+          "feasible": 18,
+          "missed_windows": 0,
+          "n_rows": 18,
+          "orders_served": 450,
+          "orders_total": 450,
+          "unreached_orders": 0,
+          "unserved_orders": 0
+        },
+        "valid_predictions_used": 18
+      },
+      "score": {
+        "by_variant": {
+          "base": {
+            "deadlines_exact": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "edges_multiset": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "edges_ordered": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "joint_exact": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "joint_strict": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "valid": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            }
+          },
+          "deadline": {
+            "deadlines_exact": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "edges_multiset": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "edges_ordered": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "joint_exact": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "joint_strict": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "valid": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            }
+          },
+          "road": {
+            "deadlines_exact": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "edges_multiset": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "edges_ordered": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "joint_exact": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "joint_strict": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "valid": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            }
+          }
+        },
+        "counts": {
+          "gold_rows": 18,
+          "invalid_or_missing": 0,
+          "predictions_supplied": 18,
+          "status_breakdown": {
+            "ok": 18
+          }
+        },
+        "overall": {
+          "deadlines_exact": {
+            "correct": 18,
+            "rate": 1.0,
+            "total": 18
+          },
+          "edges_multiset": {
+            "correct": 13,
+            "rate": 0.722222,
+            "total": 18
+          },
+          "edges_ordered": {
+            "correct": 13,
+            "rate": 0.722222,
+            "total": 18
+          },
+          "joint_exact": {
+            "correct": 13,
+            "rate": 0.722222,
+            "total": 18
+          },
+          "joint_strict": {
+            "correct": 13,
+            "rate": 0.722222,
+            "total": 18
+          },
+          "valid": {
+            "correct": 18,
+            "rate": 1.0,
+            "total": 18
+          }
+        },
+        "paired": {
+          "base_vs_deadline": {
+            "base_rate": 1.0,
+            "improved": 0,
+            "mean_delta_joint_exact": 0.0,
+            "n_pairs": 6,
+            "other_rate": 1.0,
+            "pair_success": {
+              "correct": 6,
+              "rate": 1.0,
+              "total": 6
+            },
+            "regressed": 0,
+            "unchanged": 6
+          },
+          "base_vs_road": {
+            "base_rate": 1.0,
+            "improved": 0,
+            "mean_delta_joint_exact": -0.833333,
+            "n_pairs": 6,
+            "other_rate": 0.166667,
+            "pair_success": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "regressed": 5,
+            "unchanged": 1
+          },
+          "n_pairs_total": 6,
+          "pair_success_base_deadline": {
+            "correct": 6,
+            "rate": 1.0,
+            "total": 6
+          },
+          "pair_success_base_road": {
+            "correct": 1,
+            "rate": 0.166667,
+            "total": 6
+          },
+          "triplet_all_correct": {
+            "correct": 1,
+            "rate": 0.166667,
+            "total": 6
+          },
+          "warnings": []
+        }
+      },
+      "structured": {
+        "answers_produced": 18,
+        "closure_multiset_exact": 1,
+        "closure_positive": 6,
+        "deadline_exact": 6,
+        "deadline_positive": 6,
+        "n": 18,
+        "suspected_truncated": 0,
+        "valid_json": 18
+      }
+    },
+    "baseline_osm": {
+      "infer": {
+        "adapter": null,
+        "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+        "failures": [],
+        "gold": "./data/osm_labelled_demo/dataset.jsonl",
+        "max_tokens": 256,
+        "mlx_vlm_version": "0.8.1",
+        "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "mx_peak_gb": 2.882,
+        "n_rows": 12,
+        "phase": "baseline_osm",
+        "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+        "python": "3.14.7",
+        "rss_peak_gb": 2.453,
+        "split": "test",
+        "temperature": 0.0,
+        "wall_seconds": 66.648
+      },
+      "routing": {
+        "baseline_no_edits_under_true_graph": {
+          "disconnected_legs": 4,
+          "feasible": 10,
+          "missed_windows": 0,
+          "n_rows": 12,
+          "orders_served": 261,
+          "orders_total": 276,
+          "unreached_orders": 15,
+          "unserved_orders": 0
+        },
+        "heuristic": "deterministic greedy cheapest-insertion; feasible construction, NOT a proven optimum",
+        "invalid_ids": [
+          "osm-moscow-district-base",
+          "osm-moscow-district-road",
+          "osm-moscow-district-deadline",
+          "osm-moscow-tertiary-road",
+          "osm-kazan-center-base",
+          "osm-kazan-center-road",
+          "osm-kazan-center-deadline"
+        ],
+        "invalid_predictions_excluded": 7,
+        "model_edits_source": "only predictions that parse as valid JSON via evaluate.parse_prediction",
+        "note": "baseline = plan on the unmodified true graph under ground truth; model = plan under VALID predicted edits under the same ground truth. Scenario rows restricted to the holdout test split; invalid outputs excluded, never substituted as no-edit answers.",
+        "phase": "baseline_osm",
+        "routing_script": "src/routing.py",
+        "scenario_scope": "split=test only (12 rows)",
+        "unmatched_prediction_ids": [],
+        "valid_model_edits_under_true_graph": {
+          "disconnected_legs": 0,
+          "feasible": 0,
+          "missed_windows": 0,
+          "n_rows": 5,
+          "orders_served": 6,
+          "orders_total": 115,
+          "unreached_orders": 0,
+          "unserved_orders": 109
+        },
+        "valid_predictions_used": 5
+      },
+      "score": {
+        "by_variant": {
+          "base": {
+            "deadlines_exact": {
+              "correct": 1,
+              "rate": 0.25,
+              "total": 4
+            },
+            "edges_multiset": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "edges_ordered": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_strict": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "valid": {
+              "correct": 2,
+              "rate": 0.5,
+              "total": 4
+            }
+          },
+          "deadline": {
+            "deadlines_exact": {
+              "correct": 2,
+              "rate": 0.5,
+              "total": 4
+            },
+            "edges_multiset": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "edges_ordered": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_strict": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "valid": {
+              "correct": 2,
+              "rate": 0.5,
+              "total": 4
+            }
+          },
+          "road": {
+            "deadlines_exact": {
+              "correct": 1,
+              "rate": 0.25,
+              "total": 4
+            },
+            "edges_multiset": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "edges_ordered": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "joint_strict": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "valid": {
+              "correct": 1,
+              "rate": 0.25,
+              "total": 4
+            }
+          }
+        },
+        "counts": {
+          "gold_rows": 12,
+          "invalid_or_missing": 7,
+          "predictions_supplied": 12,
+          "status_breakdown": {
+            "ok": 5,
+            "parse_error": 7
+          }
+        },
+        "overall": {
+          "deadlines_exact": {
+            "correct": 4,
+            "rate": 0.333333,
+            "total": 12
+          },
+          "edges_multiset": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 12
+          },
+          "edges_ordered": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 12
+          },
+          "joint_exact": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 12
+          },
+          "joint_strict": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 12
+          },
+          "valid": {
+            "correct": 5,
+            "rate": 0.416667,
+            "total": 12
+          }
+        },
+        "paired": {
+          "base_vs_deadline": {
+            "base_rate": 0.0,
+            "improved": 0,
+            "mean_delta_joint_exact": 0.0,
+            "n_pairs": 4,
+            "other_rate": 0.0,
+            "pair_success": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "regressed": 0,
+            "unchanged": 4
+          },
+          "base_vs_road": {
+            "base_rate": 0.0,
+            "improved": 0,
+            "mean_delta_joint_exact": 0.0,
+            "n_pairs": 4,
+            "other_rate": 0.0,
+            "pair_success": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 4
+            },
+            "regressed": 0,
+            "unchanged": 4
+          },
+          "n_pairs_total": 4,
+          "pair_success_base_deadline": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 4
+          },
+          "pair_success_base_road": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 4
+          },
+          "triplet_all_correct": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 4
+          },
+          "warnings": []
+        }
+      },
+      "structured": {
+        "answers_produced": 12,
+        "closure_multiset_exact": 0,
+        "closure_positive": 4,
+        "deadline_exact": 2,
+        "deadline_positive": 4,
+        "n": 12,
+        "suspected_truncated": 7,
+        "valid_json": 5
+      }
+    },
+    "baseline_synthetic": {
+      "infer": {
+        "adapter": null,
+        "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+        "failures": [],
+        "gold": "./data/labelled_demo/dataset.jsonl",
+        "max_tokens": 256,
+        "mlx_vlm_version": "0.8.1",
+        "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "mx_peak_gb": 2.882,
+        "n_rows": 18,
+        "phase": "baseline_synthetic",
+        "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+        "python": "3.14.7",
+        "rss_peak_gb": 2.454,
+        "split": "test",
+        "temperature": 0.0,
+        "wall_seconds": 103.03
+      },
+      "routing": {
+        "baseline_no_edits_under_true_graph": {
+          "disconnected_legs": 0,
+          "feasible": 18,
+          "missed_windows": 0,
+          "n_rows": 18,
+          "orders_served": 450,
+          "orders_total": 450,
+          "unreached_orders": 0,
+          "unserved_orders": 0
+        },
+        "heuristic": "deterministic greedy cheapest-insertion; feasible construction, NOT a proven optimum",
+        "invalid_ids": [
+          "district-32-base",
+          "district-32-road",
+          "district-32-deadline",
+          "district-33-base",
+          "district-33-deadline",
+          "district-34-base",
+          "district-34-road",
+          "district-34-deadline",
+          "district-35-base",
+          "district-35-road",
+          "district-35-deadline",
+          "district-36-base",
+          "district-36-road",
+          "district-36-deadline"
+        ],
+        "invalid_predictions_excluded": 14,
+        "model_edits_source": "only predictions that parse as valid JSON via evaluate.parse_prediction",
+        "note": "baseline = plan on the unmodified true graph under ground truth; model = plan under VALID predicted edits under the same ground truth. Scenario rows restricted to the holdout test split; invalid outputs excluded, never substituted as no-edit answers.",
+        "phase": "baseline_synthetic",
+        "routing_script": "src/routing.py",
+        "scenario_scope": "split=test only (18 rows)",
+        "unmatched_prediction_ids": [],
+        "valid_model_edits_under_true_graph": {
+          "disconnected_legs": 0,
+          "feasible": 2,
+          "missed_windows": 0,
+          "n_rows": 4,
+          "orders_served": 50,
+          "orders_total": 102,
+          "unreached_orders": 0,
+          "unserved_orders": 52
+        },
+        "valid_predictions_used": 4
+      },
+      "score": {
+        "by_variant": {
+          "base": {
+            "deadlines_exact": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "edges_multiset": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "edges_ordered": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "joint_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "joint_strict": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "valid": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            }
+          },
+          "deadline": {
+            "deadlines_exact": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "edges_multiset": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "edges_ordered": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "joint_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "joint_strict": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "valid": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            }
+          },
+          "road": {
+            "deadlines_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "edges_multiset": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "edges_ordered": {
+              "correct": 1,
+              "rate": 0.166667,
+              "total": 6
+            },
+            "joint_exact": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "joint_strict": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "valid": {
+              "correct": 2,
+              "rate": 0.333333,
+              "total": 6
+            }
+          }
+        },
+        "counts": {
+          "gold_rows": 18,
+          "invalid_or_missing": 14,
+          "predictions_supplied": 18,
+          "status_breakdown": {
+            "ok": 4,
+            "parse_error": 14
+          }
+        },
+        "overall": {
+          "deadlines_exact": {
+            "correct": 2,
+            "rate": 0.111111,
+            "total": 18
+          },
+          "edges_multiset": {
+            "correct": 1,
+            "rate": 0.055556,
+            "total": 18
+          },
+          "edges_ordered": {
+            "correct": 1,
+            "rate": 0.055556,
+            "total": 18
+          },
+          "joint_exact": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 18
+          },
+          "joint_strict": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 18
+          },
+          "valid": {
+            "correct": 4,
+            "rate": 0.222222,
+            "total": 18
+          }
+        },
+        "paired": {
+          "base_vs_deadline": {
+            "base_rate": 0.0,
+            "improved": 0,
+            "mean_delta_joint_exact": 0.0,
+            "n_pairs": 6,
+            "other_rate": 0.0,
+            "pair_success": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "regressed": 0,
+            "unchanged": 6
+          },
+          "base_vs_road": {
+            "base_rate": 0.0,
+            "improved": 0,
+            "mean_delta_joint_exact": 0.0,
+            "n_pairs": 6,
+            "other_rate": 0.0,
+            "pair_success": {
+              "correct": 0,
+              "rate": 0.0,
+              "total": 6
+            },
+            "regressed": 0,
+            "unchanged": 6
+          },
+          "n_pairs_total": 6,
+          "pair_success_base_deadline": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 6
+          },
+          "pair_success_base_road": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 6
+          },
+          "triplet_all_correct": {
+            "correct": 0,
+            "rate": 0.0,
+            "total": 6
+          },
+          "warnings": []
+        }
+      },
+      "structured": {
+        "answers_produced": 18,
+        "closure_multiset_exact": 1,
+        "closure_positive": 6,
+        "deadline_exact": 1,
+        "deadline_positive": 6,
+        "n": 18,
+        "suspected_truncated": 14,
+        "valid_json": 4
+      }
+    },
+    "train_diagnostic": {
+      "infer": {
+        "adapter": "./results/labelled_benchmark/adapters/fresh_sft.safetensors",
+        "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+        "failures": [],
+        "gold": "./data/labelled_demo/dataset.jsonl",
+        "max_tokens": 256,
+        "mlx_vlm_version": "0.8.1",
+        "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "mx_peak_gb": 3.294,
+        "n_rows": 75,
+        "phase": "train_diagnostic",
+        "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+        "python": "3.14.7",
+        "rss_peak_gb": 2.492,
+        "split": "train",
+        "temperature": 0.0,
+        "wall_seconds": 343.553
+      },
+      "score": {
+        "by_variant": {
+          "base": {
+            "deadlines_exact": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "edges_multiset": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "edges_ordered": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "joint_exact": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "joint_strict": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "valid": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            }
+          },
+          "deadline": {
+            "deadlines_exact": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "edges_multiset": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "edges_ordered": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "joint_exact": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "joint_strict": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "valid": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            }
+          },
+          "road": {
+            "deadlines_exact": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "edges_multiset": {
+              "correct": 8,
+              "rate": 0.32,
+              "total": 25
+            },
+            "edges_ordered": {
+              "correct": 8,
+              "rate": 0.32,
+              "total": 25
+            },
+            "joint_exact": {
+              "correct": 8,
+              "rate": 0.32,
+              "total": 25
+            },
+            "joint_strict": {
+              "correct": 8,
+              "rate": 0.32,
+              "total": 25
+            },
+            "valid": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            }
+          }
+        },
+        "counts": {
+          "gold_rows": 75,
+          "invalid_or_missing": 0,
+          "predictions_supplied": 75,
+          "status_breakdown": {
+            "ok": 75
+          }
+        },
+        "overall": {
+          "deadlines_exact": {
+            "correct": 75,
+            "rate": 1.0,
+            "total": 75
+          },
+          "edges_multiset": {
+            "correct": 58,
+            "rate": 0.773333,
+            "total": 75
+          },
+          "edges_ordered": {
+            "correct": 58,
+            "rate": 0.773333,
+            "total": 75
+          },
+          "joint_exact": {
+            "correct": 58,
+            "rate": 0.773333,
+            "total": 75
+          },
+          "joint_strict": {
+            "correct": 58,
+            "rate": 0.773333,
+            "total": 75
+          },
+          "valid": {
+            "correct": 75,
+            "rate": 1.0,
+            "total": 75
+          }
+        },
+        "paired": {
+          "base_vs_deadline": {
+            "base_rate": 1.0,
+            "improved": 0,
+            "mean_delta_joint_exact": 0.0,
+            "n_pairs": 25,
+            "other_rate": 1.0,
+            "pair_success": {
+              "correct": 25,
+              "rate": 1.0,
+              "total": 25
+            },
+            "regressed": 0,
+            "unchanged": 25
+          },
+          "base_vs_road": {
+            "base_rate": 1.0,
+            "improved": 0,
+            "mean_delta_joint_exact": -0.68,
+            "n_pairs": 25,
+            "other_rate": 0.32,
+            "pair_success": {
+              "correct": 8,
+              "rate": 0.32,
+              "total": 25
+            },
+            "regressed": 17,
+            "unchanged": 8
+          },
+          "n_pairs_total": 25,
+          "pair_success_base_deadline": {
+            "correct": 25,
+            "rate": 1.0,
+            "total": 25
+          },
+          "pair_success_base_road": {
+            "correct": 8,
+            "rate": 0.32,
+            "total": 25
+          },
+          "triplet_all_correct": {
+            "correct": 8,
+            "rate": 0.32,
+            "total": 25
+          },
+          "warnings": []
+        }
+      },
+      "structured": {
+        "answers_produced": 75,
+        "closure_multiset_exact": 8,
+        "closure_positive": 25,
+        "deadline_exact": 25,
+        "deadline_positive": 25,
+        "n": 75,
+        "suspected_truncated": 0,
+        "valid_json": 75
+      }
+    }
+  },
+  "train": {
+    "active_memory_gb_max": 3.654,
+    "adapter_bytes": 34913190,
+    "cmd": "python3 -m mlx_vlm.train --task vlm --algorithm sft --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data './results/labelled_benchmark/sft_train' --train-split train --train-on-completions --batch-size 1 --gradient-accumulation-steps 1 --iters 50 --learning-rate 1e-4 --warmup-steps 2 --lora-rank 8 --lora-alpha 16 --steps-per-report 5 --steps-per-eval 1000 --steps-per-save 50 --max-seq-length 4096 --max-iters 60 --max-minutes 12 --max-memory-gb 20 --progress-file './results/labelled_benchmark/progress.jsonl' --adapter-file './results/labelled_benchmark/adapters/fresh_sft.safetensors'",
+    "exit": 0,
+    "peak_memory_gb_max": 19.647776306,
+    "progress_events": 13,
+    "train_loss_first": 0.6409586881979917,
+    "train_loss_last": 0.08254136794652694,
+    "train_reports": 10,
+    "wall": 457.634489774704
+  }
+}

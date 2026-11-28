@@ -1,0 +1,246 @@
+2026-11-28T08:51:28Z infer:gen1_osm: exit=0 wall=112.330s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen1_osm --gold './results/gen3/inputs/osm_scored.jsonl' --split test --out './results/gen3/gen1_osm_raw.jsonl' --info './results/gen3/gen1_osm_infer_info.json' --adapter './results/labelled_benchmark/adapters/fresh_sft.safetensors'
+2026-11-28T08:51:28Z infer:gen1_osm stdout (last 1000): 2026-11-28T08:49:36Z infer phase=gen1_osm rows=24 adapter=./results/labelled_benchmark/adapters/fresh_sft.safetensors
+2026-11-28T08:51:28Z infer phase=gen1_osm DONE wall=111.667s mx_peak=3.285GB failures=0
+2026-11-28T08:51:28Z score:gen1_osm: exit=0 wall=0.047s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/osm_scored.jsonl' --pred './results/gen3/gen1_osm_raw.jsonl' --out './results/gen3/gen1_osm_score.json' --details-out './results/gen3/gen1_osm_details.jsonl'
+2026-11-28T08:51:28Z score:gen1_osm stdout (last 1000): her_rate": 1.0,
+      "pair_success": {
+        "correct": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "regressed": 0,
+      "unchanged": 8
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.625,
+      "n_pairs": 8,
+      "other_rate": 0.375,
+      "pair_success": {
+        "correct": 3,
+        "rate": 0.375,
+        "total": 8
+      },
+      "regressed": 5,
+      "unchanged": 3
+    },
+    "n_pairs_total": 8,
+    "pair_success_base_deadline": {
+      "correct": 8,
+      "rate": 1.0,
+      "total": 8
+    },
+    "pair_success_base_road": {
+      "correct": 3,
+      "rate": 0.375,
+      "total": 8
+    },
+    "triplet_all_correct": {
+      "correct": 3,
+      "rate": 0.375,
+      "total": 8
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T08:53:20Z infer:gen2_targeted_osm: exit=0 wall=112.429s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_targeted_osm --gold './results/gen3/inputs/osm_scored.jsonl' --split test --out './results/gen3/gen2_targeted_osm_raw.jsonl' --info './results/gen3/gen2_targeted_osm_infer_info.json' --adapter './results/adaptive/adapters/gen2_targeted.safetensors'
+2026-11-28T08:53:20Z infer:gen2_targeted_osm stdout (last 1000): 2026-11-28T08:51:29Z infer phase=gen2_targeted_osm rows=24 adapter=./results/adaptive/adapters/gen2_targeted.safetensors
+2026-11-28T08:53:20Z infer phase=gen2_targeted_osm DONE wall=111.376s mx_peak=3.285GB failures=0
+2026-11-28T08:53:20Z score:gen2_targeted_osm: exit=0 wall=0.043s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/osm_scored.jsonl' --pred './results/gen3/gen2_targeted_osm_raw.jsonl' --out './results/gen3/gen2_targeted_osm_score.json' --details-out './results/gen3/gen2_targeted_osm_details.jsonl'
+2026-11-28T08:53:20Z score:gen2_targeted_osm stdout (last 1000):   "other_rate": 1.0,
+      "pair_success": {
+        "correct": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "regressed": 0,
+      "unchanged": 8
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.75,
+      "n_pairs": 8,
+      "other_rate": 0.25,
+      "pair_success": {
+        "correct": 2,
+        "rate": 0.25,
+        "total": 8
+      },
+      "regressed": 6,
+      "unchanged": 2
+    },
+    "n_pairs_total": 8,
+    "pair_success_base_deadline": {
+      "correct": 8,
+      "rate": 1.0,
+      "total": 8
+    },
+    "pair_success_base_road": {
+      "correct": 2,
+      "rate": 0.25,
+      "total": 8
+    },
+    "triplet_all_correct": {
+      "correct": 2,
+      "rate": 0.25,
+      "total": 8
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T08:55:13Z infer:gen2_random_osm: exit=0 wall=112.955s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen2_random_osm --gold './results/gen3/inputs/osm_scored.jsonl' --split test --out './results/gen3/gen2_random_osm_raw.jsonl' --info './results/gen3/gen2_random_osm_infer_info.json' --adapter './results/adaptive/adapters/gen2_random.safetensors'
+2026-11-28T08:55:13Z infer:gen2_random_osm stdout (last 1000): 2026-11-28T08:53:21Z infer phase=gen2_random_osm rows=24 adapter=./results/adaptive/adapters/gen2_random.safetensors
+2026-11-28T08:55:13Z infer phase=gen2_random_osm DONE wall=111.794s mx_peak=3.285GB failures=0
+2026-11-28T08:55:13Z score:gen2_random_osm: exit=0 wall=0.042s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/osm_scored.jsonl' --pred './results/gen3/gen2_random_osm_raw.jsonl' --out './results/gen3/gen2_random_osm_score.json' --details-out './results/gen3/gen2_random_osm_details.jsonl'
+2026-11-28T08:55:13Z score:gen2_random_osm stdout (last 1000):   "other_rate": 1.0,
+      "pair_success": {
+        "correct": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "regressed": 0,
+      "unchanged": 8
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.25,
+      "n_pairs": 8,
+      "other_rate": 0.75,
+      "pair_success": {
+        "correct": 6,
+        "rate": 0.75,
+        "total": 8
+      },
+      "regressed": 2,
+      "unchanged": 6
+    },
+    "n_pairs_total": 8,
+    "pair_success_base_deadline": {
+      "correct": 8,
+      "rate": 1.0,
+      "total": 8
+    },
+    "pair_success_base_road": {
+      "correct": 6,
+      "rate": 0.75,
+      "total": 8
+    },
+    "triplet_all_correct": {
+      "correct": 6,
+      "rate": 0.75,
+      "total": 8
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T08:57:13Z infer:gen3_control_osm: exit=0 wall=119.373s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen3_control_osm --gold './results/gen3/inputs/osm_scored.jsonl' --split test --out './results/gen3/gen3_control_osm_raw.jsonl' --info './results/gen3/gen3_control_osm_infer_info.json' --adapter './results/gen3/adapters/gen3_control.safetensors'
+2026-11-28T08:57:13Z infer:gen3_control_osm stdout (last 1000): 2026-11-28T08:55:14Z infer phase=gen3_control_osm rows=24 adapter=./results/gen3/adapters/gen3_control.safetensors
+2026-11-28T08:57:13Z infer phase=gen3_control_osm DONE wall=118.339s mx_peak=3.285GB failures=0
+2026-11-28T08:57:13Z score:gen3_control_osm: exit=0 wall=0.041s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/osm_scored.jsonl' --pred './results/gen3/gen3_control_osm_raw.jsonl' --out './results/gen3/gen3_control_osm_score.json' --details-out './results/gen3/gen3_control_osm_details.jsonl'
+2026-11-28T08:57:13Z score:gen3_control_osm stdout (last 1000): er_rate": 0.75,
+      "pair_success": {
+        "correct": 6,
+        "rate": 0.75,
+        "total": 8
+      },
+      "regressed": 2,
+      "unchanged": 6
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.375,
+      "n_pairs": 8,
+      "other_rate": 0.625,
+      "pair_success": {
+        "correct": 5,
+        "rate": 0.625,
+        "total": 8
+      },
+      "regressed": 3,
+      "unchanged": 5
+    },
+    "n_pairs_total": 8,
+    "pair_success_base_deadline": {
+      "correct": 6,
+      "rate": 0.75,
+      "total": 8
+    },
+    "pair_success_base_road": {
+      "correct": 5,
+      "rate": 0.625,
+      "total": 8
+    },
+    "triplet_all_correct": {
+      "correct": 4,
+      "rate": 0.5,
+      "total": 8
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-28T08:59:09Z infer:gen3_contrast_osm: exit=0 wall=115.968s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase gen3_contrast_osm --gold './results/gen3/inputs/osm_scored.jsonl' --split test --out './results/gen3/gen3_contrast_osm_raw.jsonl' --info './results/gen3/gen3_contrast_osm_infer_info.json' --adapter './results/gen3/adapters/gen3_contrast.safetensors'
+2026-11-28T08:59:09Z infer:gen3_contrast_osm stdout (last 1000): 2026-11-28T08:57:14Z infer phase=gen3_contrast_osm rows=24 adapter=./results/gen3/adapters/gen3_contrast.safetensors
+2026-11-28T08:59:09Z infer phase=gen3_contrast_osm DONE wall=114.953s mx_peak=3.285GB failures=0
+2026-11-28T08:59:09Z score:gen3_contrast_osm: exit=0 wall=0.041s cmd=python3 './src/evaluate.py' score --gold './results/gen3/inputs/osm_scored.jsonl' --pred './results/gen3/gen3_contrast_osm_raw.jsonl' --out './results/gen3/gen3_contrast_osm_score.json' --details-out './results/gen3/gen3_contrast_osm_details.jsonl'
+2026-11-28T08:59:09Z score:gen3_contrast_osm stdout (last 1000): ,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 8
+      },
+      "regressed": 0,
+      "unchanged": 8
+    },
+    "base_vs_road": {
+      "base_rate": 0.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 8,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 8
+      },
+      "regressed": 0,
+      "unchanged": 8
+    },
+    "n_pairs_total": 8,
+    "pair_success_base_deadline": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 8
+    },
+    "pair_success_base_road": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 8
+    },
+    "triplet_all_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 8
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}

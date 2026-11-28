@@ -1,0 +1,513 @@
+{
+  "after_osm": [
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "osm-moscow-district-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e04"
+      ],
+      "id": "osm-moscow-tertiary-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "osm-spb-center-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "osm-kazan-center-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    }
+  ],
+  "after_synthetic": [
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e05"
+      ],
+      "id": "district-31-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e08"
+      ],
+      "id": "district-32-road",
+      "pred_closed_edges": [
+        "e08"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e04"
+      ],
+      "id": "district-33-road",
+      "pred_closed_edges": [
+        "e06"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e18"
+      ],
+      "id": "district-34-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "district-35-road",
+      "pred_closed_edges": [
+        "e01"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e31"
+      ],
+      "id": "district-36-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    }
+  ],
+  "baseline_osm": [
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "osm-moscow-district-road",
+      "pred_closed_edges": [],
+      "status": "parse_error",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e04"
+      ],
+      "id": "osm-moscow-tertiary-road",
+      "pred_closed_edges": [],
+      "status": "parse_error",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "osm-spb-center-road",
+      "pred_closed_edges": [
+        "e01",
+        "e02",
+        "e03",
+        "e04",
+        "e05",
+        "e06",
+        "e07",
+        "e08",
+        "e09",
+        "e10",
+        "e11",
+        "e12"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "osm-kazan-center-road",
+      "pred_closed_edges": [],
+      "status": "parse_error",
+      "variant": "road"
+    }
+  ],
+  "baseline_synthetic": [
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e05"
+      ],
+      "id": "district-31-road",
+      "pred_closed_edges": [
+        "e05"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e08"
+      ],
+      "id": "district-32-road",
+      "pred_closed_edges": [],
+      "status": "parse_error",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e04"
+      ],
+      "id": "district-33-road",
+      "pred_closed_edges": [
+        "e06"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e18"
+      ],
+      "id": "district-34-road",
+      "pred_closed_edges": [],
+      "status": "parse_error",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "district-35-road",
+      "pred_closed_edges": [],
+      "status": "parse_error",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e31"
+      ],
+      "id": "district-36-road",
+      "pred_closed_edges": [],
+      "status": "parse_error",
+      "variant": "road"
+    }
+  ],
+  "train_diagnostic": [
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e08"
+      ],
+      "id": "district-01-road",
+      "pred_closed_edges": [
+        "e10"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e28"
+      ],
+      "id": "district-02-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e01"
+      ],
+      "id": "district-03-road",
+      "pred_closed_edges": [
+        "e01"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e17"
+      ],
+      "id": "district-04-road",
+      "pred_closed_edges": [
+        "e17"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e31"
+      ],
+      "id": "district-05-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e26"
+      ],
+      "id": "district-06-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e26"
+      ],
+      "id": "district-07-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e16"
+      ],
+      "id": "district-08-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e12"
+      ],
+      "id": "district-09-road",
+      "pred_closed_edges": [
+        "e10"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e01"
+      ],
+      "id": "district-10-road",
+      "pred_closed_edges": [
+        "e01"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "district-11-road",
+      "pred_closed_edges": [
+        "e01"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e10"
+      ],
+      "id": "district-12-road",
+      "pred_closed_edges": [
+        "e10"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e09"
+      ],
+      "id": "district-13-road",
+      "pred_closed_edges": [
+        "e09"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e26"
+      ],
+      "id": "district-14-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e33"
+      ],
+      "id": "district-15-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e06"
+      ],
+      "id": "district-16-road",
+      "pred_closed_edges": [
+        "e06"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e29"
+      ],
+      "id": "district-17-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e18"
+      ],
+      "id": "district-18-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e26"
+      ],
+      "id": "district-19-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e06"
+      ],
+      "id": "district-20-road",
+      "pred_closed_edges": [
+        "e06"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "district-21-road",
+      "pred_closed_edges": [
+        "e01"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e29"
+      ],
+      "id": "district-22-road",
+      "pred_closed_edges": [],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": true,
+      "gold_closed_edges": [
+        "e05"
+      ],
+      "id": "district-23-road",
+      "pred_closed_edges": [
+        "e05"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e03"
+      ],
+      "id": "district-24-road",
+      "pred_closed_edges": [
+        "e05"
+      ],
+      "status": "ok",
+      "variant": "road"
+    },
+    {
+      "closure_multiset_exact": false,
+      "gold_closed_edges": [
+        "e23"
+      ],
+      "id": "district-25-road",
+      "pred_closed_edges": [
+        "e26"
+      ],
+      "status": "ok",
+      "variant": "road"
+    }
+  ]
+}

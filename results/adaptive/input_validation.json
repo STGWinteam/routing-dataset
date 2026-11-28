@@ -1,0 +1,43 @@
+{
+  "group_count": 24,
+  "manifest_path": "./data/adaptive/train_gen2/manifest.json",
+  "manifest_top_keys": [
+    "alternative_mark_diagnostic",
+    "arms",
+    "candidate_pool",
+    "generator",
+    "label_edge_ids",
+    "methodology",
+    "no_model_claims",
+    "note",
+    "per_group",
+    "profile",
+    "reuse",
+    "seed",
+    "seed2",
+    "split",
+    "summary",
+    "two_axis_diagnostics"
+  ],
+  "paths": {
+    "dev": "./data/adaptive/dev/dataset.jsonl",
+    "manifest_dir": "./data/adaptive/train_gen2",
+    "train": "./data/adaptive/train_gen2/dataset.jsonl"
+  },
+  "per_group_key": "per_group",
+  "present": {
+    "dev": true,
+    "train": true
+  },
+  "raw_arm_labels": {
+    "random": 12,
+    "targeted": 12
+  },
+  "rows_by_arm": {
+    "random": 36,
+    "targeted": 36
+  },
+  "train_rows": 72,
+  "unresolved_count": 0,
+  "unresolved_ids_sample": []
+}

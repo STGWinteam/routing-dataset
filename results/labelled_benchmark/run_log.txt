@@ -1,0 +1,596 @@
+2026-11-27T23:18:16Z STAGE export-sft START
+2026-11-27T23:18:16Z export-sft: exit=0 wall=0.040s cmd=python3 './src/evaluate.py' export-sft --gold './data/labelled_demo/dataset.jsonl' --out-dir './results/labelled_benchmark/sft_train' --split train
+2026-11-27T23:18:16Z export-sft stderr (last 2000): mlx-vlm VLM SFT export -- STATUS: NOT TESTED (no training was run).
+Each row is the upstream-verified schema:
+  {"images": ["/abs/path/map.png"], "messages": [{"role":"user",...},{"role":"assistant",...}]}
+Verified in upstream README + docs/training.md 'Row formats' AND in the loader
+  VisionDataset.process (which reads images/messages directly):
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/docs/training.md#row-formats
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/mlx_vlm/trainer/datasets/next_token.py
+Splits: train.jsonl, valid.jsonl, test.jsonl (mlx-vlm also accepts validation.jsonl).
+Image paths are ABSOLUTE (no image copying, no silent dropping); a missing
+image is a hard error. The hidden `scenario` field is never exported.
+
+Train command example (4-bit base already quantized => QLoRA-style):
+  python -m mlx_vlm.train --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data <this-dir> --algorithm sft --train-on-completions --batch-size 1 --gradient-accumulation-steps 4 --iters 100 --max-minutes 30 --max-memory-gb 20 --adapter-file adapters/sft/weights.safetensors
+Install: pip install -U 'mlx-vlm[train]' (Python 3.10+).
+NOT TESTED here: no training/inference ran, no weights downloaded.
+Wrote 2 file(s) to ./results/labelled_benchmark/sft_train
+2026-11-27T23:18:16Z STAGE export-sft END rows=75 exit=0 wall=0.040s
+2026-11-27T23:18:16Z STAGE infer baseline_synthetic START
+2026-11-27T23:20:00Z infer:baseline_synthetic: exit=0 wall=103.698s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase baseline_synthetic --gold './data/labelled_demo/dataset.jsonl' --split test --out './results/labelled_benchmark/baseline_synthetic_raw.jsonl' --info './results/labelled_benchmark/baseline_synthetic_infer_info.json' --adapter none
+2026-11-27T23:20:00Z infer:baseline_synthetic stdout (last 2000): 2026-11-27T23:18:17Z infer phase=baseline_synthetic rows=18 adapter=none
+2026-11-27T23:20:00Z infer phase=baseline_synthetic DONE wall=103.030s mx_peak=2.882GB failures=0
+2026-11-27T23:20:00Z STAGE infer baseline_synthetic END exit=0 wall=103.698s
+2026-11-27T23:20:00Z STAGE infer baseline_osm START
+2026-11-27T23:21:08Z infer:baseline_osm: exit=0 wall=67.726s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase baseline_osm --gold './data/osm_labelled_demo/dataset.jsonl' --split test --out './results/labelled_benchmark/baseline_osm_raw.jsonl' --info './results/labelled_benchmark/baseline_osm_infer_info.json' --adapter none
+2026-11-27T23:21:08Z infer:baseline_osm stdout (last 2000): 2026-11-27T23:20:01Z infer phase=baseline_osm rows=12 adapter=none
+2026-11-27T23:21:08Z infer phase=baseline_osm DONE wall=66.648s mx_peak=2.882GB failures=0
+2026-11-27T23:21:08Z STAGE infer baseline_osm END exit=0 wall=67.726s
+2026-11-27T23:21:08Z STAGE train START
+2026-11-27T23:28:45Z train: exit=0 wall=457.634s cmd=python3 -m mlx_vlm.train --task vlm --algorithm sft --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data './results/labelled_benchmark/sft_train' --train-split train --train-on-completions --batch-size 1 --gradient-accumulation-steps 1 --iters 50 --learning-rate 1e-4 --warmup-steps 2 --lora-rank 8 --lora-alpha 16 --steps-per-report 5 --steps-per-eval 1000 --steps-per-save 50 --max-seq-length 4096 --max-iters 60 --max-minutes 12 --max-memory-gb 20 --progress-file './results/labelled_benchmark/progress.jsonl' --adapter-file './results/labelled_benchmark/adapters/fresh_sft.safetensors'
+2026-11-27T23:28:45Z train stdout (last 2000): ond=0.095539, tokens_per_second=1.2611, trained_tokens=662, step_time=10.467
+data_time_per_step=0.16927, train_time=399.65, data_time=10.62, elapsed_time=410.39
+remaining_time=45.599, progress=0.9, peak_memory=19.648, active_memory=3.6541
+cache_memory=14.277, total_padded_tokens=639, padded_tokens_per_second=1.6433, total_processed_tokens=114,964
+processed_tokens_per_second=243.45, total_sequences=45, sequences_per_second=0.095539, total_tokens=662
+total_vision_tokens=100,800, vision_tokens_per_second=214.01, processed_tokens=114,964, end_to_end_tokens_per_second=239.58
+padding_fraction=0.0067046, average_sequence_length=2548.2
+Training (iteration 50):
+optimizer_step=50, train_loss=0.082541, train_nll=0.082541, train_token_accuracy=0.96154
+train_num_padded_tokens=61, train_num_processed_tokens=12,798, train_num_sequences=5, train_num_tokens=78
+train_num_vision_tokens=11,200, train_perplexity=1.086, learning_rate=0.0001, iterations_per_second=0.11583
+optimizer_steps_per_second=0.11583, tokens_per_second=1.8069, trained_tokens=740, step_time=8.6334
+data_time_per_step=0.15118, train_time=442.82, data_time=11.376, elapsed_time=454.33
+remaining_time=0, progress=1, peak_memory=19.648, active_memory=3.6541
+cache_memory=14.423, total_padded_tokens=700, padded_tokens_per_second=1.4131, total_processed_tokens=127,762
+processed_tokens_per_second=296.47, total_sequences=50, sequences_per_second=0.11583, total_tokens=740
+total_vision_tokens=112,000, vision_tokens_per_second=259.46, processed_tokens=127,762, end_to_end_tokens_per_second=291.37
+padding_fraction=0.0047438, average_sequence_length=2559.6
+Iter 50: saved trainable weights to ./results/labelled_benchmark/adapters/fresh_sft.safetensors and ./results/labelled_benchmark/adapters/0000050_fresh_sft.safetensors.
+Saved final trainable weights to ./results/labelled_benchmark/adapters/fresh_sft.safetensors.
+2026-11-27T23:28:45Z train stderr (last 2000): ███▊  | 39/50 [05:48<01:34,  8.61s/it, loss=0.1341, lr=1.00e-04]
+Training:  78%|███████▊  | 39/50 [05:57<01:34,  8.61s/it, loss=0.1910, lr=1.00e-04]
+
+
+Training:  78%|███████▊  | 39/50 [05:57<01:34,  8.61s/it, loss=0.1910, lr=1.00e-04]
+Training:  80%|████████  | 40/50 [05:57<01:26,  8.68s/it, loss=0.1910, lr=1.00e-04]
+Training:  82%|████████▏ | 41/50 [06:11<01:32, 10.33s/it, loss=0.1910, lr=1.00e-04]
+Training:  84%|████████▍ | 42/50 [06:22<01:25, 10.69s/it, loss=0.1910, lr=1.00e-04]
+Training:  86%|████████▌ | 43/50 [06:32<01:13, 10.43s/it, loss=0.1910, lr=1.00e-04]
+Training:  88%|████████▊ | 44/50 [06:41<00:59,  9.95s/it, loss=0.1910, lr=1.00e-04]
+Training:  88%|████████▊ | 44/50 [06:50<00:59,  9.95s/it, loss=0.0332, lr=1.00e-04]
+
+
+Training:  88%|████████▊ | 44/50 [06:50<00:59,  9.95s/it, loss=0.0332, lr=1.00e-04]
+Training:  90%|█████████ | 45/50 [06:50<00:48,  9.62s/it, loss=0.0332, lr=1.00e-04]
+Training:  92%|█████████▏| 46/50 [06:59<00:37,  9.35s/it, loss=0.0332, lr=1.00e-04]
+Training:  94%|█████████▍| 47/50 [07:07<00:27,  9.16s/it, loss=0.0332, lr=1.00e-04]
+Training:  96%|█████████▌| 48/50 [07:16<00:17,  9.00s/it, loss=0.0332, lr=1.00e-04]
+Training:  98%|█████████▊| 49/50 [07:25<00:08,  9.00s/it, loss=0.0332, lr=1.00e-04]
+Training:  98%|█████████▊| 49/50 [07:34<00:08,  9.00s/it, loss=0.0825, lr=1.00e-04]
+
+
+Training:  98%|█████████▊| 49/50 [07:34<00:08,  9.00s/it, loss=0.0825, lr=1.00e-04]
+
+
+Training:  98%|█████████▊| 49/50 [07:34<00:08,  9.00s/it, loss=0.0825, lr=1.00e-04]
+Training: 100%|██████████| 50/50 [07:34<00:00,  8.97s/it, loss=0.0825, lr=1.00e-04]
+Training: 100%|██████████| 50/50 [07:34<00:00,  9.09s/it, loss=0.0825, lr=1.00e-04]
+2026-11-27T23:28:45Z STAGE train END exit=0 wall=457.634s adapter_bytes=34913190
+2026-11-27T23:28:45Z STAGE infer after_synthetic START
+2026-11-27T23:30:09Z infer:after_synthetic: exit=0 wall=84.115s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase after_synthetic --gold './data/labelled_demo/dataset.jsonl' --split test --out './results/labelled_benchmark/after_synthetic_raw.jsonl' --info './results/labelled_benchmark/after_synthetic_infer_info.json' --adapter './results/labelled_benchmark/adapters/fresh_sft.safetensors'
+2026-11-27T23:30:09Z infer:after_synthetic stdout (last 2000): 2026-11-27T23:28:46Z infer phase=after_synthetic rows=18 adapter=./results/labelled_benchmark/adapters/fresh_sft.safetensors
+2026-11-27T23:30:09Z infer phase=after_synthetic DONE wall=82.861s mx_peak=3.294GB failures=0
+2026-11-27T23:30:09Z STAGE infer after_synthetic END exit=0 wall=84.115s
+2026-11-27T23:30:09Z STAGE infer after_osm START
+2026-11-27T23:31:05Z infer:after_osm: exit=0 wall=55.781s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase after_osm --gold './data/osm_labelled_demo/dataset.jsonl' --split test --out './results/labelled_benchmark/after_osm_raw.jsonl' --info './results/labelled_benchmark/after_osm_infer_info.json' --adapter './results/labelled_benchmark/adapters/fresh_sft.safetensors'
+2026-11-27T23:31:05Z infer:after_osm stdout (last 2000): 2026-11-27T23:30:10Z infer phase=after_osm rows=12 adapter=./results/labelled_benchmark/adapters/fresh_sft.safetensors
+2026-11-27T23:31:05Z infer phase=after_osm DONE wall=55.053s mx_peak=3.285GB failures=0
+2026-11-27T23:31:05Z STAGE infer after_osm END exit=0 wall=55.781s
+2026-11-27T23:31:05Z STAGE infer train_diagnostic START
+2026-11-27T23:36:49Z infer:train_diagnostic: exit=0 wall=344.286s cmd=python3 './results/labelled_benchmark/run_v2.py' infer --phase train_diagnostic --gold './data/labelled_demo/dataset.jsonl' --split train --out './results/labelled_benchmark/train_diagnostic_raw.jsonl' --info './results/labelled_benchmark/train_diagnostic_infer_info.json' --adapter './results/labelled_benchmark/adapters/fresh_sft.safetensors'
+2026-11-27T23:36:49Z infer:train_diagnostic stdout (last 2000): 2026-11-27T23:31:06Z infer phase=train_diagnostic rows=75 adapter=./results/labelled_benchmark/adapters/fresh_sft.safetensors
+2026-11-27T23:36:49Z infer phase=train_diagnostic DONE wall=343.553s mx_peak=3.294GB failures=0
+2026-11-27T23:36:49Z STAGE infer train_diagnostic END exit=0 wall=344.286s
+2026-11-27T23:36:49Z STAGE score baseline_synthetic START
+2026-11-27T23:36:50Z score:baseline_synthetic: exit=0 wall=0.039s cmd=python3 './src/evaluate.py' score --gold './data/labelled_demo/dataset.jsonl' --pred './results/labelled_benchmark/baseline_synthetic_raw.jsonl' --split test --out './results/labelled_benchmark/baseline_synthetic_score.json' --details-out './results/labelled_benchmark/baseline_synthetic_details.jsonl'
+2026-11-27T23:36:50Z score:baseline_synthetic stdout (last 2000): ilter": null,
+    "strict_schema": false
+  },
+  "counts": {
+    "gold_rows": 18,
+    "invalid_or_missing": 14,
+    "predictions_supplied": 18,
+    "status_breakdown": {
+      "ok": 4,
+      "parse_error": 14
+    }
+  },
+  "optional_metric": "paired.triplet_all_correct (base + road + deadline all correct)",
+  "overall": {
+    "deadlines_exact": {
+      "correct": 2,
+      "rate": 0.111111,
+      "total": 18
+    },
+    "edges_multiset": {
+      "correct": 1,
+      "rate": 0.055556,
+      "total": 18
+    },
+    "edges_ordered": {
+      "correct": 1,
+      "rate": 0.055556,
+      "total": 18
+    },
+    "joint_exact": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 18
+    },
+    "joint_strict": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 18
+    },
+    "valid": {
+      "correct": 4,
+      "rate": 0.222222,
+      "total": 18
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 0.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 6,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 6
+      },
+      "regressed": 0,
+      "unchanged": 6
+    },
+    "base_vs_road": {
+      "base_rate": 0.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 6,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 6
+      },
+      "regressed": 0,
+      "unchanged": 6
+    },
+    "n_pairs_total": 6,
+    "pair_success_base_deadline": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 6
+    },
+    "pair_success_base_road": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 6
+    },
+    "triplet_all_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 6
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-27T23:36:50Z STAGE score baseline_synthetic END exit=0 wall=0.039s
+2026-11-27T23:36:50Z STAGE score baseline_osm START
+2026-11-27T23:36:50Z score:baseline_osm: exit=0 wall=0.034s cmd=python3 './src/evaluate.py' score --gold './data/osm_labelled_demo/dataset.jsonl' --pred './results/labelled_benchmark/baseline_osm_raw.jsonl' --split test --out './results/labelled_benchmark/baseline_osm_score.json' --details-out './results/labelled_benchmark/baseline_osm_details.jsonl'
+2026-11-27T23:36:50Z score:baseline_osm stdout (last 2000):     "split_filter": null,
+    "strict_schema": false
+  },
+  "counts": {
+    "gold_rows": 12,
+    "invalid_or_missing": 7,
+    "predictions_supplied": 12,
+    "status_breakdown": {
+      "ok": 5,
+      "parse_error": 7
+    }
+  },
+  "optional_metric": "paired.triplet_all_correct (base + road + deadline all correct)",
+  "overall": {
+    "deadlines_exact": {
+      "correct": 4,
+      "rate": 0.333333,
+      "total": 12
+    },
+    "edges_multiset": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 12
+    },
+    "edges_ordered": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 12
+    },
+    "joint_exact": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 12
+    },
+    "joint_strict": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 12
+    },
+    "valid": {
+      "correct": 5,
+      "rate": 0.416667,
+      "total": 12
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 0.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 4,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 4
+      },
+      "regressed": 0,
+      "unchanged": 4
+    },
+    "base_vs_road": {
+      "base_rate": 0.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 4,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 4
+      },
+      "regressed": 0,
+      "unchanged": 4
+    },
+    "n_pairs_total": 4,
+    "pair_success_base_deadline": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 4
+    },
+    "pair_success_base_road": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 4
+    },
+    "triplet_all_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 4
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-27T23:36:50Z STAGE score baseline_osm END exit=0 wall=0.034s
+2026-11-27T23:36:50Z STAGE score after_synthetic START
+2026-11-27T23:36:50Z score:after_synthetic: exit=0 wall=0.036s cmd=python3 './src/evaluate.py' score --gold './data/labelled_demo/dataset.jsonl' --pred './results/labelled_benchmark/after_synthetic_raw.jsonl' --split test --out './results/labelled_benchmark/after_synthetic_score.json' --details-out './results/labelled_benchmark/after_synthetic_details.jsonl'
+2026-11-27T23:36:50Z score:after_synthetic stdout (last 2000):  null,
+    "strict_schema": false
+  },
+  "counts": {
+    "gold_rows": 18,
+    "invalid_or_missing": 0,
+    "predictions_supplied": 18,
+    "status_breakdown": {
+      "ok": 18
+    }
+  },
+  "optional_metric": "paired.triplet_all_correct (base + road + deadline all correct)",
+  "overall": {
+    "deadlines_exact": {
+      "correct": 18,
+      "rate": 1.0,
+      "total": 18
+    },
+    "edges_multiset": {
+      "correct": 13,
+      "rate": 0.722222,
+      "total": 18
+    },
+    "edges_ordered": {
+      "correct": 13,
+      "rate": 0.722222,
+      "total": 18
+    },
+    "joint_exact": {
+      "correct": 13,
+      "rate": 0.722222,
+      "total": 18
+    },
+    "joint_strict": {
+      "correct": 13,
+      "rate": 0.722222,
+      "total": 18
+    },
+    "valid": {
+      "correct": 18,
+      "rate": 1.0,
+      "total": 18
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 6,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 6,
+        "rate": 1.0,
+        "total": 6
+      },
+      "regressed": 0,
+      "unchanged": 6
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.833333,
+      "n_pairs": 6,
+      "other_rate": 0.166667,
+      "pair_success": {
+        "correct": 1,
+        "rate": 0.166667,
+        "total": 6
+      },
+      "regressed": 5,
+      "unchanged": 1
+    },
+    "n_pairs_total": 6,
+    "pair_success_base_deadline": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "pair_success_base_road": {
+      "correct": 1,
+      "rate": 0.166667,
+      "total": 6
+    },
+    "triplet_all_correct": {
+      "correct": 1,
+      "rate": 0.166667,
+      "total": 6
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-27T23:36:50Z STAGE score after_synthetic END exit=0 wall=0.036s
+2026-11-27T23:36:50Z STAGE score after_osm START
+2026-11-27T23:36:50Z score:after_osm: exit=0 wall=0.032s cmd=python3 './src/evaluate.py' score --gold './data/osm_labelled_demo/dataset.jsonl' --pred './results/labelled_benchmark/after_osm_raw.jsonl' --split test --out './results/labelled_benchmark/after_osm_score.json' --details-out './results/labelled_benchmark/after_osm_details.jsonl'
+2026-11-27T23:36:50Z score:after_osm stdout (last 2000): onfig": {
+    "split_filter": null,
+    "strict_schema": false
+  },
+  "counts": {
+    "gold_rows": 12,
+    "invalid_or_missing": 0,
+    "predictions_supplied": 12,
+    "status_breakdown": {
+      "ok": 12
+    }
+  },
+  "optional_metric": "paired.triplet_all_correct (base + road + deadline all correct)",
+  "overall": {
+    "deadlines_exact": {
+      "correct": 12,
+      "rate": 1.0,
+      "total": 12
+    },
+    "edges_multiset": {
+      "correct": 8,
+      "rate": 0.666667,
+      "total": 12
+    },
+    "edges_ordered": {
+      "correct": 8,
+      "rate": 0.666667,
+      "total": 12
+    },
+    "joint_exact": {
+      "correct": 8,
+      "rate": 0.666667,
+      "total": 12
+    },
+    "joint_strict": {
+      "correct": 8,
+      "rate": 0.666667,
+      "total": 12
+    },
+    "valid": {
+      "correct": 12,
+      "rate": 1.0,
+      "total": 12
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 4,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 4,
+        "rate": 1.0,
+        "total": 4
+      },
+      "regressed": 0,
+      "unchanged": 4
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -1.0,
+      "n_pairs": 4,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 4
+      },
+      "regressed": 4,
+      "unchanged": 0
+    },
+    "n_pairs_total": 4,
+    "pair_success_base_deadline": {
+      "correct": 4,
+      "rate": 1.0,
+      "total": 4
+    },
+    "pair_success_base_road": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 4
+    },
+    "triplet_all_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 4
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-27T23:36:50Z STAGE score after_osm END exit=0 wall=0.032s
+2026-11-27T23:36:50Z STAGE score train_diagnostic START
+2026-11-27T23:36:50Z score:train_diagnostic: exit=0 wall=0.044s cmd=python3 './src/evaluate.py' score --gold './data/labelled_demo/dataset.jsonl' --pred './results/labelled_benchmark/train_diagnostic_raw.jsonl' --split train --out './results/labelled_benchmark/train_diagnostic_score.json' --details-out './results/labelled_benchmark/train_diagnostic_details.jsonl'
+2026-11-27T23:36:50Z score:train_diagnostic stdout (last 2000): filter": null,
+    "strict_schema": false
+  },
+  "counts": {
+    "gold_rows": 75,
+    "invalid_or_missing": 0,
+    "predictions_supplied": 75,
+    "status_breakdown": {
+      "ok": 75
+    }
+  },
+  "optional_metric": "paired.triplet_all_correct (base + road + deadline all correct)",
+  "overall": {
+    "deadlines_exact": {
+      "correct": 75,
+      "rate": 1.0,
+      "total": 75
+    },
+    "edges_multiset": {
+      "correct": 58,
+      "rate": 0.773333,
+      "total": 75
+    },
+    "edges_ordered": {
+      "correct": 58,
+      "rate": 0.773333,
+      "total": 75
+    },
+    "joint_exact": {
+      "correct": 58,
+      "rate": 0.773333,
+      "total": 75
+    },
+    "joint_strict": {
+      "correct": 58,
+      "rate": 0.773333,
+      "total": 75
+    },
+    "valid": {
+      "correct": 75,
+      "rate": 1.0,
+      "total": 75
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 25,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 25,
+        "rate": 1.0,
+        "total": 25
+      },
+      "regressed": 0,
+      "unchanged": 25
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -0.68,
+      "n_pairs": 25,
+      "other_rate": 0.32,
+      "pair_success": {
+        "correct": 8,
+        "rate": 0.32,
+        "total": 25
+      },
+      "regressed": 17,
+      "unchanged": 8
+    },
+    "n_pairs_total": 25,
+    "pair_success_base_deadline": {
+      "correct": 25,
+      "rate": 1.0,
+      "total": 25
+    },
+    "pair_success_base_road": {
+      "correct": 8,
+      "rate": 0.32,
+      "total": 25
+    },
+    "triplet_all_correct": {
+      "correct": 8,
+      "rate": 0.32,
+      "total": 25
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-27T23:36:50Z STAGE score train_diagnostic END exit=0 wall=0.044s
+2026-11-27T23:36:50Z routing:baseline_synthetic: exit=0 wall=0.311s cmd=python3 './src/routing.py' './data/labelled_demo/dataset.jsonl' --predictions './results/labelled_benchmark/baseline_synthetic_valid_preds.jsonl' --json --out './results/labelled_benchmark/baseline_synthetic_routing.json'
+2026-11-27T23:36:50Z ROUTING baseline_synthetic baseline_feasible=108/108 model_feasible=2/4
+2026-11-27T23:36:50Z routing:baseline_osm: exit=0 wall=0.060s cmd=python3 './src/routing.py' './data/osm_labelled_demo/dataset.jsonl' --predictions './results/labelled_benchmark/baseline_osm_valid_preds.jsonl' --json --out './results/labelled_benchmark/baseline_osm_routing.json'
+2026-11-27T23:36:50Z ROUTING baseline_osm baseline_feasible=10/12 model_feasible=0/5
+2026-11-27T23:36:50Z routing:after_synthetic: exit=0 wall=0.333s cmd=python3 './src/routing.py' './data/labelled_demo/dataset.jsonl' --predictions './results/labelled_benchmark/after_synthetic_valid_preds.jsonl' --json --out './results/labelled_benchmark/after_synthetic_routing.json'
+2026-11-27T23:36:50Z ROUTING after_synthetic baseline_feasible=108/108 model_feasible=18/18
+2026-11-27T23:36:51Z routing:after_osm: exit=0 wall=0.083s cmd=python3 './src/routing.py' './data/osm_labelled_demo/dataset.jsonl' --predictions './results/labelled_benchmark/after_osm_valid_preds.jsonl' --json --out './results/labelled_benchmark/after_osm_routing.json'
+2026-11-27T23:36:51Z ROUTING after_osm baseline_feasible=10/12 model_feasible=10/12

@@ -1,0 +1,7 @@
+COMMAND: python3 ./src/evaluate.py predict --gold ./data/demo/dataset.jsonl --out ./results/baseline/predictions.jsonl --model mlx-community/Qwen3-VL-2B-Instruct-4bit --split test --max-tokens 256 --temperature 0.0
+EXIT: 0
+WALL_SECONDS: 20.472
+
+--- STDOUT ---
+
+--- STDERR ---

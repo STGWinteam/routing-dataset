@@ -1,0 +1,291 @@
+{
+  "scope": "synthetic VAL districts 09-10 only; original test districts 11-12 untouched",
+  "config": {
+    "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "adapter": "./results/qlora/adapters/sft.safetensors",
+    "prompt": "На карте закрытая дорога показана красным пунктиром с красным крестиком и подписью ЗАКРЫТО; красный текст в легенде внизу — не дорога. Есть ли на карте закрытая дорога? Ответь строго одним JSON-объектом без пояснений: {\"has_closed\": true или false, \"edge_id\": \"eNN\" если есть, иначе null}.",
+    "crop_box": [
+      0,
+      0,
+      1200,
+      750
+    ],
+    "crop_note": "fixed for all images; excludes legend (separator y=756, legend text y>=772)",
+    "max_tokens": 128,
+    "temperature": 0.0,
+    "rows": [
+      {
+        "id": "district-09-base",
+        "variant": "base",
+        "split": "val"
+      },
+      {
+        "id": "district-09-deadline",
+        "variant": "deadline",
+        "split": "val"
+      },
+      {
+        "id": "district-09-road",
+        "variant": "road",
+        "split": "val"
+      },
+      {
+        "id": "district-10-base",
+        "variant": "base",
+        "split": "val"
+      },
+      {
+        "id": "district-10-deadline",
+        "variant": "deadline",
+        "split": "val"
+      },
+      {
+        "id": "district-10-road",
+        "variant": "road",
+        "split": "val"
+      }
+    ],
+    "image_sha256_16": {
+      "district-09-base": "ad6a5dc1e7a09305",
+      "district-09-deadline": "ad6a5dc1e7a09305",
+      "district-09-road": "dc56942a4416d704",
+      "district-10-base": "3bb763257204be8b",
+      "district-10-deadline": "3bb763257204be8b",
+      "district-10-road": "9e2685bc9d05d9b7"
+    },
+    "identical_base_deadline_maps": {
+      "district-09": {
+        "base": "ad6a5dc1e7a09305",
+        "deadline": "ad6a5dc1e7a09305",
+        "identical": true
+      },
+      "district-10": {
+        "base": "3bb763257204be8b",
+        "deadline": "3bb763257204be8b",
+        "identical": true
+      }
+    },
+    "strong_red_pixel_stats": {
+      "district-09-base": {
+        "strong_red_pixels_above_cut": 0,
+        "strong_red_pixels_below_cut": 587
+      },
+      "district-09-deadline": {
+        "strong_red_pixels_above_cut": 0,
+        "strong_red_pixels_below_cut": 587
+      },
+      "district-09-road": {
+        "strong_red_pixels_above_cut": 1773,
+        "strong_red_pixels_below_cut": 587
+      },
+      "district-10-base": {
+        "strong_red_pixels_above_cut": 0,
+        "strong_red_pixels_below_cut": 587
+      },
+      "district-10-deadline": {
+        "strong_red_pixels_above_cut": 0,
+        "strong_red_pixels_below_cut": 587
+      },
+      "district-10-road": {
+        "strong_red_pixels_above_cut": 2484,
+        "strong_red_pixels_below_cut": 587
+      }
+    },
+    "wall_seconds": 40.56,
+    "mlx_peak_gb": 3.294
+  },
+  "results": {
+    "base/full": {
+      "overall": {
+        "n": 6,
+        "parse_ok": 6,
+        "presence_correct": 2,
+        "false_positive_on_negatives": 4,
+        "negative_images": 4,
+        "false_negative_on_road": 0,
+        "road_images": 2,
+        "id_correct": 0,
+        "id_correct_given_predicted_present": 0
+      },
+      "by_variant": {
+        "base": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 0,
+          "false_positive_on_negatives": 2,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "road": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 2,
+          "false_positive_on_negatives": 0,
+          "negative_images": 0,
+          "false_negative_on_road": 0,
+          "road_images": 2,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "deadline": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 0,
+          "false_positive_on_negatives": 2,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        }
+      }
+    },
+    "base/crop": {
+      "overall": {
+        "n": 6,
+        "parse_ok": 6,
+        "presence_correct": 4,
+        "false_positive_on_negatives": 2,
+        "negative_images": 4,
+        "false_negative_on_road": 0,
+        "road_images": 2,
+        "id_correct": 0,
+        "id_correct_given_predicted_present": 0
+      },
+      "by_variant": {
+        "base": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 1,
+          "false_positive_on_negatives": 1,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "road": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 2,
+          "false_positive_on_negatives": 0,
+          "negative_images": 0,
+          "false_negative_on_road": 0,
+          "road_images": 2,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "deadline": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 1,
+          "false_positive_on_negatives": 1,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        }
+      }
+    },
+    "adapter/full": {
+      "overall": {
+        "n": 6,
+        "parse_ok": 6,
+        "presence_correct": 2,
+        "false_positive_on_negatives": 4,
+        "negative_images": 4,
+        "false_negative_on_road": 0,
+        "road_images": 2,
+        "id_correct": 0,
+        "id_correct_given_predicted_present": 0
+      },
+      "by_variant": {
+        "base": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 0,
+          "false_positive_on_negatives": 2,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "road": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 2,
+          "false_positive_on_negatives": 0,
+          "negative_images": 0,
+          "false_negative_on_road": 0,
+          "road_images": 2,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "deadline": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 0,
+          "false_positive_on_negatives": 2,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        }
+      }
+    },
+    "adapter/crop": {
+      "overall": {
+        "n": 6,
+        "parse_ok": 6,
+        "presence_correct": 6,
+        "false_positive_on_negatives": 0,
+        "negative_images": 4,
+        "false_negative_on_road": 0,
+        "road_images": 2,
+        "id_correct": 0,
+        "id_correct_given_predicted_present": 0
+      },
+      "by_variant": {
+        "base": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 2,
+          "false_positive_on_negatives": 0,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "road": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 2,
+          "false_positive_on_negatives": 0,
+          "negative_images": 0,
+          "false_negative_on_road": 0,
+          "road_images": 2,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        },
+        "deadline": {
+          "n": 2,
+          "parse_ok": 2,
+          "presence_correct": 2,
+          "false_positive_on_negatives": 0,
+          "negative_images": 2,
+          "false_negative_on_road": 0,
+          "road_images": 0,
+          "id_correct": 0,
+          "id_correct_given_predicted_present": 0
+        }
+      }
+    }
+  }
+}

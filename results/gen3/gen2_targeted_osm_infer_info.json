@@ -1,0 +1,18 @@
+{
+  "adapter": "./results/adaptive/adapters/gen2_targeted.safetensors",
+  "decode": "mlx_generate(model, processor, formatted, [image], max_tokens=256, temperature=0.0, verbose=False)",
+  "failures": [],
+  "gold": "./results/gen3/inputs/osm_scored.jsonl",
+  "max_tokens": 256,
+  "mlx_vlm_version": "0.8.1",
+  "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "mx_peak_gb": 3.285,
+  "n_rows": 24,
+  "phase": "gen2_targeted_osm",
+  "prompt": "apply_chat_template(processor, config, instruction, num_images=1) -- identical to evaluate.py predict",
+  "python": "3.14.7",
+  "rss_peak_gb": 2.49,
+  "split": "test",
+  "temperature": 0.0,
+  "wall_seconds": 111.376
+}

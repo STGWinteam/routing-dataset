@@ -1,0 +1,326 @@
+2026-11-27T22:20:53Z STAGE export-sft START
+2026-11-27T22:20:53Z export-sft: exit=0 wall=0.040s cmd=python3 './src/evaluate.py' export-sft --gold './data/demo/dataset.jsonl' --out-dir './results/qlora/sft_train' --split train
+2026-11-27T22:20:53Z export-sft stderr (last 4000): mlx-vlm VLM SFT export -- STATUS: NOT TESTED (no training was run).
+Each row is the upstream-verified schema:
+  {"images": ["/abs/path/map.png"], "messages": [{"role":"user",...},{"role":"assistant",...}]}
+Verified in upstream README + docs/training.md 'Row formats' AND in the loader
+  VisionDataset.process (which reads images/messages directly):
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/docs/training.md#row-formats
+  https://github.com/Neywa-Labs/mlx-vlm/blob/main/mlx_vlm/trainer/datasets/next_token.py
+Splits: train.jsonl, valid.jsonl, test.jsonl (mlx-vlm also accepts validation.jsonl).
+Image paths are ABSOLUTE (no image copying, no silent dropping); a missing
+image is a hard error. The hidden `scenario` field is never exported.
+
+Train command example (4-bit base already quantized => QLoRA-style):
+  python -m mlx_vlm.train --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data <this-dir> --algorithm sft --train-on-completions --batch-size 1 --gradient-accumulation-steps 4 --iters 100 --max-minutes 30 --max-memory-gb 20 --adapter-file adapters/sft/weights.safetensors
+Install: pip install -U 'mlx-vlm[train]' (Python 3.10+).
+NOT TESTED here: no training/inference ran, no weights downloaded.
+Wrote 2 file(s) to ./results/qlora/sft_train
+2026-11-27T22:20:53Z STAGE export-sft END rows=24 exit=0 wall=0.040s
+2026-11-27T22:20:53Z STAGE train START
+2026-11-27T22:22:14Z train: exit=0 wall=80.766s cmd=python3 -m mlx_vlm.train --task vlm --algorithm sft --model mlx-community/Qwen3-VL-2B-Instruct-4bit --data './results/qlora/sft_train' --train-split train --train-on-completions --batch-size 1 --gradient-accumulation-steps 1 --iters 20 --learning-rate 1e-4 --warmup-steps 2 --lora-rank 8 --lora-alpha 16 --steps-per-report 5 --steps-per-eval 1000 --steps-per-save 20 --max-iters 25 --max-minutes 12 --max-memory-gb 20 --progress-file './results/qlora/progress.jsonl' --adapter-file './results/qlora/adapters/sft.safetensors'
+2026-11-27T22:22:14Z train stdout (last 4000): 5,130, train_perplexity=3.0369, learning_rate=0.0001, iterations_per_second=0.26567
+optimizer_steps_per_second=0.26567, tokens_per_second=4.1444, trained_tokens=78, step_time=3.7641
+data_time_per_step=0.76928, train_time=18.821, data_time=3.8464, elapsed_time=22.686
+remaining_time=68.057, progress=0.25, peak_memory=10.765, active_memory=2.4947
+cache_memory=15.608, total_padded_tokens=55, padded_tokens_per_second=2.9223, total_processed_tokens=6,148
+processed_tokens_per_second=326.66, total_sequences=5, sequences_per_second=0.26567, total_tokens=78
+total_vision_tokens=5,130, vision_tokens_per_second=272.57, processed_tokens=6,148, end_to_end_tokens_per_second=271.23
+padding_fraction=0.0088667, average_sequence_length=1229.6
+Training (iteration 10):
+optimizer_step=10, train_loss=0.14713, train_nll=0.14713, train_token_accuracy=0.97297
+train_num_padded_tokens=57, train_num_processed_tokens=6,146, train_num_sequences=5, train_num_tokens=74
+train_num_vision_tokens=5,130, train_perplexity=1.1585, learning_rate=0.0001, iterations_per_second=0.27167
+optimizer_steps_per_second=0.27167, tokens_per_second=4.0208, trained_tokens=152, step_time=3.6809
+data_time_per_step=0.00079809, train_time=37.225, data_time=3.8504, elapsed_time=41.108
+remaining_time=41.108, progress=0.5, peak_memory=10.765, active_memory=2.4948
+cache_memory=15.608, total_padded_tokens=112, padded_tokens_per_second=3.0971, total_processed_tokens=12,294
+processed_tokens_per_second=333.94, total_sequences=10, sequences_per_second=0.27167, total_tokens=152
+total_vision_tokens=10,260, vision_tokens_per_second=278.74, processed_tokens=12,294, end_to_end_tokens_per_second=333.87
+padding_fraction=0.0091891, average_sequence_length=1229.2
+Training (iteration 15):
+optimizer_step=15, train_loss=0.27143, train_nll=0.27143, train_token_accuracy=0.94872
+train_num_padded_tokens=55, train_num_processed_tokens=6,148, train_num_sequences=5, train_num_tokens=78
+train_num_vision_tokens=5,130, train_perplexity=1.3118, learning_rate=0.0001, iterations_per_second=0.26289
+optimizer_steps_per_second=0.26289, tokens_per_second=4.1011, trained_tokens=230, step_time=3.8039
+data_time_per_step=0.00072438, train_time=56.245, data_time=3.854, elapsed_time=60.134
+remaining_time=20.045, progress=0.75, peak_memory=10.765, active_memory=2.4948
+cache_memory=15.611, total_padded_tokens=167, padded_tokens_per_second=2.8918, total_processed_tokens=18,442
+processed_tokens_per_second=323.25, total_sequences=15, sequences_per_second=0.26289, total_tokens=230
+total_vision_tokens=15,390, vision_tokens_per_second=269.72, processed_tokens=18,442, end_to_end_tokens_per_second=323.19
+padding_fraction=0.0088667, average_sequence_length=1229.6
+Training (iteration 20):
+optimizer_step=20, train_loss=0.10156, train_nll=0.10156, train_token_accuracy=0.97333
+train_num_padded_tokens=58, train_num_processed_tokens=6,145, train_num_sequences=5, train_num_tokens=75
+train_num_vision_tokens=5,130, train_perplexity=1.1069, learning_rate=0.0001, iterations_per_second=0.27467
+optimizer_steps_per_second=0.27467, tokens_per_second=4.1201, trained_tokens=305, step_time=3.6407
+data_time_per_step=0.0007286, train_time=74.448, data_time=3.8576, elapsed_time=78.344
+remaining_time=0, progress=1, peak_memory=10.765, active_memory=2.4948
+cache_memory=15.612, total_padded_tokens=225, padded_tokens_per_second=3.1862, total_processed_tokens=24,587
+processed_tokens_per_second=337.57, total_sequences=20, sequences_per_second=0.27467, total_tokens=305
+total_vision_tokens=20,520, vision_tokens_per_second=281.81, processed_tokens=24,587, end_to_end_tokens_per_second=337.51
+padding_fraction=0.0093503, average_sequence_length=1229
+Iter 20: saved trainable weights to ./results/qlora/adapters/sft.safetensors and ./results/qlora/adapters/0000020_sft.safetensors.
+Saved final trainable weights to ./results/qlora/adapters/sft.safetensors.
+2026-11-27T22:22:14Z train stderr (last 4000): Training:   0%|          | 0/20 [00:00<?, ?it/s]
+Training:   5%|▌         | 1/20 [00:08<02:39,  8.40s/it]
+Training:  10%|█         | 2/20 [00:12<01:41,  5.62s/it]
+Training:  15%|█▌        | 3/20 [00:15<01:19,  4.68s/it]
+Training:  20%|██        | 4/20 [00:19<01:08,  4.26s/it]
+Training:  20%|██        | 4/20 [00:22<01:08,  4.26s/it, loss=1.1108, lr=1.00e-04]
+
+
+Training:  20%|██        | 4/20 [00:22<01:08,  4.26s/it, loss=1.1108, lr=1.00e-04]
+Training:  25%|██▌       | 5/20 [00:22<00:59,  3.97s/it, loss=1.1108, lr=1.00e-04]
+Training:  30%|███       | 6/20 [00:26<00:52,  3.76s/it, loss=1.1108, lr=1.00e-04]
+Training:  35%|███▌      | 7/20 [00:29<00:49,  3.78s/it, loss=1.1108, lr=1.00e-04]
+Training:  40%|████      | 8/20 [00:33<00:44,  3.73s/it, loss=1.1108, lr=1.00e-04]
+Training:  45%|████▌     | 9/20 [00:37<00:41,  3.79s/it, loss=1.1108, lr=1.00e-04]
+Training:  45%|████▌     | 9/20 [00:41<00:41,  3.79s/it, loss=0.1471, lr=1.00e-04]
+
+
+Training:  45%|████▌     | 9/20 [00:41<00:41,  3.79s/it, loss=0.1471, lr=1.00e-04]
+Training:  50%|█████     | 10/20 [00:41<00:37,  3.76s/it, loss=0.1471, lr=1.00e-04]
+Training:  55%|█████▌    | 11/20 [00:45<00:34,  3.87s/it, loss=0.1471, lr=1.00e-04]
+Training:  60%|██████    | 12/20 [00:49<00:30,  3.87s/it, loss=0.1471, lr=1.00e-04]
+Training:  65%|██████▌   | 13/20 [00:52<00:26,  3.81s/it, loss=0.1471, lr=1.00e-04]
+Training:  70%|███████   | 14/20 [00:56<00:22,  3.81s/it, loss=0.1471, lr=1.00e-04]
+Training:  70%|███████   | 14/20 [01:00<00:22,  3.81s/it, loss=0.2714, lr=1.00e-04]
+
+
+Training:  70%|███████   | 14/20 [01:00<00:22,  3.81s/it, loss=0.2714, lr=1.00e-04]
+Training:  75%|███████▌  | 15/20 [01:00<00:18,  3.73s/it, loss=0.2714, lr=1.00e-04]
+Training:  80%|████████  | 16/20 [01:03<00:14,  3.73s/it, loss=0.2714, lr=1.00e-04]
+Training:  85%|████████▌ | 17/20 [01:07<00:11,  3.68s/it, loss=0.2714, lr=1.00e-04]
+Training:  90%|█████████ | 18/20 [01:10<00:07,  3.64s/it, loss=0.2714, lr=1.00e-04]
+Training:  95%|█████████▌| 19/20 [01:14<00:03,  3.60s/it, loss=0.2714, lr=1.00e-04]
+Training:  95%|█████████▌| 19/20 [01:18<00:03,  3.60s/it, loss=0.1016, lr=1.00e-04]
+
+
+Training:  95%|█████████▌| 19/20 [01:18<00:03,  3.60s/it, loss=0.1016, lr=1.00e-04]
+
+
+Training:  95%|█████████▌| 19/20 [01:18<00:03,  3.60s/it, loss=0.1016, lr=1.00e-04]
+Training: 100%|██████████| 20/20 [01:18<00:00,  3.69s/it, loss=0.1016, lr=1.00e-04]
+Training: 100%|██████████| 20/20 [01:18<00:00,  3.92s/it, loss=0.1016, lr=1.00e-04]
+2026-11-27T22:22:14Z STAGE train END exit=0 wall=80.766s adapter_bytes=34913190
+2026-11-27T22:22:14Z STAGE predict-with-adapter START
+2026-11-27T22:22:15Z test rows: 6 ids=['district-11-base', 'district-11-road', 'district-11-deadline', 'district-12-base', 'district-12-road', 'district-12-deadline']
+2026-11-27T22:22:19Z   predicted district-11-base len=41
+2026-11-27T22:22:21Z   predicted district-11-road len=41
+2026-11-27T22:22:23Z   predicted district-11-deadline len=50
+2026-11-27T22:22:25Z   predicted district-12-base len=41
+2026-11-27T22:22:27Z   predicted district-12-road len=41
+2026-11-27T22:22:29Z   predicted district-12-deadline len=50
+2026-11-27T22:22:29Z STAGE predict-with-adapter END wall=13.557s mx_peak_gb=3.254 rss_peak_gb=2.281 mlx_vlm=0.8.1
+2026-11-27T22:22:29Z STAGE score START
+2026-11-27T22:22:29Z score: exit=0 wall=0.042s cmd=python3 './src/evaluate.py' score --gold './data/demo/dataset.jsonl' --pred './results/qlora/predictions_adapter.jsonl' --split test --out './results/qlora/score.json' --details-out './results/qlora/details.jsonl'
+2026-11-27T22:22:29Z score stdout (last 4000): total": 6
+      },
+      "joint_strict": {
+        "correct": 4,
+        "rate": 0.666667,
+        "total": 6
+      },
+      "valid": {
+        "correct": 6,
+        "rate": 1.0,
+        "total": 6
+      }
+    }
+  },
+  "by_variant": {
+    "base": {
+      "deadlines_exact": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "edges_multiset": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "edges_ordered": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "joint_exact": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "joint_strict": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "valid": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      }
+    },
+    "deadline": {
+      "deadlines_exact": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "edges_multiset": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "edges_ordered": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "joint_exact": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "joint_strict": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "valid": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      }
+    },
+    "road": {
+      "deadlines_exact": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "edges_multiset": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 2
+      },
+      "edges_ordered": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 2
+      },
+      "joint_exact": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 2
+      },
+      "joint_strict": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 2
+      },
+      "valid": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      }
+    }
+  },
+  "config": {
+    "split_filter": null,
+    "strict_schema": false
+  },
+  "counts": {
+    "gold_rows": 6,
+    "invalid_or_missing": 0,
+    "predictions_supplied": 6,
+    "status_breakdown": {
+      "ok": 6
+    }
+  },
+  "optional_metric": "paired.triplet_all_correct (base + road + deadline all correct)",
+  "overall": {
+    "deadlines_exact": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "edges_multiset": {
+      "correct": 4,
+      "rate": 0.666667,
+      "total": 6
+    },
+    "edges_ordered": {
+      "correct": 4,
+      "rate": 0.666667,
+      "total": 6
+    },
+    "joint_exact": {
+      "correct": 4,
+      "rate": 0.666667,
+      "total": 6
+    },
+    "joint_strict": {
+      "correct": 4,
+      "rate": 0.666667,
+      "total": 6
+    },
+    "valid": {
+      "correct": 6,
+      "rate": 1.0,
+      "total": 6
+    }
+  },
+  "paired": {
+    "base_vs_deadline": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": 0.0,
+      "n_pairs": 2,
+      "other_rate": 1.0,
+      "pair_success": {
+        "correct": 2,
+        "rate": 1.0,
+        "total": 2
+      },
+      "regressed": 0,
+      "unchanged": 2
+    },
+    "base_vs_road": {
+      "base_rate": 1.0,
+      "improved": 0,
+      "mean_delta_joint_exact": -1.0,
+      "n_pairs": 2,
+      "other_rate": 0.0,
+      "pair_success": {
+        "correct": 0,
+        "rate": 0.0,
+        "total": 2
+      },
+      "regressed": 2,
+      "unchanged": 0
+    },
+    "n_pairs_total": 2,
+    "pair_success_base_deadline": {
+      "correct": 2,
+      "rate": 1.0,
+      "total": 2
+    },
+    "pair_success_base_road": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 2
+    },
+    "triplet_all_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "total": 2
+    },
+    "warnings": []
+  },
+  "primary_metric": "paired.pair_success_base_road / paired.pair_success_base_deadline",
+  "primary_metric_definition": "both base and altered variants correct on the same pair_id",
+  "warnings": []
+}
+2026-11-27T22:22:29Z STAGE score END exit=0 wall=0.042s
